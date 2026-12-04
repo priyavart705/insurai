@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { inr } from "@/lib/money";
@@ -11,6 +12,7 @@ type Row = {
   decision: string;
   coveredInr: number | null;
   createdAt: string;
+  seeded: boolean;
 };
 
 type Book = {
@@ -62,7 +64,15 @@ export default function BookPage() {
             {book?.rows.map((row) => (
               <tr key={row.id} className="border-t border-white/10">
                 <td className="px-5 py-4">{row.merchantName}</td>
-                <td className="px-5 py-4">{row.incident}</td>
+                <td className="px-5 py-4">
+                  {row.seeded ? (
+                    row.incident
+                  ) : (
+                    <Link href={`/claims/${row.id}`} className="underline decoration-white/20 underline-offset-4">
+                      {row.incident}
+                    </Link>
+                  )}
+                </td>
                 <td className="px-5 py-4 capitalize">{row.decision}</td>
                 <td className="px-5 py-4">{inr(row.coveredInr)}</td>
               </tr>

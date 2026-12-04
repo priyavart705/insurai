@@ -2,7 +2,7 @@
 
 ACKO cover for a chatbot promise the brand did not make. Ackathon prototype.
 
-Closed spec: `docs/PRD.md`. Shiva Labana starts at `docs/SHIVA.md`. New to the repo? Read `docs/HOW-IT-WORKS.md` first.
+Closed spec: `docs/PRD.md`. Development is frozen: `docs/FREEZE.md`. New to the repo? Read `docs/HOW-IT-WORKS.md` first.
 
 ```bash
 npm install
@@ -23,7 +23,9 @@ Then start the server again. `npm test` checks the eleven claim decisions. `npm 
 
 ## Show-day runbook
 
-1. `npm run reset`, kill any server on port 3000, start `npm run dev`.
+Development is frozen. Sunday is rehearsal only.
+
+1. `npm run show`. That kills port 3000, clears the book, and starts the server.
 2. Fullscreen the browser at http://localhost:3000/shop.
 3. Wifi off. Four clicks: ask, order, send. Script: `docs/SPEAKER.md`. Judge answers: `docs/JUDGE-QA.md`.
 4. If anything looks wrong: `npm run reset`, restart the server, run the opener once. A stale server is the usual cause, not a broken product.

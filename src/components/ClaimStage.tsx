@@ -18,14 +18,22 @@ type Payload = {
 export function ClaimStage() {
   const params = useParams<{ id: string }>();
   const [payload, setPayload] = useState<Payload | null>(null);
+  const [missing, setMissing] = useState(false);
   const [step, setStep] = useState(0);
 
   useEffect(() => {
     let ignore = false;
     fetch(`/api/claims/${params.id}`)
-      .then((response) => response.json())
-      .then((data) => {
+      .then(async (response) => {
+        if (!response.ok) {
+          if (!ignore) setMissing(true);
+          return;
+        }
+        const data = (await response.json()) as Payload;
         if (!ignore) setPayload(data);
+      })
+      .catch(() => {
+        if (!ignore) setMissing(true);
       });
     return () => {
       ignore = true;
@@ -39,6 +47,23 @@ export function ClaimStage() {
     );
     return () => timers.forEach((timer) => window.clearTimeout(timer));
   }, [payload]);
+
+  if (missing || (payload && !payload.evidence)) {
+    return (
+      <Shell>
+        <p className="eyebrow">Not in this book</p>
+        <h1 className="mt-4 max-w-[16ch] text-5xl tracking-tight">
+          That claim was cleared.
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-8 text-[#9a98a8]">
+          A reset wipes old links. Start from the shop. Do not reuse a tab from the last run.
+        </p>
+        <Link href="/shop" className="pill pill-light mt-8">
+          Open Veld&apos;s shop
+        </Link>
+      </Shell>
+    );
+  }
 
   if (!payload?.evidence) {
     return (

@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "tsx --test src/engine/decide.test.ts",
-    "reset": "rm -f data/insurai.sqlite"
+    "reset": "rm -f data/insurai.sqlite",
+    "show": "lsof -ti :3000 | xargs kill 2>/dev/null || true; rm -f data/insurai.sqlite; next dev"
   },
   "dependencies": {
     "next": "16.5.0",

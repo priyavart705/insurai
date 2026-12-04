@@ -9,6 +9,7 @@ export default function NewClaimPage() {
   const router = useRouter();
   const [caseId, setCaseId] = useState(CASES[0].id);
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const previewRef = useRef<HTMLDivElement>(null);
   const selected = CASES.find((item) => item.id === caseId) ?? CASES[0];
 
@@ -19,13 +20,24 @@ export default function NewClaimPage() {
 
   async function check() {
     setBusy(true);
-    const response = await fetch("/api/claims", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ caseId }),
-    });
-    const claim = await response.json();
-    router.push(`/claims/${claim.id}`);
+    setFailed(false);
+    try {
+      const response = await fetch("/api/claims", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ caseId }),
+      });
+      const claim = await response.json();
+      if (!response.ok || !claim.id) {
+        setBusy(false);
+        setFailed(true);
+        return;
+      }
+      router.push(`/claims/${claim.id}`);
+    } catch {
+      setBusy(false);
+      setFailed(true);
+    }
   }
 
   return (
@@ -85,6 +97,11 @@ export default function NewClaimPage() {
           <button className="pill pill-light mt-8" onClick={check} disabled={busy}>
             {busy ? "Checking" : "Check this claim"}
           </button>
+          {failed ? (
+            <p className="mt-4 text-sm text-[#9a98a8]">
+              The check did not land. Reset, restart the server, and try once.
+            </p>
+          ) : null}
           </section>
         </div>
       </div>

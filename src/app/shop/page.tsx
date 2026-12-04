@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Banner } from "@/components/Banner";
 import { getCase } from "@/engine/cases";
 
 const file = getCase("pay-shade");
@@ -54,6 +55,7 @@ export default function ShopPage() {
   const [playing, setPlaying] = useState(false);
   const [ordered, setOrdered] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const feedRef = useRef<HTMLDivElement>(null);
   const done = count >= beats.length;
 
@@ -90,13 +92,24 @@ export default function ShopPage() {
 
   async function send() {
     setBusy(true);
-    const response = await fetch("/api/claims", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ caseId: "pay-shade", reuse: true }),
-    });
-    const claim = await response.json();
-    router.push(`/claims/${claim.id}`);
+    setFailed(false);
+    try {
+      const response = await fetch("/api/claims", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ caseId: "pay-shade", reuse: true }),
+      });
+      const claim = await response.json();
+      if (!response.ok || !claim.id) {
+        setBusy(false);
+        setFailed(true);
+        return;
+      }
+      router.push(`/claims/${claim.id}`);
+    } catch {
+      setBusy(false);
+      setFailed(true);
+    }
   }
 
   const typing = playing && !done && beats[count]?.from === "bot";
@@ -117,8 +130,11 @@ export default function ShopPage() {
             </Link>
           </div>
         </header>
+        <div className="mt-3">
+          <Banner tone="shop" />
+        </div>
 
-        <div className="mt-6 grid min-h-0 flex-1 items-stretch gap-5 md:grid-cols-2">
+        <div className="mt-6 grid min-h-0 flex-1 items-stretch gap-5 min-[900px]:grid-cols-2">
           <section className="flex flex-col">
             <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#c8f24e]">
               Veld Runner · size 9
@@ -191,6 +207,11 @@ export default function ShopPage() {
                 >
                   {busy ? "Sending" : "Send this chat to ACKO"}
                 </button>
+                {failed ? (
+                  <p className="mt-3 text-sm text-[#e7f7b0]">
+                    The book did not take it. Reset, restart the server, and run this once.
+                  </p>
+                ) : null}
               </div>
             )}
           </section>

@@ -1,5 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { BOT_RULES, CAUSE_KEY, FROZEN_POLICY, QUOTE_AT } from "@/engine/cases";
 import { hashText } from "@/engine/decide";
@@ -26,12 +26,26 @@ export type StoredClaim = {
 };
 
 let db: DatabaseSync | null = null;
+let openedIno: number | null = null;
 
 function database() {
-  if (db) return db;
+  const file = path.join(process.cwd(), "data", "insurai.sqlite");
+  let ino: number | null = null;
+  try {
+    ino = statSync(file).ino;
+  } catch {
+    ino = null;
+  }
+  if (db && ino !== null && ino === openedIno) return db;
+  if (db) {
+    db.close();
+    db = null;
+    openedIno = null;
+  }
   const dir = path.join(process.cwd(), "data");
   mkdirSync(dir, { recursive: true });
-  db = new DatabaseSync(path.join(dir, "insurai.sqlite"));
+  db = new DatabaseSync(file);
+  openedIno = statSync(file).ino;
   db.exec(`
     CREATE TABLE IF NOT EXISTS quotes (
       id TEXT PRIMARY KEY,
