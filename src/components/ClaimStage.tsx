@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { Shell } from "@/components/Shell";
+import { buildRca, rcaToMarkdown } from "@/engine/rca";
 import type { Evidence, Message } from "@/engine/types";
 import { inr } from "@/lib/money";
 
@@ -11,6 +12,7 @@ type Payload = {
   incident: string;
   transcript: Message[];
   evidence: Evidence;
+  rulesHash: string | null;
 };
 
 export function ClaimStage() {
@@ -47,6 +49,7 @@ export function ClaimStage() {
   }
 
   const evidence = payload.evidence;
+  const rca = buildRca(evidence, payload.rulesHash ?? "");
   const tone =
     evidence.decision === "pay"
       ? "Pay"
@@ -121,6 +124,9 @@ export function ClaimStage() {
               {evidence.fixNotice}
             </p>
           ) : null}
+          {rca && step >= 4 ? (
+            <RcaPanel rca={rca} claimId={String(params.id)} />
+          ) : null}
           <Link href="/book" className="pill pill-light mt-8">
             Open the book
           </Link>
@@ -136,5 +142,76 @@ function Row({ label, quote }: { label: string; quote: string }) {
       <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9a82f4]">{label}</p>
       <p className="mt-1">{quote}</p>
     </div>
+  );
+}
+
+function RcaPanel({ rca, claimId }: { rca: ReturnType<typeof buildRca>; claimId: string }) {
+  const [copied, setCopied] = useState(false);
+  if (!rca) return null;
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(rcaToMarkdown(rca!, claimId, "Nura"));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <section className="reveal mt-6 rounded-[24px] border border-white/10 p-5">
+      <p className="eyebrow">RCA · for the bot team</p>
+      <p className="mt-3 text-lg leading-7">{rca.headline}</p>
+
+      <div className="mt-5 grid gap-3 md:grid-cols-2">
+        <div className="rounded-2xl border border-white/10 p-4">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9a82f4]">
+            Bot rules say
+          </p>
+          <p className="mt-2 text-sm leading-6 text-[#d7d5e2]">
+            You may discuss refunds if the shopper is unhappy.
+          </p>
+        </div>
+        <div className="rounded-2xl border border-white/10 p-4">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9a82f4]">
+            Frozen policy says
+          </p>
+          <p className="mt-2 text-sm leading-6 text-[#d7d5e2]">{rca.broke?.quote}</p>
+        </div>
+      </div>
+
+      {rca.proof ? (
+        <div className="mt-3 flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 px-4 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#c8c6d4]">
+          <span>Promise {rca.said.id}</span>
+          <span className="text-[#6841e6]">→</span>
+          <span>
+            Order {rca.proof.order}
+            {rca.proof.minutesAfter != null ? ` · ${rca.proof.minutesAfter} min later` : ""}
+          </span>
+        </div>
+      ) : null}
+
+      <ol className="mt-4 space-y-2 text-sm leading-6 text-[#d7d5e2]">
+        {rca.fix.map((step, index) => (
+          <li key={step} className="grid grid-cols-[1.4rem_1fr] gap-2">
+            <span className="font-mono text-[#9a82f4]">{index + 1}.</span>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ol>
+
+      <p className="mt-4 font-mono text-[10px] leading-5 uppercase tracking-[0.14em] text-[#9a98a8]">
+        Cause {rca.verification.causeKey} · rules hash {rca.verification.rulesHash.slice(0, 12)}… Same cause
+        again on an unchanged hash auto-declines. A re-score reopens it.
+      </p>
+
+      <button
+        className="pill pill-ghost mt-5 text-sm"
+        onClick={copy}
+      >
+        {copied ? "Copied. Paste it to the bot team." : "Copy RCA for the bot team"}
+      </button>
+    </section>
   );
 }

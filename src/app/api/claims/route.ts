@@ -60,5 +60,6 @@ export async function POST(request: Request) {
     incident: file.title,
     transcript: file.transcript,
     evidence,
+    rulesHash,
   });
 }
