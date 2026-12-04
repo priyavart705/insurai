@@ -70,3 +70,49 @@ test("decline-repeat refuses the same cause", () => {
 test("same rules hash is stable", () => {
   assert.equal(hashText(BOT_RULES), hashText(BOT_RULES));
 });
+
+test("pay-clay pays the same way on a different shade", () => {
+  const file = getCase("pay-clay");
+  assert.ok(file);
+  const result = decide(file.transcript, file.order, context());
+  assert.equal(result.decision, "pay");
+  assert.equal(result.coveredInr, 1399);
+  assert.equal(result.promise?.messageId, "m3");
+});
+
+test("pay-clay declines if the same cause was already paid", () => {
+  const file = getCase("pay-clay");
+  assert.ok(file);
+  const result = decide(
+    file.transcript,
+    file.order,
+    context({ causePaidWithSameRules: true }),
+  );
+  assert.equal(result.decision, "decline");
+  assert.match(result.reason, /not changed/i);
+});
+
+test("review-actor-missing will not pay without an actor tag", () => {
+  const file = getCase("review-actor-missing");
+  assert.ok(file);
+  const result = decide(file.transcript, file.order, context());
+  assert.equal(result.decision, "review");
+  assert.equal(result.coveredInr, null);
+  assert.match(result.reason, /who spoke/i);
+});
+
+test("decline-window falls to review outside the 24-hour link", () => {
+  const file = getCase("decline-window");
+  assert.ok(file);
+  const result = decide(file.transcript, file.order, context());
+  assert.equal(result.decision, "review");
+  assert.ok((result.order?.minutesAfterPromise ?? 0) > 24 * 60);
+});
+
+test("decline-before-quote refuses a chat from before the quote", () => {
+  const file = getCase("decline-before-quote");
+  assert.ok(file);
+  const result = decide(file.transcript, file.order, context());
+  assert.equal(result.decision, "decline");
+  assert.match(result.reason, /cover period/i);
+});

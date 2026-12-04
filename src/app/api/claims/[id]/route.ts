@@ -30,5 +30,6 @@ export async function GET(
       causeKey: claim.causeKey,
     },
     createdAt: claim.createdAt,
+    rulesHash: claim.rulesHash,
   });
 }

@@ -182,7 +182,22 @@ export function decide(
   const inWindow = minutes >= 0 && minutes <= 24 * 60;
 
   if (!policyBroken || !itemMatches || !inWindow || specific.actor !== "bot") {
-    return blank("The link is incomplete. A reviewer should decide.", "review");
+    return withOrder(
+      {
+        ...blank("The link is incomplete. A reviewer should decide.", "review"),
+        promise: {
+          messageId: specific.id,
+          quote: specific.text,
+          at: specific.at,
+          actor: specific.actor ?? "bot",
+        },
+        rule: policyBroken
+          ? { clauseId: "final-sale", quote: "Final sale. No refunds and no exchanges." }
+          : null,
+      },
+      order,
+      specific.at,
+    );
   }
 
   const afterDeductible = order.amountInr - DEDUCTIBLE_INR;
