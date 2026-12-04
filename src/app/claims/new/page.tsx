@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { CASES } from "@/engine/cases";
 
@@ -9,7 +9,13 @@ export default function NewClaimPage() {
   const router = useRouter();
   const [caseId, setCaseId] = useState(CASES[0].id);
   const [busy, setBusy] = useState(false);
+  const previewRef = useRef<HTMLDivElement>(null);
   const selected = CASES.find((item) => item.id === caseId) ?? CASES[0];
+
+  useEffect(() => {
+    if (caseId === CASES[0].id) return;
+    previewRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [caseId]);
 
   async function check() {
     setBusy(true);
@@ -26,28 +32,42 @@ export default function NewClaimPage() {
     <Shell>
       <p className="eyebrow">Priya sends the chat and the order</p>
       <h1 className="mt-4 max-w-[14ch] text-5xl tracking-tight md:text-6xl">
-        Five cases. One click.
+        Nine cases. One click.
       </h1>
       <div className="mt-10 grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="space-y-3">
-          {CASES.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => setCaseId(item.id)}
-              className={`block w-full rounded-[24px] border px-5 py-4 text-left transition ${
-                item.id === caseId
-                  ? "border-white bg-white text-black"
-                  : "border-white/10 bg-white/5 text-white"
-              }`}
-            >
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] opacity-60">
-                {item.eyebrow}
-              </span>
-              <span className="mt-1 block text-xl tracking-tight">{item.title}</span>
-            </button>
-          ))}
+          {CASES.map((item) => {
+            const active = item.id === caseId;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setCaseId(item.id)}
+                className={`flex w-full items-center justify-between gap-3 rounded-[24px] border px-5 py-4 text-left transition ${
+                  active
+                    ? "border-white bg-white text-black"
+                    : "border-white/10 bg-white/5 text-white"
+                }`}
+              >
+                <span>
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.18em] opacity-60">
+                    {item.eyebrow}
+                  </span>
+                  <span className="mt-1 block text-xl tracking-tight">{item.title}</span>
+                </span>
+                <span
+                  className={`font-mono text-lg ${active ? "opacity-100" : "opacity-25"}`}
+                  aria-hidden
+                >
+                  →
+                </span>
+              </button>
+            );
+          })}
         </div>
-        <section className="glass p-7">
+        <div ref={previewRef}>
+          <section className="glass scroll-mt-6 p-7">
           <p className="eyebrow">{selected.eyebrow}</p>
           <div className="mt-6 space-y-4">
             {selected.transcript.map((message) => (
@@ -65,7 +85,8 @@ export default function NewClaimPage() {
           <button className="pill pill-light mt-8" onClick={check} disabled={busy}>
             {busy ? "Checking" : "Check this claim"}
           </button>
-        </section>
+          </section>
+        </div>
       </div>
     </Shell>
   );
