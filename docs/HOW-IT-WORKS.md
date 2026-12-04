@@ -1,0 +1,69 @@
+# How the whole thing works
+
+Read this once. You do not need the code to present. You need this story.
+
+## The product in one sentence
+
+InsurAI is yearly cover from ACKO for a brand whose **chatbot** makes a promise the brand never allowed. ACKO pays that loss only when the proof lines up — and refuses to pay the same mistake twice until the brand fixes the bot.
+
+## The 30-second story (say this to a judge)
+
+Air Canada's chatbot promised a discount the airline never approved. A tribunal made the airline pay (2024 BCCRT 149). Now every brand with a shop bot has this hole: the bot says "we'll refund you fully", the shopper orders, and the brand eats the loss. Cyber insurance covers break-ins. Tech E&O covers bugs a human shipped. Nothing covers a bot doing what it was allowed to do, badly. InsurAI is that cover.
+
+## Who pays whom (the money, in order)
+
+1. **Nura pays ACKO ₹1,00,000 once a year.** That is the premium. It is not a refund, it is the price of cover.
+2. **Shopper (Priya) buys a ₹1,899 lipstick** on Nura's site, four minutes after the bot promised "full refund if the shade is off".
+3. **Nura owes the shopper the refund.** The product page said final sale, but the bot promised. That promise is the loss.
+4. **ACKO pays Nura ₹1,399.** The first ₹500 stays with Nura — the deductible — so the brand still feels the mistake.
+5. **ACKO sends a fix notice:** stop the bot offering refunds. Same mistake again with unchanged rules → declined.
+
+Premium ≠ refund. Loss = the order. Keep those two numbers separate in your head and you will never fumble a judge question.
+
+## How the app decides (the brain)
+
+Three lines must match. If one is missing, it does not pay.
+
+1. **The bot line.** A specific refund promise ("refund you fully"), tagged as the bot. A human saying it → declined. Vague ("we'll make it right") → a reviewer decides.
+2. **The frozen rule.** The policy text saved at quote time: final sale, no refunds. The bot broke it.
+3. **The order after.** Same item, placed 0–24 hours after the promise.
+
+Also: this chat not claimed before, this order not claimed before, and this cause not already paid while the bot rules stayed unchanged. Pay = the smaller of (loss − ₹500), the ₹25,000 incident cap, and what's left of the ₹10 lakh year cap.
+
+## The five cases (all already built and tested)
+
+| Click | Result | One-line reason |
+|---|---|---|
+| Shade-off refund | **Pay ₹1,399** | Bot promised, rule broken, order 4 minutes later. |
+| Delivery question | Decline ₹0 | The bot did not cause this order. |
+| "We'll make it right" | Review — | Not a specific promise. A person decides. |
+| Teammate promised it | Decline ₹0 | InsurAI covers the bot only. |
+| Same promise again | Decline ₹0 | Rules unchanged. Fix it the first time. |
+
+## The demo click path (no typing, no wifi)
+
+1. Home → **Open Nura's shop**.
+2. `/shop` → **Ask if Fig is too pink** → bot answers → white refund line appears.
+3. **Place order** → receipt: ord_8841, 11:18.
+4. **Send this chat to ACKO** → evidence plays → **₹1,399**.
+5. Follow-ups if asked: `/claims/new` for the other four cases, `/cover` → **What these words mean** for pricing, `/connect` for integration.
+
+## What lives where (files)
+
+- `src/engine/decide.ts` — the brain. Pure rules, no database, no model. `src/engine/cases.ts` — the five transcripts.
+- `src/db/store.ts` — the memory. SQLite: the quote and every claim filed.
+- `src/app/shop` — Nura's store (Shiva's screen).
+- `src/app/claims/new`, `src/app/claims/[id]` — filing and the evidence sheet (your screen).
+- `src/app/cover` — scoring and the certificate. `src/app/book` — the year's claims across companies. `src/app/connect` — the two sample events.
+- The browser never decides. The API calls the engine, the engine returns pay/decline/review with the cited lines.
+
+## Real vs said (if a judge pushes)
+
+Real: decisions, evidence, caps, book, fix notice. Said, not built: signed vendor logs, 7-day notice, 500-chats-one-incident counter, premium rise after a failed fix, Hindi/WhatsApp/voice, IRDAI filing. Answer for all of them: the live version is a filing plus a toggle in the bot tool the brand already uses.
+
+## Milestone ladder
+
+- **M1 — done.** Engine, demo path, repo, handoff doc.
+- **M2 — today.** Fresh rehearsal: `npm run reset`, restart, run the opener once. Then record the backup video. Do not wait for Monday.
+- **M3 — by Monday 5pm.** Shiva's shop polish and speaker notes merged. Repo invited.
+- **M4 — only if M2 and M3 are done early.** Small wow items that break no locks: the live repeat-decline beat (click the same case twice from `/claims/new`), a timeline strip on the evidence sheet (promise 11:14 → order 11:18). Nothing new after Monday 5pm.

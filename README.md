@@ -2,7 +2,7 @@
 
 ACKO cover for a chatbot promise the brand did not make. Ackathon prototype.
 
-Closed spec: `docs/PRD.md`. Shiva Labana starts at `docs/SHIVA.md`.
+Closed spec: `docs/PRD.md`. Shiva Labana starts at `docs/SHIVA.md`. New to the repo? Read `docs/HOW-IT-WORKS.md` first.
 
 ```bash
 npm install
