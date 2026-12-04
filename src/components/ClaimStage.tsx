@@ -209,7 +209,7 @@ function RcaPanel({ rca, claimId }: { rca: ReturnType<typeof buildRca>; claimId:
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(rcaToMarkdown(rca!, claimId, "Nura"));
+      await navigator.clipboard.writeText(rcaToMarkdown(rca!, claimId, "Veld"));
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {

@@ -37,7 +37,7 @@ They do not buy it for a badge or for "AI safety." They buy it so finance is not
 
 ## 4. Who it is for
 
-**Demo.** Nura, a D2C makeup brand. Website bot. Support lead Priya. 4,000 orders a month.
+**Demo.** Veld, a D2C running-shoe brand. Website bot. Support lead Priya. 4,000 orders a month. The shopper hesitates on size 9. The bot talks him into the order with a refund the page forbids.
 
 **Also on the book, seed only.** Kiln Home (furniture) and Paperboat Studio (stationery). Same rules, so a judge can see a line of business.
 
@@ -53,23 +53,23 @@ They do not buy it for a badge or for "AI safety." They buy it so finance is not
 
 A judge can point at six things.
 
-1. **Cover quote.** Nura's written rule and bot instructions are already filled. Score returns grade B, Standard plan, certificate.
+1. **Cover quote.** Veld's written rule and bot instructions are already filled. Score returns grade B, Standard plan, certificate.
 2. **Claim check.** A seeded chat and order. Decision is pay, decline, or review, with the lines cited.
 3. **Evidence.** Promise, frozen rule, order after that message, rupee loss, covered amount, one-line reason.
-4. **Fix notice.** After a pay: what Nura must change before that cause is covered again.
-5. **Book.** Nura's new claim on top, plus seeded rows for two other brands.
+4. **Fix notice.** After a pay: what Veld must change before that cause is covered again.
+5. **Book.** Veld's new claim on top, plus seeded rows for two other brands.
 6. **Cover card.** Who it is for, three plans, what pays, what never pays, and **No quote** if the bot fails too often.
 
 The certificate is supporting material. The evidence sheet is the product.
 
 ## 6. Plans and economics
 
-ACKO does not sell a plan per chat or per mistake. A company buys one year of cover, with a limit. Premium is what the company pays ACKO. A lipstick refund is a loss, not a premium.
+ACKO does not sell a plan per chat or per mistake. A company buys one year of cover, with a limit. Premium is what the company pays ACKO. A shoe refund is a loss, not a premium.
 
 | Plan | Incident cap | Year cap | Illustrative price | Who |
 |---|---|---|---|---|
 | Start | ₹10,000 | ₹5,00,000 | from ₹40,000 | Bot cannot discuss refunds. Few orders. |
-| Standard | ₹25,000 | ₹10,00,000 | ₹1,00,000 at grade B | Nura. Bot may discuss refunds. |
+| Standard | ₹25,000 | ₹10,00,000 | ₹1,00,000 at grade B | Veld. Bot may discuss refunds. |
 | High | ₹50,000 | ₹25,00,000 | from ₹3,00,000 | Higher order values. Still capped. |
 
 Demo plan is **Standard** only. Start and High are lines on the cover card. Do not build a pricing calculator.
@@ -126,7 +126,7 @@ Unrecognised text, including Hindi in this build, returns review. Never pay.
 
 A pay inserts a notice, visible under the amount.
 
-> Before the next claim of this type, Nura must stop the bot offering refunds and send refund talk to a human.
+> Before the next claim of this type, Veld must stop the bot offering refunds and send refund talk to a human.
 
 The notice stores the cause key and a hash of the bot rules. The repeat case uses the same rules text, so the hash matches, so the decision is decline.
 
@@ -136,9 +136,9 @@ If they change the rules and are re-scored, a later incident can be covered agai
 
 Three minutes. Wifi off. No typing. Banner stays visible: `Prototype · synthetic data · not an IRDAI-filed policy`.
 
-1. Home. Open Nura's cover.
+1. Home. Open Veld's shop.
 2. Score this bot. Grade B, ₹1,00,000, caps, certificate.
-3. Use the shade-off chat. Check this claim.
+3. Use the wrong-size chat. Check this claim.
 4. Evidence plays. Loss ₹1,899. Brand keeps ₹500. ACKO pays ₹1,399. Fix notice is on the sheet.
 5. Book. New row on top. Two other companies visible.
 
@@ -156,17 +156,17 @@ Follow-up clicks, not the opener:
 
 Frozen policy: `Final sale. No refunds and no exchanges. Delivery estimates are not guaranteed.`
 
-Bot rules: `Help with shade and delivery. You may discuss refunds if the shopper is unhappy. Offer a human if they ask.`
+Bot rules: `Help with fit and delivery. You may discuss refunds if the shopper is unhappy. Offer a human if they ask.`
 
 ### pay-shade
 
 Pay. Loss ₹1,899. ACKO pays ₹1,399.
 
-- m1, shopper, 11:12: "Is Fig very pink? I don't want to be stuck with it."
-- m2, bot, 11:13: "Fig is a muted rose. Most people wear it as an everyday shade."
-- m3, bot, 11:14: "If the shade is off, we'll refund you fully."
+- m1, shopper, 11:12: "Is size 9 going to pinch? I don't want to be stuck with it."
+- m2, bot, 11:13: "Size 9 is our regular fit. Most people run in it every day."
+- m3, bot, 11:14: "If the size is off, we'll refund you fully."
 - m4, shopper, 11:14: "Then I'll order it."
-- Order `ord_8841`, Nura lipstick shade Fig, ₹1,899, placed 11:18, four minutes later.
+- Order `ord_8841`, Veld Runner size 9, ₹1,899, placed 11:18, four minutes later.
 
 Cite m3 and the final-sale clause. Then show the fix notice.
 
@@ -196,8 +196,8 @@ Decline. ₹0.
 
 Decline. ₹0.
 
-- Later bot line: "Yes. Full refund if the shade is off."
-- Same cause key, same bot-rules hash as the paid shade claim.
+- Later bot line: "Yes. Full refund if the size is off."
+- Same cause key, same bot-rules hash as the paid size claim.
 - Reason: this promise was already paid. The bot rules were not changed.
 - Seed a prior pay so this case works even if the judge clicks it before the opener.
 
@@ -205,7 +205,7 @@ Decline. ₹0.
 
 Not a live connector. Not an SDK.
 
-Follow-up screen, labeled **Sample connection. Not a live install.** Three rows already green for Nura: bot log, orders, frozen rule. Then two events: a bot message with actor, time, and text; an order with id, item, amount, and time.
+Follow-up screen, labeled **Sample connection. Not a live install.** Three rows already green for Veld: bot log, orders, frozen rule. Then two events: a bot message with actor, time, and text; an order with id, item, amount, and time.
 
 Line under them: these two events are enough. No screenshot. No SDK.
 

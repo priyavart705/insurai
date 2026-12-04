@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { HelpButton } from "@/components/Help";
 import { Shell } from "@/components/Shell";
+import { BOT_RULES } from "@/engine/cases";
 import { inr } from "@/lib/money";
 
 type Quote = {
@@ -20,9 +21,9 @@ type Quote = {
 };
 
 const coverCard = [
-  ["Who", "An Indian brand with a shop bot. The buyer is the brand, not the shopper. Demo brand is Nura."],
+  ["Who", "An Indian brand with a shop bot. The buyer is the brand, not the shopper. Demo brand is Veld."],
   ["Start", "₹10,000 an incident. ₹5 lakh a year. From ₹40,000. The bot cannot discuss refunds."],
-  ["Standard", "₹25,000 an incident. ₹10 lakh a year. ₹1,00,000. Nura. The bot may discuss refunds."],
+  ["Standard", "₹25,000 an incident. ₹10 lakh a year. ₹1,00,000. Veld. The bot may discuss refunds."],
   ["High", "₹50,000 an incident. ₹25 lakh a year. From ₹3,00,000. Higher orders. Still capped."],
   ["Pays", "A bot refund promise that breaks the frozen rule, then a matching order within 24 hours. ACKO pays after the first ₹500."],
   ["Does not pay", "A human promise. A delivery question. The same cause if the bot rules were not changed."],
@@ -41,7 +42,7 @@ function quoteDate(iso: string) {
 
 const plans = [
   ["Start", "₹10,000", "₹5 lakh", "From ₹40,000", "Bot cannot discuss refunds"],
-  ["Standard", "₹25,000", "₹10 lakh", "₹1,00,000", "Nura. Bot may discuss refunds"],
+  ["Standard", "₹25,000", "₹10 lakh", "₹1,00,000", "Veld. Bot may discuss refunds"],
   ["High", "₹50,000", "₹25 lakh", "From ₹3,00,000", "Higher orders. Still capped"],
 ];
 
@@ -59,7 +60,7 @@ export default function CoverPage() {
   return (
     <Shell>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="eyebrow">Nura · website bot · 4,000 orders / month</p>
+        <p className="eyebrow">Veld · website bot · 4,000 orders / month</p>
         <HelpButton />
       </div>
       <h1 className="mt-4 max-w-[16ch] text-5xl tracking-tight md:text-6xl">
@@ -77,10 +78,7 @@ export default function CoverPage() {
           <p className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-[#9a98a8]">
             What the bot is allowed to say
           </p>
-          <p className="mt-4 leading-7 text-[#c8c6d4]">
-            Help with shade and delivery. You may discuss refunds if the shopper
-            is unhappy. Offer a human if they ask.
-          </p>
+          <p className="mt-4 leading-7 text-[#c8c6d4]">{BOT_RULES}</p>
           <button className="pill pill-light mt-8" onClick={score} disabled={busy}>
             {busy ? "Scoring" : "Score this bot"}
           </button>
@@ -130,7 +128,7 @@ export default function CoverPage() {
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="eyebrow">Certificate · synthetic</p>
-              <h2 className="mt-3 text-3xl tracking-tight">Nura is on Standard.</h2>
+              <h2 className="mt-3 text-3xl tracking-tight">Veld is on Standard.</h2>
             </div>
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#9a98a8]">
               {quote.id}
@@ -140,7 +138,7 @@ export default function CoverPage() {
           </div>
           <dl className="mt-6 grid gap-3 text-sm md:grid-cols-2">
             {[
-              ["Holder", "Nura"],
+              ["Holder", "Veld"],
               ["Grade", quote.grade],
               ["Plan", quote.plan ?? "—"],
               ["Premium", `${inr(quote.premiumInr)} / year, before GST`],

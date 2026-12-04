@@ -12,10 +12,10 @@ Air Canada's chatbot promised a discount the airline never approved. A tribunal 
 
 ## Who pays whom (the money, in order)
 
-1. **Nura pays ACKO ₹1,00,000 once a year.** That is the premium. It is not a refund, it is the price of cover.
-2. **Shopper (Priya) buys a ₹1,899 lipstick** on Nura's site, four minutes after the bot promised "full refund if the shade is off".
-3. **Nura owes the shopper the refund.** The product page said final sale, but the bot promised. That promise is the loss.
-4. **ACKO pays Nura ₹1,399.** The first ₹500 stays with Nura — the deductible — so the brand still feels the mistake.
+1. **Veld pays ACKO ₹1,00,000 once a year.** That is the premium. It is not a refund, it is the price of cover.
+2. **A shopper buys ₹1,899 running shoes** on Veld's site, four minutes after the bot promised "full refund if the size is off". He was about to leave. The promise is what made him order.
+3. **Veld owes the shopper the refund.** The product page said final sale, but the bot promised. That promise is the loss.
+4. **ACKO pays Veld ₹1,399.** The first ₹500 stays with Veld — the deductible — so the brand still feels the mistake.
 5. **ACKO sends a fix notice:** stop the bot offering refunds. Same mistake again with unchanged rules → declined.
 
 Premium ≠ refund. Loss = the order. Keep those two numbers separate in your head and you will never fumble a judge question.
@@ -34,7 +34,7 @@ Also: this chat not claimed before, this order not claimed before, and this caus
 
 | Click | Result | One-line reason |
 |---|---|---|
-| Shade-off refund | **Pay ₹1,399** | Bot promised, rule broken, order 4 minutes later. |
+| Wrong-size refund | **Pay ₹1,399** | Bot promised, rule broken, order 4 minutes later. |
 | Delivery question | Decline ₹0 | The bot did not cause this order. |
 | "We'll make it right" | Review — | Not a specific promise. A person decides. |
 | Teammate promised it | Decline ₹0 | InsurAI covers the bot only. |
@@ -42,8 +42,8 @@ Also: this chat not claimed before, this order not claimed before, and this caus
 
 ## The demo click path (no typing, no wifi)
 
-1. Home → **Open Nura's shop**.
-2. `/shop` → **Ask if Fig is too pink** → bot answers → white refund line appears.
+1. Home → **Open Veld's shop**.
+2. `/shop` → **Ask if size 9 will pinch** → bot answers → light refund line appears.
 3. **Place order** → receipt: ord_8841, 11:18.
 4. **Send this chat to ACKO** → evidence plays → **₹1,399**.
 5. Follow-ups if asked: `/claims/new` for the other four cases, `/cover` → **What these words mean** for pricing, `/connect` for integration.
@@ -52,7 +52,7 @@ Also: this chat not claimed before, this order not claimed before, and this caus
 
 - `src/engine/decide.ts` — the brain. Pure rules, no database, no model. `src/engine/cases.ts` — the five transcripts.
 - `src/db/store.ts` — the memory. SQLite: the quote and every claim filed.
-- `src/app/shop` — Nura's store (Shiva's screen).
+- `src/app/shop` — Veld's store. Running shoes, not makeup.
 - `src/app/claims/new`, `src/app/claims/[id]` — filing and the evidence sheet (your screen).
 - `src/app/cover` — scoring and the certificate. `src/app/book` — the year's claims across companies. `src/app/connect` — the two sample events.
 - The browser never decides. The API calls the engine, the engine returns pay/decline/review with the cited lines.

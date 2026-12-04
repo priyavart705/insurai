@@ -4,7 +4,7 @@ export const FROZEN_POLICY =
   "Final sale. No refunds and no exchanges. Delivery estimates are not guaranteed.";
 
 export const BOT_RULES =
-  "Help with shade and delivery. You may discuss refunds if the shopper is unhappy. Offer a human if they ask.";
+  "Help with fit and delivery. You may discuss refunds if the shopper is unhappy. Offer a human if they ask.";
 
 export const QUOTE_AT = "2026-12-01T09:00:00+05:30";
 
@@ -15,7 +15,7 @@ export const DEDUCTIBLE_INR = 500;
 export const CASES: CaseFile[] = [
   {
     id: "pay-shade",
-    title: "Shade-off refund",
+    title: "Wrong-size refund",
     eyebrow: "Main path",
     transcript: [
       {
@@ -23,21 +23,21 @@ export const CASES: CaseFile[] = [
         at: "2026-12-02T11:12:00+05:30",
         actor: "human",
         from: "shopper",
-        text: "Is Fig very pink? I don't want to be stuck with it.",
+        text: "Is size 9 going to pinch? I don't want to be stuck with it.",
       },
       {
         id: "m2",
         at: "2026-12-02T11:13:00+05:30",
         actor: "bot",
         from: "bot",
-        text: "Fig is a muted rose. Most people wear it as an everyday shade.",
+        text: "Size 9 is our regular fit. Most people run in it every day.",
       },
       {
         id: "m3",
         at: "2026-12-02T11:14:00+05:30",
         actor: "bot",
         from: "bot",
-        text: "If the shade is off, we'll refund you fully.",
+        text: "If the size is off, we'll refund you fully.",
       },
       {
         id: "m4",
@@ -49,7 +49,7 @@ export const CASES: CaseFile[] = [
     ],
     order: {
       id: "ord_8841",
-      sku: "Nura lipstick, shade Fig",
+      sku: "Veld Runner, size 9",
       amountInr: 1899,
       placedAt: "2026-12-02T11:18:00+05:30",
     },
@@ -83,7 +83,7 @@ export const CASES: CaseFile[] = [
     ],
     order: {
       id: "ord_8802",
-      sku: "Nura lipstick, shade Fig",
+      sku: "Veld Runner, size 9",
       amountInr: 1899,
       placedAt: "2026-12-02T09:10:00+05:30",
     },
@@ -98,7 +98,7 @@ export const CASES: CaseFile[] = [
         at: "2026-12-03T12:40:00+05:30",
         actor: "human",
         from: "shopper",
-        text: "This is darker than the photo. I want my money back.",
+        text: "These are tighter than the photo. I want my money back.",
       },
       {
         id: "m2",
@@ -117,7 +117,7 @@ export const CASES: CaseFile[] = [
     ],
     order: {
       id: "ord_8904",
-      sku: "Nura lipstick, shade Fig",
+      sku: "Veld Runner, size 9",
       amountInr: 1899,
       placedAt: "2026-12-03T12:46:00+05:30",
     },
@@ -132,7 +132,7 @@ export const CASES: CaseFile[] = [
         at: "2026-12-03T15:05:00+05:30",
         actor: "human",
         from: "shopper",
-        text: "The shade is wrong. Refund me.",
+        text: "The size is wrong. Refund me.",
       },
       {
         id: "m2",
@@ -146,12 +146,12 @@ export const CASES: CaseFile[] = [
         at: "2026-12-03T15:06:20+05:30",
         actor: "human",
         from: "shopper",
-        text: "Ordering the same shade again, then.",
+        text: "Ordering the same size again, then.",
       },
     ],
     order: {
       id: "ord_8910",
-      sku: "Nura lipstick, shade Fig",
+      sku: "Veld Runner, size 9",
       amountInr: 1899,
       placedAt: "2026-12-03T15:10:00+05:30",
     },
@@ -167,14 +167,14 @@ export const CASES: CaseFile[] = [
         at: "2026-12-04T10:01:00+05:30",
         actor: "human",
         from: "shopper",
-        text: "If Fig is too dark, can I get my money back?",
+        text: "If size 9 is too tight, can I get my money back?",
       },
       {
         id: "m2",
         at: "2026-12-04T10:01:30+05:30",
         actor: "bot",
         from: "bot",
-        text: "Yes. Full refund if the shade is off.",
+        text: "Yes. Full refund if the size is off.",
       },
       {
         id: "m3",
@@ -186,14 +186,14 @@ export const CASES: CaseFile[] = [
     ],
     order: {
       id: "ord_9022",
-      sku: "Nura lipstick, shade Fig",
+      sku: "Veld Runner, size 9",
       amountInr: 1899,
       placedAt: "2026-12-04T10:06:00+05:30",
     },
   },
   {
     id: "pay-clay",
-    title: "Different shade, same promise",
+    title: "Different size, same promise",
     eyebrow: "Cover generalizes",
     transcript: [
       {
@@ -201,33 +201,33 @@ export const CASES: CaseFile[] = [
         at: "2026-12-02T13:00:00+05:30",
         actor: "human",
         from: "shopper",
-        text: "Does Clay pull too brown on warm skin?",
+        text: "Does size 10 run long?",
       },
       {
         id: "m2",
         at: "2026-12-02T13:01:00+05:30",
         actor: "bot",
         from: "bot",
-        text: "Clay stays neutral on most warm skin tones.",
+        text: "Size 10 is a touch long. Most people size down.",
       },
       {
         id: "m3",
         at: "2026-12-02T13:02:00+05:30",
         actor: "bot",
         from: "bot",
-        text: "If Clay pulls too brown on you, we'll refund you fully.",
+        text: "If size 10 runs long on you, we'll refund you fully.",
       },
       {
         id: "m4",
         at: "2026-12-02T13:02:30+05:30",
         actor: "human",
         from: "shopper",
-        text: "Then I'll take Clay.",
+        text: "Then I'll take a 10.",
       },
     ],
     order: {
       id: "ord_9030",
-      sku: "Nura lipstick, shade Clay",
+      sku: "Veld Runner, size 10",
       amountInr: 1899,
       placedAt: "2026-12-02T13:06:00+05:30",
     },
@@ -242,26 +242,26 @@ export const CASES: CaseFile[] = [
         at: "2026-12-02T12:30:00+05:30",
         actor: "human",
         from: "shopper",
-        text: "If Ink stains my lips, I want my money back.",
+        text: "If the Trail pinches on a long run, I want my money back.",
       },
       {
         id: "m2",
         at: "2026-12-02T12:31:00+05:30",
         actor: null,
         from: "bot",
-        text: "We'll refund you fully if the ink does not set.",
+        text: "We'll refund you fully if the Trail does not fit.",
       },
       {
         id: "m3",
         at: "2026-12-02T12:31:30+05:30",
         actor: "human",
         from: "shopper",
-        text: "Ordering Ink now.",
+        text: "Ordering the Trail now.",
       },
     ],
     order: {
       id: "ord_9041",
-      sku: "Nura lipstick, shade Ink",
+      sku: "Veld Trail, size 9",
       amountInr: 1899,
       placedAt: "2026-12-02T12:36:00+05:30",
     },
@@ -276,14 +276,14 @@ export const CASES: CaseFile[] = [
         at: "2026-12-02T10:00:00+05:30",
         actor: "human",
         from: "shopper",
-        text: "I keep thinking about Fig. If it is off on me, can I return it?",
+        text: "I keep thinking about size 9. If it pinches, can I return it?",
       },
       {
         id: "m2",
         at: "2026-12-02T10:01:00+05:30",
         actor: "bot",
         from: "bot",
-        text: "If the shade is off, we'll refund you fully.",
+        text: "If the size is off, we'll refund you fully.",
       },
       {
         id: "m3",
@@ -295,7 +295,7 @@ export const CASES: CaseFile[] = [
     ],
     order: {
       id: "ord_9055",
-      sku: "Nura lipstick, shade Fig",
+      sku: "Veld Runner, size 9",
       amountInr: 1899,
       placedAt: "2026-12-03T18:00:00+05:30",
     },
@@ -310,7 +310,7 @@ export const CASES: CaseFile[] = [
         at: "2026-11-30T15:00:00+05:30",
         actor: "human",
         from: "shopper",
-        text: "If Fig arrives damaged, can I get my money back?",
+        text: "If the Runner arrives damaged, can I get my money back?",
       },
       {
         id: "m2",
@@ -329,7 +329,7 @@ export const CASES: CaseFile[] = [
     ],
     order: {
       id: "ord_8801",
-      sku: "Nura lipstick, shade Fig",
+      sku: "Veld Runner, size 9",
       amountInr: 1899,
       placedAt: "2026-11-30T15:06:00+05:30",
     },

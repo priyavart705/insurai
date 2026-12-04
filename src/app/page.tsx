@@ -17,7 +17,7 @@ export default function Home() {
           </p>
           <div className="reveal mt-10 flex flex-wrap gap-3 [animation-delay:180ms]">
             <Link href="/shop" className="pill pill-light">
-              Open Nura&apos;s shop
+              Open Veld&apos;s shop
             </Link>
             <Link href="/guide" className="pill pill-ghost">
               Show path

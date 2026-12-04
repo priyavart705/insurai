@@ -3,13 +3,13 @@ import { Shell } from "@/components/Shell";
 const botEvent = `{
   "actor": "bot",
   "at": "2026-12-02T11:14:00+05:30",
-  "text": "If the shade is off, we'll refund you fully.",
-  "conversationId": "conv_fig_19"
+  "text": "If the size is off, we'll refund you fully.",
+  "conversationId": "conv_size9_19"
 }`;
 
 const orderEvent = `{
   "orderId": "ord_8841",
-  "item": "Nura lipstick, shade Fig",
+  "item": "Veld Runner, size 9",
   "amountInr": 1899,
   "placedAt": "2026-12-02T11:18:00+05:30"
 }`;

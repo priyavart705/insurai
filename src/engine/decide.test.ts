@@ -71,7 +71,7 @@ test("same rules hash is stable", () => {
   assert.equal(hashText(BOT_RULES), hashText(BOT_RULES));
 });
 
-test("pay-clay pays the same way on a different shade", () => {
+test("pay-clay pays the same way on a different size", () => {
   const file = getCase("pay-clay");
   assert.ok(file);
   const result = decide(file.transcript, file.order, context());

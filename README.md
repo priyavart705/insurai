@@ -11,7 +11,7 @@ npm run dev
 
 Open http://localhost:3000.
 
-Demo path: Open Nura's shop → Ask if Fig is too pink → Place order → Send this chat to ACKO. The promise line must stay `If the shade is off, we'll refund you fully.`
+Demo path: Open Veld's shop → Ask if size 9 will pinch → Place order → Send this chat to ACKO. The promise line must stay `If the size is off, we'll refund you fully.`
 
 Before the show, reset the book:
 

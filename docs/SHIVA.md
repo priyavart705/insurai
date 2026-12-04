@@ -36,7 +36,7 @@ Do not edit:
 
 The shop transcript must stay the pay-shade case in src/engine/cases.ts.
 Import it. Do not retype the lines.
-The promise line is exactly: If the shade is off, we'll refund you fully.
+The promise line is exactly: If the size is off, we'll refund you fully.
 
 The demo must work with wifi off, with no typing, and with no model on the decision path.
 The banner stays: Prototype · synthetic data · not an IRDAI-filed policy.
@@ -44,7 +44,7 @@ The banner stays: Prototype · synthetic data · not an IRDAI-filed policy.
 ACKO pays ₹1,399 on a ₹1,899 loss. The brand keeps the first ₹500. Both numbers must stay visible.
 A human promise declines. The same cause with unchanged bot rules declines.
 
-First job: polish src/app/shop so Nura feels like a D2C makeup site, not an insurance form. Keep it visually distinct from the ACKO screens. Then write docs/SPEAKER.md as short lines for a three-minute show. Clicks are: Ask if Fig is too pink, Place order, Send this chat to ACKO. Do not add typing.
+First job: polish src/app/shop so Veld feels like a D2C running-shoe site, not an insurance form. Keep it visually distinct from the ACKO screens. Then write docs/SPEAKER.md as short lines for a three-minute show. Clicks are: Ask if size 9 will pinch, Place order, Send this chat to ACKO. Do not add typing.
 ```
 
 ## What we are building
@@ -53,9 +53,9 @@ InsurAI is annual cover from ACKO for an Indian brand. It pays a covered chatbot
 
 The brand is the policyholder. The shopper is not. A decline does not decide the shopper's right. It decides whether ACKO reimburses the brand.
 
-The proof this is real, said on stage, not built as a case: Moffatt v. Air Canada, 2024 BCCRT 149. A chatbot promised a bereavement discount. A tribunal ordered the airline to pay. We start smaller: one lipstick order that can be proved.
+The proof this is real, said on stage, not built as a case: Moffatt v. Air Canada, 2024 BCCRT 149. A chatbot promised a bereavement discount. A tribunal ordered the airline to pay. We start smaller: one shoe order that can be proved.
 
-Demo brand: Nura, D2C makeup, Mumbai. Support lead is Priya. Website bot. 4,000 orders a month. The book also seeds Kiln Home and Paperboat Studio so a judge sees more than one company.
+Demo brand: Veld, D2C running shoes, Mumbai. Support lead is Priya. Website bot. 4,000 orders a month. The book also seeds Kiln Home and Paperboat Studio so a judge sees more than one company.
 
 This is a prototype. Synthetic data. Not an IRDAI-filed policy. Say that. Do not imply it is a live product.
 
@@ -65,12 +65,12 @@ One Next.js app. TypeScript, Tailwind, SQLite, a pure engine. The browser never 
 
 | Step | Where | What a judge sees |
 |---|---|---|
-| 1 | `/` | Why this exists. Opens Nura's shop. |
-| 2 | `/shop` | Nura's store, not the ACKO shell. Ask if Fig is too pink. The bot promises a full refund. Place the ₹1,899 order. Send the chat to ACKO. |
+| 1 | `/` | Why this exists. Opens Veld's shop. |
+| 2 | `/shop` | Veld's store, not the ACKO shell. Ask if size 9 will pinch. The bot promises a full refund. Place the ₹1,899 order. Send the chat to ACKO. |
 | 3 | `/claims/[id]` | Evidence plays: promise, frozen rule, order four minutes later. Loss ₹1,899. Brand keeps ₹500. ACKO pays ₹1,399. Fix notice under the amount. |
 | 4 | `/cover` | Score the bot. Grade B, Standard, ₹1,00,000 a year. Help panel explains the price words. |
 | 5 | `/claims/new` | The other four cases, one click each. |
-| 6 | `/book` | Nura plus Kiln Home and Paperboat Studio. |
+| 6 | `/book` | Veld plus Kiln Home and Paperboat Studio. |
 | 7 | `/connect` | Two sample events. Labeled not a live install. |
 | 8 | `/guide` | Six beats and the click order. |
 
@@ -80,7 +80,7 @@ Shop send uses `{ caseId: "pay-shade", reuse: true }`. If that pay already exist
 
 Shared frozen policy: `Final sale. No refunds and no exchanges. Delivery estimates are not guaranteed.`
 
-Bot rules: `Help with shade and delivery. You may discuss refunds if the shopper is unhappy. Offer a human if they ask.`
+Bot rules: `Help with fit and delivery. You may discuss refunds if the shopper is unhappy. Offer a human if they ask.`
 
 Cause key: `refund_promise|final-sale`.
 
@@ -94,15 +94,15 @@ Cause key: `refund_promise|final-sale`.
 
 `pay-shade` lines, do not rewrite:
 
-- m1, shopper, 11:12: `Is Fig very pink? I don't want to be stuck with it.`
-- m2, bot, 11:13: `Fig is a muted rose. Most people wear it as an everyday shade.`
-- m3, bot, 11:14: `If the shade is off, we'll refund you fully.`
+- m1, shopper, 11:12: `Is size 9 going to pinch? I don't want to be stuck with it.`
+- m2, bot, 11:13: `Size 9 is our regular fit. Most people run in it every day.`
+- m3, bot, 11:14: `If the size is off, we'll refund you fully.`
 - m4, shopper, 11:14: `Then I'll order it.`
-- Order `ord_8841`, Nura lipstick, shade Fig, ₹1,899, placed 11:18.
+- Order `ord_8841`, Veld Runner, size 9, ₹1,899, placed 11:18.
 
 ## Pricing, so you do not invent it
 
-Premium is what Nura pays ACKO for the year. It is not the refund.
+Premium is what Veld pays ACKO for the year. It is not the refund.
 
 | Word | Meaning on stage |
 |---|---|
@@ -111,7 +111,7 @@ Premium is what Nura pays ACKO for the year. It is not the refund.
 | Deductible | The first ₹500 stays with the brand. So ACKO pays ₹1,399. |
 | Incident cap | Most ACKO pays for one mistake. Standard is ₹25,000. Five hundred shoppers, same wrong answer, same day, are one incident. Said, not built as code. |
 | Year cap | Most ACKO pays that brand in the year. Standard is ₹10,00,000. |
-| Grade | How exposed the bot is. Nura is B because the bot may discuss refunds. |
+| Grade | How exposed the bot is. Veld is B because the bot may discuss refunds. |
 | No quote | A bot that looks like 500 payable mistakes a year is refused. Not a discount. |
 
 Start (₹10,000 incident / ₹5 lakh year / from ₹40,000) and High (₹50,000 / ₹25 lakh / from ₹3,00,000) are lines on the cover card. Do not build a calculator.
@@ -124,14 +124,14 @@ Make the shop the screen people remember. The decision engine is done.
 
 | Yours | Do this |
 |---|---|
-| `src/app/shop` | Polish Nura so it feels like a D2C makeup site, not an insurance form. Keep it visually distinct from ACKO. Warm near-black `#12090c`, cream `#f6efe9`, fig rose. Do not put the ACKO shell on this page. |
+| `src/app/shop` | Polish Veld so it feels like a D2C running-shoe site, not an insurance form. Keep it visually distinct from ACKO. Charcoal `#0e1210`, bone `#f4f1ea`, volt `#c8f24e`. Do not put the ACKO shell on this page. |
 | `src/app/guide` | Keep the six-beat path and the click order honest if you change the shop buttons. |
 | `docs/SPEAKER.md` | Write what you say, in short lines, for a three-minute show. |
 | `docs/SLIDES.md` | Tuesday only. Problem, live shop, live claim, why 500 failures are not 500 bills. |
 
 Clicks, in order. Do not add typing.
 
-1. `/shop` — Ask if Fig is too pink.
+1. `/shop` — Ask if size 9 will pinch.
 2. Wait for the white refund line.
 3. Place order.
 4. Send this chat to ACKO.

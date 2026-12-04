@@ -46,7 +46,7 @@ export async function POST(request: Request) {
   const claim = insertClaim({
     quoteId: quote.id,
     merchantId: "nura",
-    merchantName: "Nura",
+    merchantName: "Veld",
     caseId: file.id,
     incident: file.title,
     evidence,

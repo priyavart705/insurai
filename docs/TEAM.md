@@ -11,14 +11,14 @@ Shiva Labana is unavailable. Priya owns everything below until the show. The lan
 
 ## Shiva Labana
 
-- `src/app/shop`. Nura’s store and the scripted bot. Make this the screen people remember.
+- `src/app/shop`. Veld’s store and the scripted bot. Running shoes. Make this the screen people remember.
 - `src/app/guide` and any speaker notes. The six-beat show path.
 - Slides. Problem, live shop, live claim, why ACKO does not pay 500 failures.
 - Rehearsal. One person clicks. Shiva talks, or the other way around. Pick it Tuesday and do not switch on Wednesday.
 
 ## Do not split
 
-The shade-off transcript. If the shop bot says different words from the claim engine, the demo lies. The promise line stays: `If the shade is off, we'll refund you fully.`
+The wrong-size transcript. If the shop bot says different words from the claim engine, the demo lies. The promise line stays: `If the size is off, we'll refund you fully.`
 
 ## Show order
 

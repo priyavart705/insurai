@@ -2,7 +2,7 @@
 
 Ten questions a judge will actually ask. One-line answers. Do not build any of these.
 
-**1. Why would Nura pay ₹1,00,000 a year for this?**
+**1. Why would Veld pay ₹1,00,000 a year for this?**
 They are already eating these refunds with no cap and no proof; ₹1 lakh buys a ₹25,000-per-incident cap, a ₹10 lakh year cap, and a fix loop that makes the bot stop doing it.
 
 **2. Isn't this just cyber insurance?**

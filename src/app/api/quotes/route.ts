@@ -28,7 +28,7 @@ export async function POST() {
 function shape(quote: NonNullable<ReturnType<typeof getQuote>>) {
   return {
     id: quote.id,
-    merchant: "Nura",
+    merchant: "Veld",
     grade: quote.grade,
     plan: quote.plan,
     premiumInr: quote.premium_inr,

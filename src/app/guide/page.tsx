@@ -1,11 +1,11 @@
 import { Shell } from "@/components/Shell";
 
 const steps = [
-  ["01", "Shop", "A shopper asks Nura's bot about Fig. The bot promises a full refund. The product page says final sale."],
-  ["02", "Order", "She places the ₹1,899 order four minutes later. The brand now has a bill it did not mean to create."],
+  ["01", "Shop", "A shopper asks Veld's bot if size 9 will pinch. The bot promises a full refund. The product page says final sale."],
+  ["02", "Order", "He places the ₹1,899 order four minutes later. The brand now has a bill it did not mean to create."],
   ["03", "Quote", "ACKO already scored that bot. Grade B. ₹1,00,000 a year. That price is the premium, not the refund."],
   ["04", "Check", "Priya sends the chat and the order. ACKO cites the promise, the frozen rule, and the order."],
-  ["05", "Pay", "ACKO pays ₹1,399. Nura keeps the first ₹500. The RCA goes to the bot team: what the bot said, the rule it broke, the fix."],
+  ["05", "Pay", "ACKO pays ₹1,399. Veld keeps the first ₹500. The RCA goes to the bot team: what the bot said, the rule it broke, the fix."],
   ["06", "Again", "The same promise, with the same bot rules, is declined. A new rules hash reopens cover."],
 ];
 
@@ -19,7 +19,7 @@ export default function GuidePage() {
       <section className="glass mt-8 p-6">
         <p className="eyebrow">Clicks, in order</p>
         <p className="mt-4 text-lg leading-8 text-[#d7d5e2]">
-          Shop → Ask if Fig is too pink → wait for the white refund line → Place
+          Shop → Ask if size 9 will pinch → wait for the light refund line → Place
           order → Send this chat to ACKO. Do not type. Do not skip the ₹1,399.
         </p>
       </section>

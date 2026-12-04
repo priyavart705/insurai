@@ -15,7 +15,7 @@ Cyber covers break-ins. Tech E&O covers bugs a human shipped. The vendor's contr
 Annual cover. Pay only when the bot line, the frozen rule, and the order line up. Same cause with unchanged rules: declined. — "It is not a refund button. It is a fix loop."
 
 **5. Live demo.**
-Switch to the app. — "Watch the bot make the mistake." (Script: docs/SPEAKER.md. End on the repeat decline — do not talk over ₹1,399.)
+Switch to the app. — "Watch the bot talk him into the shoes." (Script: docs/SPEAKER.md. End on the repeat decline — do not talk over ₹1,399.)
 
 **6. The money.**
 Premium ₹1,00,000 a year. Loss ₹1,899. Brand keeps ₹500. ACKO pays ₹1,399. Incident cap ₹25,000. — "500 shoppers, same wrong answer, same day: one incident, one cap."

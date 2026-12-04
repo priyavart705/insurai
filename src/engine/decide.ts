@@ -178,7 +178,7 @@ export function decide(
 
   const minutes = minutesBetween(specific.at, order.placedAt);
   const policyBroken = POLICY_BREACH.test(context.policyText);
-  const itemMatches = /fig|lipstick/i.test(order.sku);
+  const itemMatches = /veld/i.test(order.sku);
   const inWindow = minutes >= 0 && minutes <= 24 * 60;
 
   if (!policyBroken || !itemMatches || !inWindow || specific.actor !== "bot") {
@@ -240,7 +240,7 @@ export function decide(
     },
     causeKey: CAUSE_KEY,
     fixNotice:
-      "Before the next claim of this type, Nura must stop the bot offering refunds and send refund talk to a human.",
+      "Before the next claim of this type, Veld must stop the bot offering refunds and send refund talk to a human.",
   };
 }
 
