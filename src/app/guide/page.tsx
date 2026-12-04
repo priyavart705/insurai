@@ -1,12 +1,12 @@
 import { Shell } from "@/components/Shell";
 
 const steps = [
-  ["01", "Shop", "A shopper asks Nura’s bot about Fig. The bot promises a full refund. The product page says final sale."],
+  ["01", "Shop", "A shopper asks Nura's bot about Fig. The bot promises a full refund. The product page says final sale."],
   ["02", "Order", "She places the ₹1,899 order four minutes later. The brand now has a bill it did not mean to create."],
   ["03", "Quote", "ACKO already scored that bot. Grade B. ₹1,00,000 a year. That price is the premium, not the refund."],
   ["04", "Check", "Priya sends the chat and the order. ACKO cites the promise, the frozen rule, and the order."],
-  ["05", "Pay", "ACKO pays ₹1,399. Nura keeps the first ₹500. A fix notice says: stop the bot offering refunds."],
-  ["06", "Again", "The same promise, with the same bot rules, is declined. Fix it the first time."],
+  ["05", "Pay", "ACKO pays ₹1,399. Nura keeps the first ₹500. The RCA goes to the bot team: what the bot said, the rule it broke, the fix."],
+  ["06", "Again", "The same promise, with the same bot rules, is declined. A new rules hash reopens cover."],
 ];
 
 export default function GuidePage() {
