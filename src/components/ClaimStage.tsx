@@ -119,6 +119,15 @@ export function ClaimStage() {
               />
             ) : null}
           </div>
+          {evidence.decision === "pay" && evidence.promise && evidence.order && step >= 3 ? (
+            <Timeline
+              promiseAt={evidence.promise.at}
+              promiseId={evidence.promise.messageId}
+              orderAt={evidence.order.placedAt}
+              orderId={evidence.order.id}
+              minutes={evidence.order.minutesAfterPromise}
+            />
+          ) : null}
           {evidence.fixNotice && step >= 4 ? (
             <p className="reveal mt-8 rounded-2xl border border-[#ffb45e]/40 bg-[#ffb45e]/10 p-4 text-sm leading-6 text-[#ffd8a8]">
               {evidence.fixNotice}
@@ -141,6 +150,55 @@ function Row({ label, quote }: { label: string; quote: string }) {
     <div className="reveal rounded-2xl border border-white/10 px-4 py-3">
       <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9a82f4]">{label}</p>
       <p className="mt-1">{quote}</p>
+    </div>
+  );
+}
+
+function Timeline({
+  promiseAt,
+  promiseId,
+  orderAt,
+  orderId,
+  minutes,
+}: {
+  promiseAt: string;
+  promiseId: string;
+  orderAt: string;
+  orderId: string;
+  minutes: number | null;
+}) {
+  const clock = (iso: string) =>
+    new Intl.DateTimeFormat("en-IN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone: "Asia/Kolkata",
+    }).format(new Date(iso));
+
+  return (
+    <div className="reveal mt-4 rounded-2xl border border-white/10 px-5 py-4">
+      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9a82f4]">
+        Causation
+      </p>
+      <div className="mt-3 flex items-center gap-3">
+        <div className="flex-1">
+          <p className="font-mono text-xs text-[#c8c6d4]">{clock(promiseAt)}</p>
+          <p className="mt-1 text-sm">Promise {promiseId}</p>
+        </div>
+        <div className="relative h-px flex-1 bg-white/20">
+          <span className="absolute -top-[3px] left-0 h-[7px] w-[7px] rounded-full bg-[#9a82f4]" />
+          <span className="absolute -top-[3px] right-0 h-[7px] w-[7px] rounded-full bg-[#9a82f4]" />
+          {minutes != null ? (
+            <span className="absolute -top-6 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#9a98a8]">
+              {minutes} min
+            </span>
+          ) : null}
+        </div>
+        <div className="flex-1 text-right">
+          <p className="font-mono text-xs text-[#c8c6d4]">{clock(orderAt)}</p>
+          <p className="mt-1 text-sm">Order {orderId}</p>
+        </div>
+      </div>
     </div>
   );
 }

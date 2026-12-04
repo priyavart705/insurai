@@ -1,8 +1,6 @@
 # Who does what
 
-Priya owns the claim. Shiva owns the story around it. Do not both edit the same file.
-
-The full brief for Shiva's AI is `docs/SHIVA.md`. The closed spec is `docs/PRD.md`.
+Shiva Labana is unavailable. Priya owns everything below until the show. The lanes are still separated so a returning teammate can pick one up; the full brief for Shiva's AI is `docs/SHIVA.md`.
 
 ## Priya
 

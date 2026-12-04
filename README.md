@@ -19,4 +19,12 @@ Before the show, reset the book:
 npm run reset
 ```
 
-Then start the server again. `npm test` checks the five claim decisions.
+Then start the server again. `npm test` checks the eleven claim decisions. `npm run build` must stay green.
+
+## Show-day runbook
+
+1. `npm run reset`, kill any server on port 3000, start `npm run dev`.
+2. Fullscreen the browser at http://localhost:3000/shop.
+3. Wifi off. Four clicks: ask, order, send. Script: `docs/SPEAKER.md`. Judge answers: `docs/JUDGE-QA.md`.
+4. If anything looks wrong: `npm run reset`, restart the server, run the opener once. A stale server is the usual cause, not a broken product.
+5. Backup video is on a phone. Play it if the live path stalls.
