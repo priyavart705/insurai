@@ -10,6 +10,9 @@ Teammate who already built the decision path: Priya Vashisht. You own the story 
 
 ```
 You are helping Shiva Labana on the InsurAI Ackathon prototype.
+Repo: https://github.com/priyavart705/insurai
+This folder is already that repo. Do not scaffold a new app.
+
 Read docs/SHIVA.md and docs/PRD.md before editing anything. docs/PRD.md wins if they disagree.
 
 Do not rebuild the app. Do not reopen product scope. Do not add a model, a pricing calculator, a live Shopify or WhatsApp connector, login, Hindi, voice, or a fourth promise type that can pay.
@@ -40,6 +43,8 @@ The banner stays: Prototype · synthetic data · not an IRDAI-filed policy.
 
 ACKO pays ₹1,399 on a ₹1,899 loss. The brand keeps the first ₹500. Both numbers must stay visible.
 A human promise declines. The same cause with unchanged bot rules declines.
+
+First job: polish src/app/shop so Nura feels like a D2C makeup site, not an insurance form. Keep it visually distinct from the ACKO screens. Then write docs/SPEAKER.md as short lines for a three-minute show. Clicks are: Ask if Fig is too pink, Place order, Send this chat to ACKO. Do not add typing.
 ```
 
 ## What we are building
