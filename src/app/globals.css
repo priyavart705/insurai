@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --space: #030306;
+  --space-2: #0b0a14;
+  --white: #f5f4fa;
+  --grey: #9a98a8;
+  --accent: #6841e6;
+  --accent-text: #9a82f4;
+  --amber: #ffb45e;
+  --line: rgba(245, 244, 250, 0.12);
+  --glass: rgba(21, 21, 21, 0.72);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-instrument);
+  --font-mono: var(--font-jetbrains);
+  --color-space: var(--space);
+  --color-ink: var(--white);
+  --color-mute: var(--grey);
+  --color-accent: var(--accent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: var(--space);
+  color: var(--white);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  font-family: var(--font-instrument), system-ui, sans-serif;
+}
+
+.sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 18%, rgba(104, 65, 230, 0.28), transparent 60%),
+    radial-gradient(circle at 50% 120%, rgba(104, 65, 230, 0.16), transparent 40%),
+    var(--space);
+}
+
+.sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(245, 244, 250, 0.55) 0.6px, transparent 0.7px);
+  background-size: 92px 92px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 75%);
+  opacity: 0.35;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  backdrop-filter: blur(24px);
+}
+
+.eyebrow {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--accent-text);
+}
+
+.display {
+  font-size: clamp(2.7rem, 1.2rem + 4.6vw, 5.6rem);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  font-weight: 560;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.85rem 1.25rem;
+  font-weight: 560;
+  transition: transform 200ms var(--ease), background 200ms var(--ease);
+}
+
+.pill:hover {
+  transform: translateY(-1px);
+}
+
+.pill-light {
+  background: var(--white);
+  color: #111;
+}
+
+.pill-ghost {
+  border: 1px solid var(--line);
+  color: var(--white);
+}
+
+.reveal {
+  animation: rise 700ms var(--ease) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pay-figure {
+  background: linear-gradient(120deg, #f5f4fa 10%, #9a82f4 55%, #ffb45e 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
