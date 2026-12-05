@@ -2,12 +2,10 @@ import Link from "next/link";
 import { Banner } from "@/components/Banner";
 
 const links = [
-  { href: "/shop", label: "Shop" },
-  { href: "/cover", label: "Cover" },
-  { href: "/claims/new", label: "Claim" },
-  { href: "/book", label: "Book" },
-  { href: "/guide", label: "Guide" },
-  { href: "/connect", label: "Connect" },
+  { href: "/why", label: "Pain" },
+  { href: "/story", label: "Product" },
+  { href: "/install", label: "Install" },
+  { href: "/business", label: "Business" },
 ];
 
 export function Shell({ children }: { children: React.ReactNode }) {

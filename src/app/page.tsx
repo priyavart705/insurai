@@ -1,67 +1,36 @@
+import Link from "next/link";
+import { rooms } from "@/components/Rooms";
 import { Shell } from "@/components/Shell";
-import { Desk, type DeskChat } from "@/components/Desk";
-import { CASES, FROZEN_POLICY, QUOTE_AT } from "@/engine/cases";
-import { decide } from "@/engine/decide";
-
-const blurbs: Record<string, string> = {
-  "pay-shade": "Bot promised a full refund. He ordered.",
-  "pay-clay": "Cover is not stuck to one SKU.",
-  "decline-eta": "Delivery. The bot did not cause a loss.",
-  "decline-human": "A person promised. Cover is the bot only.",
-  "review-vague": "Too vague to pay.",
-  "review-actor-missing": "Cannot tell who spoke.",
-  "decline-repeat": "You did not fix the bot.",
-  "decline-window": "The link is 24 hours.",
-  "decline-before-quote": "Not in the cover period.",
-};
-
-const order = [
-  "pay-shade",
-  "pay-clay",
-  "decline-eta",
-  "decline-human",
-  "review-vague",
-  "review-actor-missing",
-  "decline-repeat",
-  "decline-window",
-  "decline-before-quote",
-];
-
-function week(): DeskChat[] {
-  return order.flatMap((id) => {
-    const file = CASES.find((item) => item.id === id);
-    if (!file) return [];
-    const evidence = decide(file.transcript, file.order, {
-      policyText: FROZEN_POLICY,
-      quoteAt: QUOTE_AT,
-      incidentCapInr: 25000,
-      aggregateRemainingInr: 1000000,
-      transcriptClaimed: false,
-      orderPromiseClaimed: false,
-      causePaidWithSameRules: Boolean(file.forcePrior),
-    });
-    return [
-      {
-        id: file.id,
-        title: file.title,
-        eyebrow: file.eyebrow,
-        blurb: blurbs[file.id] ?? file.eyebrow,
-        decision: evidence.decision,
-        coveredInr: evidence.coveredInr,
-        reason: evidence.reason,
-        transcript: file.transcript,
-        sku: file.order.sku,
-        orderId: file.order.id,
-        amountInr: file.order.amountInr,
-      },
-    ];
-  });
-}
 
 export default function Home() {
   return (
     <Shell>
-      <Desk chats={week()} />
+      <p className="eyebrow">Four rooms. One walk.</p>
+      <h1 className="mt-4 max-w-[13ch] text-5xl tracking-tight md:text-7xl">
+        The robot said yes. The shop said no.
+      </h1>
+      <p className="mt-6 max-w-2xl text-xl leading-8 text-[#d7d5e2]">
+        A brand is stuck with a bill its own robot created. We pay that bill
+        once, name the exact fault, and do not pay it again until they fix the
+        robot.
+      </p>
+      <ol className="mt-12 space-y-3">
+        {rooms.map((room) => (
+          <li key={room.href}>
+            <Link href={room.href} className="room-door">
+              <span className="room-index">{room.n}</span>
+              <span>
+                <span className="block text-3xl tracking-tight md:text-4xl">{room.title}</span>
+                <span className="mt-2 block text-lg leading-7 text-[#d7d5e2]">{room.child}</span>
+                <span className="mt-1 block text-sm leading-6 text-[#9a98a8]">{room.room}</span>
+              </span>
+              <span className="hidden text-2xl text-[#9a82f4] sm:block" aria-hidden>
+                →
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ol>
     </Shell>
   );
 }

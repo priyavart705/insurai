@@ -114,6 +114,56 @@ body {
   }
 }
 
+.room-door {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.25rem 1.5rem;
+  align-items: end;
+  border-radius: 32px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(154, 130, 244, 0.08), transparent 46%),
+    rgba(255, 255, 255, 0.03);
+  padding: 1.4rem 1.35rem 1.35rem;
+  transition: border-color 200ms var(--ease), transform 200ms var(--ease);
+}
+
+@media (min-width: 640px) {
+  .room-door {
+    grid-template-columns: 4.5rem 1fr auto;
+    align-items: center;
+    padding: 1.6rem 1.7rem;
+  }
+}
+
+.room-door:hover {
+  border-color: rgba(154, 130, 244, 0.7);
+  transform: translateY(-3px);
+}
+
+.room-index {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  color: rgba(154, 130, 244, 0.95);
+}
+
+.refusal {
+  border-radius: 28px;
+  border: 1px solid rgba(255, 180, 94, 0.35);
+  background: rgba(255, 180, 94, 0.06);
+  padding: 1.25rem 1.3rem 1.4rem;
+}
+
+.ledger-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.95rem 0;
+}
+
 .pay-figure {
   background: linear-gradient(120deg, #f5f4fa 10%, #9a82f4 55%, #ffb45e 120%);
   -webkit-background-clip: text;
