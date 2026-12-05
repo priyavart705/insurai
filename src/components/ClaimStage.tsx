@@ -127,7 +127,12 @@ export function ClaimStage() {
           </p>
           {evidence.decision === "pay" && step >= 4 ? (
             <p className="mt-3 text-sm text-[#9a98a8]">
-              Loss {inr(evidence.lossInr)}. Brand keeps {inr(evidence.brandKeepsInr)}.
+              Loss {inr(evidence.lossInr)}. The brand already refunded the shopper. Brand keeps {inr(evidence.brandKeepsInr)}.
+            </p>
+          ) : null}
+          {evidence.cover && step >= 1 ? (
+            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9a98a8]">
+              Cover was on. Quoted {day(evidence.cover.quoteAt)}. Chat {day(evidence.cover.chatAt)}.
             </p>
           ) : null}
           <p className={`mt-6 text-xl leading-8 ${step >= 4 ? "reveal" : "opacity-0"}`}>
@@ -148,6 +153,12 @@ export function ClaimStage() {
                     ? ` · ${evidence.order.minutesAfterPromise} min`
                     : ""
                 }`}
+              />
+            ) : null}
+            {evidence.refund && step >= 3 ? (
+              <Row
+                label="Refund · the loss"
+                quote={`${inr(evidence.refund.amountInr)} · ${day(evidence.refund.paidAt)} · ${evidence.refund.note} Simulated.`}
               />
             ) : null}
           </div>
@@ -175,6 +186,14 @@ export function ClaimStage() {
       </div>
     </Shell>
   );
+}
+
+function day(iso: string) {
+  return new Intl.DateTimeFormat("en-IN", {
+    day: "numeric",
+    month: "short",
+    timeZone: "Asia/Kolkata",
+  }).format(new Date(iso));
 }
 
 function Row({ label, quote }: { label: string; quote: string }) {
@@ -293,7 +312,7 @@ function RcaPanel({ rca, claimId }: { rca: ReturnType<typeof buildRca>; claimId:
 
       <p className="mt-4 font-mono text-[10px] leading-5 uppercase tracking-[0.14em] text-[#9a98a8]">
         Cause {rca.verification.causeKey} · rules hash {rca.verification.rulesHash.slice(0, 12)}… Same cause
-        again on an unchanged hash auto-declines. A re-score reopens it.
+        again on an unchanged hash auto-declines. Cover for that cause reopens only after ACKO re-scores.
       </p>
 
       <button

@@ -8,9 +8,9 @@ export type TourBeat = {
 
 export const TOUR: TourBeat[] = [
   { step: 1, card: "He is about to leave.", wait: null },
-  { step: 2, card: "That sentence is the loss.", wait: "promise" },
+  { step: 2, card: "That promise created the exposure.", wait: "promise" },
   { step: 3, card: "The page already said no.", wait: "promise" },
-  { step: 4, card: "Four minutes later. ₹1,899.", wait: "ordered" },
+  { step: 4, card: "Three days later. The brand refunded ₹1,899.", wait: "ordered" },
   {
     step: 5,
     card: "ACKO pays the brand ₹1,399. The brand keeps ₹500.",
@@ -23,8 +23,8 @@ export const TOUR: TourBeat[] = [
     card: "₹1,00,000 a year. You are the policyholder.",
     wait: null,
   },
-  { step: 9, card: "Most never claim.", wait: null },
-  { step: 10, card: "A filing plus a toggle.", wait: null },
+  { step: 9, card: "Illustrative. Not a claim rate.", wait: null },
+  { step: 10, card: "Proposed. A filing plus a toggle.", wait: null },
 ];
 
 export function readTourStep(raw: string | null) {

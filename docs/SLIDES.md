@@ -21,7 +21,7 @@ Switch to the app. — "Watch the bot talk him into the shoes." (Script: docs/SP
 Premium ₹1,00,000 a year. Loss ₹1,899. Brand keeps ₹500. ACKO pays ₹1,399. Incident cap ₹25,000. — "500 shoppers, same wrong answer, same day: one incident, one cap."
 
 **7. The book.**
-100 brands × ₹1,00,000 = ₹1 crore premium. Most never claim. A bot that looks like 500 payable mistakes a year gets no quote. — "Refusal is how the pool stays profitable."
+100 brands × ₹1,00,000 = ₹1 crore of illustrative premium. This book is not a claim rate. A bot that looks like 500 payable mistakes a year gets no quote. — "Refusal is one underwriting control. Not a profit promise."
 
 **8. Distribution.**
-One connection to the bot platforms brands already use — Wati, Interakt, Freshchat. The brand turns cover on with a toggle plus the refund rule they already wrote. — "A filing plus a toggle, not a rebuild per brand. That is why this can stand."
+Proposed: one connection to the bot platforms brands already use — Wati, Interakt, Freshchat. Then a small pilot. — "A filing plus a toggle is the distribution idea. It is not built. A live product needs underwriting and regulatory review."

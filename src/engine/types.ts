@@ -49,6 +49,15 @@ export type Evidence = {
   } | null;
   causeKey: string | null;
   fixNotice: string | null;
+  refund?: {
+    amountInr: number;
+    paidAt: string;
+    note: string;
+  } | null;
+  cover?: {
+    quoteAt: string;
+    chatAt: string;
+  } | null;
 };
 
 export type DecideContext = {

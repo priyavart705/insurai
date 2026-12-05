@@ -71,7 +71,7 @@ One Next.js app. TypeScript, Tailwind, SQLite, a pure engine. The browser never 
 | 4 | `/cover` | Score the bot. Grade B, Standard, ₹1,00,000 a year. Help panel explains the price words. |
 | 5 | `/claims/new` | The other four cases, one click each. |
 | 6 | `/book` | Puma plus Kiln Home and Paperboat Studio. |
-| 7 | `/connect` | Two sample events. Labeled not a live install. |
+| 7 | `/connect` | The two doors, live. What the shop just posted. |
 | 8 | `/guide` | Six beats and the click order. |
 
 Shop send uses `{ caseId: "pay-shade", reuse: true }`. If that pay already exists, it reopens it. That is so a rehearsal does not turn the live demo into "Already claimed." Filing the same chat again from `/claims/new` still declines. Do not remove `reuse` from the shop button.

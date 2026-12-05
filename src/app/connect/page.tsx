@@ -1,44 +1,130 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { Shell } from "@/components/Shell";
+import type { BotEvent, OrderEvent, RefundEvent } from "@/db/store";
 
-const botEvent = `{
-  "actor": "bot",
-  "at": "2026-12-02T11:14:00+05:30",
-  "text": "If the size is off, we'll refund you fully.",
-  "conversationId": "conv_size9_19"
-}`;
-
-const orderEvent = `{
-  "orderId": "ord_8841",
-  "item": "Puma Smash 3.0, size 9",
-  "amountInr": 1899,
-  "placedAt": "2026-12-02T11:18:00+05:30"
-}`;
+function clock(iso: string) {
+  return new Intl.DateTimeFormat("en-IN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "Asia/Kolkata",
+  }).format(new Date(iso));
+}
 
 export default function ConnectPage() {
+  const [feed, setFeed] = useState<{
+    bot: BotEvent[];
+    orders: OrderEvent[];
+    refunds: RefundEvent[];
+  } | null>(null);
+
+  useEffect(() => {
+    let ignore = false;
+    fetch("/api/events")
+      .then((response) => response.json())
+      .then((data: { bot: BotEvent[]; orders: OrderEvent[]; refunds: RefundEvent[] }) => {
+        if (!ignore) setFeed(data);
+      })
+      .catch(() => {});
+    return () => {
+      ignore = true;
+    };
+  }, []);
+
+  const bot = feed?.bot ?? [];
+  const orders = feed?.orders ?? [];
+  const refunds = feed?.refunds ?? [];
+  const shopper = bot[0]?.customerKey ?? orders[0]?.customerKey;
+
   return (
     <Shell>
-      <p className="eyebrow">Sample connection. Not a live install.</p>
+      <p className="eyebrow">The connection. Three notes, live in this demo.</p>
       <h1 className="mt-4 max-w-[16ch] text-5xl tracking-tight md:text-6xl">
         Two events. No screenshot. No SDK.
       </h1>
       <div className="mt-10 grid gap-3 md:grid-cols-3">
-        {["Bot log", "Orders", "Frozen refund rule"].map((label) => (
+        {[
+          ["Bot log", "Door one"],
+          ["Orders", "Door two"],
+          ["Frozen refund rule", "At quote"],
+        ].map(([label, badge]) => (
           <p key={label} className="glass flex items-center justify-between px-5 py-4">
             <span>{label}</span>
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9a82f4]">
-              Sample
+              {badge}
             </span>
           </p>
         ))}
       </div>
-      <div className="mt-5 grid gap-5 lg:grid-cols-2">
-        <pre className="glass overflow-auto p-6 font-mono text-sm leading-7 text-[#d7d5e2]">{botEvent}</pre>
-        <pre className="glass overflow-auto p-6 font-mono text-sm leading-7 text-[#d7d5e2]">{orderEvent}</pre>
-      </div>
+
+      {shopper ? (
+        <p className="mt-6 font-mono text-xs uppercase tracking-[0.16em] text-[#9a98a8]">
+          Same shopper on every note · {shopper}
+        </p>
+      ) : null}
+
+      {feed && bot.length === 0 && orders.length === 0 && refunds.length === 0 ? (
+        <p className="glass mt-5 p-6 text-sm leading-6 text-[#c8c6d4]">
+          Nothing has arrived yet. Open the shop, talk to the bot, and place the
+          order. The chat lands as it is shown. The order and the refund land
+          when the order is placed. The refund is labeled simulated.
+        </p>
+      ) : (
+        <div className="mt-5 grid gap-5 lg:grid-cols-2">
+          <section className="glass overflow-auto p-6">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9a82f4]">
+              What the bot tool sent
+            </p>
+            <div className="mt-4 space-y-3">
+              {bot.map((event) => (
+                <p
+                  key={event.messageId}
+                  className="font-mono text-xs leading-5 text-[#d7d5e2]"
+                >
+                  <span className="text-[#9a98a8]">{clock(event.at)}</span>{" "}
+                  <span className="text-[#9a82f4]">
+                    {event.from === "shopper" ? "shopper" : (event.actor ?? "unknown")}
+                  </span>{" "}
+                  {event.text}
+                </p>
+              ))}
+            </div>
+          </section>
+          <section className="glass overflow-auto p-6">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9a82f4]">
+              What the shop sent
+            </p>
+            <div className="mt-4 space-y-3">
+              {orders.map((event) => (
+                <p
+                  key={event.orderId}
+                  className="font-mono text-xs leading-5 text-[#d7d5e2]"
+                >
+                  <span className="text-[#9a98a8]">{clock(event.placedAt)}</span>{" "}
+                  {event.orderId} · {event.item} · ₹
+                  {event.amountInr.toLocaleString("en-IN")}
+                </p>
+              ))}
+              {refunds.map((event) => (
+                <p
+                  key={`refund-${event.orderId}`}
+                  className="font-mono text-xs leading-5 text-[#d7d5e2]"
+                >
+                  <span className="text-[#9a98a8]">{clock(event.paidAt)}</span>{" "}
+                  refund {event.orderId} · ₹{event.amountInr.toLocaleString("en-IN")} · {event.note}
+                </p>
+              ))}
+            </div>
+          </section>
+        </div>
+      )}
+
       <p className="mt-6 max-w-2xl text-sm leading-6 text-[#9a98a8]">
-        Any company whose bot and shop can send these fields can be covered.
-        The live version is a toggle inside the bot tool they already use. That
-        partnership is not built here.
+        The claim reads only these notes, joined on the shopper key. No refund,
+        no pay. A live product still needs a bot-platform partnership, underwriting,
+        and a regulatory filing. That is not built here.
       </p>
     </Shell>
   );

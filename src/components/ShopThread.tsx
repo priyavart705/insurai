@@ -54,12 +54,14 @@ export function ShopThread({
   onDone,
   onAsides,
   onPromise,
+  onLine,
   resume = false,
 }: {
   beats: Message[];
   onDone: (done: boolean) => void;
   onAsides: (count: number) => void;
   onPromise?: () => void;
+  onLine?: (message: Message) => void;
   resume?: boolean;
 }) {
   const [shown, setShown] = useState(0);
@@ -70,6 +72,7 @@ export function ShopThread({
   const [asides, setAsides] = useState<Aside[]>([]);
   const feedRef = useRef<HTMLDivElement>(null);
   const timers = useRef<number[]>([]);
+  const posted = useRef(0);
   const done = shown >= beats.length && !typing;
   const next = beats[shown];
   const onScript = next?.from === "shopper" && draft.trim() === next.text;
@@ -85,6 +88,14 @@ export function ShopThread({
   useEffect(() => {
     onDone(done);
   }, [done, onDone]);
+
+  useEffect(() => {
+    if (!onLine) return;
+    for (let index = posted.current; index < shown; index += 1) {
+      onLine(beats[index]);
+    }
+    posted.current = shown;
+  }, [shown, beats, onLine]);
 
   useEffect(() => {
     onAsides(asides.length);

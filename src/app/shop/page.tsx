@@ -6,11 +6,21 @@ import { useEffect, useState } from "react";
 import { Banner } from "@/components/Banner";
 import { ShopThread } from "@/components/ShopThread";
 import { getCase } from "@/engine/cases";
+import type { Message } from "@/engine/types";
 import { openGate, rememberPay } from "@/lib/tour";
 
 const file = getCase("pay-shade");
 const beats = file?.transcript ?? [];
 const order = file?.order;
+
+// The demo shopper. ACKO joins the chat to the order on this key.
+const CONVERSATION_ID = "conv_size9_19";
+const CUSTOMER_KEY = "shopper_8841";
+const REFUND = {
+  requestedAt: "2026-12-05T10:02:00+05:30",
+  paidAt: "2026-12-05T10:04:00+05:30",
+  note: "Size did not fit. He asked. The brand refunded him.",
+};
 
 const sizes = ["7", "8", "9", "10", "11"];
 
@@ -77,14 +87,17 @@ export default function ShopPage() {
   });
 
   async function send() {
-    if (busy) return;
+    if (busy || !order) return;
     setBusy(true);
     setFailed(false);
     try {
       const response = await fetch("/api/claims", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ caseId: "pay-shade", reuse: true }),
+        body: JSON.stringify({
+          orderId: order.id,
+          incident: file?.title ?? `Shop order ${order.id}`,
+        }),
       });
       const claim = await response.json();
       if (!response.ok || !claim.id) {
@@ -99,6 +112,61 @@ export default function ShopPage() {
       setBusy(false);
       setFailed(true);
     }
+  }
+
+  // Door one. Every line of the size chat is posted as it is shown.
+  // The side questions stay in the shop. ACKO never sees those.
+  function postLine(message: Message) {
+    if (!order) return;
+    void fetch("/api/events/bot", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        conversationId: CONVERSATION_ID,
+        customerKey: CUSTOMER_KEY,
+        sku: order.sku,
+        message: {
+          id: message.id,
+          at: message.at,
+          actor: message.actor,
+          from: message.from,
+          text: message.text,
+        },
+      }),
+    }).catch(() => {});
+  }
+
+  // Door two. The order is posted the moment it is placed.
+  async function place() {
+    if (!order) return;
+    try {
+      await fetch("/api/events/order", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          orderId: order.id,
+          customerKey: CUSTOMER_KEY,
+          item: order.sku,
+          amountInr: order.amountInr,
+          placedAt: order.placedAt,
+        }),
+      });
+      await fetch("/api/events/refund", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          orderId: order.id,
+          customerKey: CUSTOMER_KEY,
+          amountInr: order.amountInr,
+          requestedAt: REFUND.requestedAt,
+          paidAt: REFUND.paidAt,
+          note: REFUND.note,
+        }),
+      });
+    } catch {
+      // The claim filing will say what is missing on ACKO's side.
+    }
+    setOrdered(true);
   }
 
   return (
@@ -177,7 +245,7 @@ export default function ShopPage() {
                 chatDone ? "order-ready" : ""
               }`}
               disabled={!chatDone}
-              onClick={() => setOrdered(true)}
+              onClick={place}
             >
               Place order
             </button>
@@ -187,7 +255,9 @@ export default function ShopPage() {
                 Order {order?.id} · {order ? clock(order.placedAt) : ""} · ₹1,899
               </p>
               <p className="mt-2 text-sm leading-6 text-[#444]">
-                Placed four minutes after the refund promise. ACKO was not in this chat.
+                Placed four minutes after the promise. Three days later the size pinched.
+                He asked. The brand refunded ₹1,899. That refund is the loss. Simulated.
+                ACKO was not in this chat.
               </p>
               {asides > 0 ? (
                 <p className="mt-2 text-sm leading-6 text-[#666]">
@@ -217,6 +287,7 @@ export default function ShopPage() {
           onDone={setChatDone}
           onAsides={setAsides}
           onPromise={() => openGate("promise")}
+          onLine={postLine}
         />
       </main>
     </div>

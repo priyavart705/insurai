@@ -6,7 +6,7 @@ Code is done. Sunday is rehearsal. Wednesday is the show. Do not add screens, ca
 
 - Puma shop. Smash 3.0 L, white. Not affiliated. Send the lines already in the box. Promise line: `If the size is off, we'll refund you fully.`
 - Engine. Eleven tests. Pay ₹1,399, decline, review, repeat decline, RCA, causation line.
-- Cover certificate, book, sample connection, guide.
+- Cover certificate, book, the two live doors, guide.
 - Banner on every screen, including the shop: `Prototype · synthetic data · not an IRDAI-filed policy`.
 
 ## What is not built, on purpose

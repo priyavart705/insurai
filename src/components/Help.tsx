@@ -15,7 +15,7 @@ const words = [
   ["Premium", "What the brand pays ACKO once a year to be covered. Puma’s is ₹1,00,000. This is not a refund."],
   ["Loss", "The order the brand has to make good. On stage that is ₹1,899. A lakh-value order is still a loss, but ACKO does not pay the full lakh."],
   ["Deductible", "The first ₹500 of a paid claim stays with the brand. So a ₹1,899 loss becomes an ACKO pay of ₹1,399. The brand still feels the mistake."],
-  ["Incident cap", "The most ACKO pays for one mistake. On Standard, ₹25,000. Five hundred shoppers who got the same wrong answer in one day are one incident, not five hundred."],
+  ["Incident cap", "The most ACKO pays for one mistake. On Standard, ₹25,000. In the proposed policy, shoppers who got the same wrong answer in one day share that one cap. This screen is the rule, not a live count. The ₹500 deductible is per paid claim in this build."],
   ["Year cap", "The most ACKO pays that brand in the whole year. On Standard, ₹10 lakh. After that, the cover is used up."],
   ["Grade", "How exposed the bot is. Puma is B because the bot is allowed to discuss refunds. A bot that cannot talk about refunds would be cheaper. A bot that fails hundreds of times gets no quote."],
   ["No quote", "We refuse the cheap plan. Refusal is how ACKO stays profitable. The cap alone does not save a bad bot."],

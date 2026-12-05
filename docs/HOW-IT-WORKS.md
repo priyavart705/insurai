@@ -8,17 +8,17 @@ InsurAI is yearly cover from ACKO for a brand whose **chatbot** makes a promise 
 
 ## The 30-second story (say this to a judge)
 
-Air Canada's chatbot promised a discount the airline never approved. A tribunal made the airline pay (2024 BCCRT 149). Now every brand with a shop bot has this hole: the bot says "we'll refund you fully", the shopper orders, and the brand eats the loss. Cyber insurance covers break-ins. Tech E&O covers bugs a human shipped. Nothing covers a bot doing what it was allowed to do, badly. InsurAI is that cover.
+Air Canada's chatbot promised a discount the airline never approved. A tribunal made the airline pay (2024 BCCRT 149). That is the type of problem, not this shop. A shop bot can say "we'll refund you fully", the shopper orders, and the brand may have to refund him. Cyber insurance covers break-ins. Tech E&O covers bugs a human shipped. Those policies and the vendor contract may leave this gap. InsurAI is cover for that gap.
 
 ## Who pays whom (the money, in order)
 
 1. **Puma pays ACKO ₹1,00,000 once a year.** That is the premium. It is not a refund, it is the price of cover.
 2. **A shopper buys Puma Smash 3.0 for ₹1,899** on the demo store, four minutes after the bot promised "full refund if the size is off". He was about to leave. The promise is what made him order.
-3. **Puma owes the shopper the refund.** The product page said final sale, but the bot promised. That promise is the loss.
-4. **ACKO pays Puma ₹1,399.** The first ₹500 stays with Puma — the deductible — so the brand still feels the mistake.
+3. **Three days later the size pinched.** He asked. Puma refunded ₹1,899. That refund is the loss. On the demo it is simulated, and it is on the receipt before the claim is sent.
+4. **ACKO pays Puma ₹1,399.** The first ₹500 stays with Puma — the deductible — so the brand still feels the mistake. No refund on file, no pay.
 5. **ACKO sends a fix notice:** stop the bot offering refunds. Same mistake again with unchanged rules → declined.
 
-Premium ≠ refund. Loss = the order. Keep those two numbers separate in your head and you will never fumble a judge question.
+Premium ≠ refund. Loss = the refund the brand already paid, not the order by itself. Keep those two numbers separate.
 
 ## How the app decides (the brain)
 
@@ -55,7 +55,7 @@ Also: this chat not claimed before, this order not claimed before, and this caus
 - `src/db/store.ts` — the memory. SQLite: the quote and every claim filed.
 - `src/app/shop` — Puma Smash 3.0. A real shoe, not makeup. Not affiliated with Puma.
 - `src/app/claims/new`, `src/app/claims/[id]` — filing and the evidence sheet (your screen).
-- `src/app/cover` — scoring, the certificate, what pays, the fix picture, and the one-incident cap. `src/app/book` — the year's claims across companies. `src/app/connect` — the two sample events.
+- `src/app/cover` — scoring, the certificate, what pays, the fix picture, and the one-incident cap. `src/app/book` — the year's claims across companies. `src/app/connect` — the two live feeds the shop posted.
 - The browser never decides. The API calls the engine, the engine returns pay/decline/review with the cited lines.
 
 ## Real vs said (if a judge pushes)

@@ -1,6 +1,6 @@
 # Show script — one person, three minutes
 
-You talk. The arrow key moves. Start at `/pain`, fullscreen. Wifi off. The name is not on screen until `/bring`. Do not read the screen. Say the rest.
+You talk. The arrow key moves. Start at `/pain`, fullscreen. The show runs on the laptop, not the Render link. Start `npm run show` once while online so the fonts cache, then wifi off. The name is not on screen until `/bring`. Do not read the screen. Say the rest.
 
 ## 0:00 — `/pain`
 
@@ -12,7 +12,7 @@ Arrow.
 
 ## 0:20 — `/pain?step=2`
 
-Say: "None of them pay this. The brand eats the refund, or fights the customer. Safebuy protects the shopper from a bad merchant. Nobody covers the merchant when his own bot over-promises."
+Say: "Existing policies and vendor contracts may leave this gap. The brand eats the refund, or fights the customer. Safebuy protects the shopper from a bad merchant. We see a chance to cover the merchant when his own bot over-promises. Coverage still depends on the other policy's terms."
 
 Arrow.
 
@@ -20,7 +20,7 @@ Arrow.
 
 The screen is ₹1,899. Stop after this.
 
-Say: "He was about to leave. The bot promised a full refund if the size was off. He ordered. That order is the loss. Five hundred of him in a day is still one incident. Today the brand has no cap, and no proof."
+Say: "He was about to leave. The bot promised a full refund if the size was off. He ordered. The size pinched. The brand later refunded ₹1,899 because of that promise. That refund is the loss. In the proposed policy, five hundred of him in a day is still one incident. Today the brand has no cap, and no proof."
 
 Arrow.
 
@@ -44,15 +44,15 @@ Say: "Smash 3.0. Final sale. Size 9 might pinch. Watch."
 
 The corner card is the beat. Arrow, or Next. Back goes to the previous page. Skip drops the card and leaves you where you are. ? starts the tour again from the shop. While the card is up, the other links are gone. If a click does nothing, the number is still landing. Wait. If the book refuses it, `npm run show` and start again at `/pain`.
 
-The box already says his line. Click **Send**. His line goes right. The bot answers left. Click **Send** again. Say nothing until the black line. The card then says "That sentence is the loss."
+The box already says his line. Click **Send**. His line goes right. The bot answers left. Click **Send** again. Say nothing until the black line. The card then says "That promise created the exposure."
 
 Say: "The bot promised a full refund the brand never allowed."
 
 Next. The card spots the final-sale line.
 
-Say: "The bot did not read that line."
+Say: "The bot's answer contradicted that rule. The demo proves the contradiction, not why the bot said it."
 
-Click **Send** once more, so he says he will order. Then click **Place order**. The card says four minutes later.
+Click **Send** once more, so he says he will order. Then click **Place order**. The receipt says the brand refunded him three days later. That line is simulated. The card says the refund is the loss.
 
 Say: "ACKO was not in this chat."
 
@@ -78,11 +78,11 @@ Say: "Pays. Does not pay. On the screen."
 
 Next. The book.
 
-Say: "A hundred brands is ₹1 crore of premium. A bot that fails every day gets no quote."
+Say: "A hundred brands at this illustrative price is ₹1 crore of premium. This book shows different outcomes. It is not a claim rate. A bot that looks like it fails every day gets no quote. Refusing that bot is one underwriting control, not a profit promise."
 
 Next. The connection.
 
-Say: "Not a rebuild." Then stop. No thank-you.
+Say: "The shop just posted these. Same shopper on every note. The chat, the order, and the refund. No refund, no pay. A live version is a partnership with one bot platform, then a small pilot, so we can price from real losses. Not a rebuild." Then stop. No thank-you.
 
 ## If a judge asks what if
 

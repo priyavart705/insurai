@@ -148,7 +148,7 @@ Follow-up clicks, not the opener:
 - We'll make it right → review.
 - Human promised the refund → decline.
 - Same promise, rules unchanged → decline.
-- Sample connection: two events, labeled not a live install.
+- The connection: the two doors the shop just posted to.
 
 ## 11. The five cases
 
@@ -205,9 +205,9 @@ Decline. ₹0.
 
 ## 12. Integration
 
-Not a live connector. Not an SDK.
+Not a live connector to a bot platform. Not an SDK in the chat.
 
-Follow-up screen, labeled **Sample connection. Not a live install.** Three rows already green for Puma: bot log, orders, frozen rule. Then two events: a bot message with actor, time, and text; an order with id, item, amount, and time.
+Two doors, built inside this app. Door one: the shop posts every line of the size chat the moment it is shown. Door two: the shop posts the order the moment it is placed. `/connect` shows what arrived. The claim is filed with the order id only, and the decision is made from the stored notes, not from a case file.
 
 Line under them: these two events are enough. No screenshot. No SDK.
 
@@ -232,7 +232,7 @@ Stop at the first match.
 
 One Next.js app. TypeScript, Tailwind, SQLite. Route handlers call a pure engine. The browser never decides. No model on the demo path. Desktop 1440. ACKO-like UI: grey ground, black buttons, violet only on a lead word and the rupee figure.
 
-Screens: home, cover, new claim, evidence, book, sample connection.
+Screens: home, cover, new claim, evidence, book, the connection.
 
 ## 15. Say, do not build
 

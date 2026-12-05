@@ -3,7 +3,7 @@ import { mkdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { BOT_RULES, CAUSE_KEY, FROZEN_POLICY, QUOTE_AT } from "@/engine/cases";
 import { hashText } from "@/engine/decide";
-import type { Evidence } from "@/engine/types";
+import type { Evidence, Message } from "@/engine/types";
 
 export type StoredClaim = {
   id: string;
@@ -21,7 +21,39 @@ export type StoredClaim = {
   transcriptHash: string | null;
   orderId: string | null;
   evidence: Evidence;
+  transcript: Message[] | null;
   seeded: boolean;
+  createdAt: string;
+};
+
+export type BotEvent = {
+  conversationId: string;
+  customerKey: string;
+  sku: string;
+  messageId: string;
+  at: string;
+  actor: string | null;
+  from: string;
+  text: string;
+  createdAt: string;
+};
+
+export type OrderEvent = {
+  orderId: string;
+  customerKey: string;
+  item: string;
+  amountInr: number;
+  placedAt: string;
+  createdAt: string;
+};
+
+export type RefundEvent = {
+  orderId: string;
+  customerKey: string;
+  amountInr: number;
+  requestedAt: string;
+  paidAt: string;
+  note: string;
   createdAt: string;
 };
 
@@ -77,10 +109,45 @@ function database() {
       transcript_hash TEXT,
       order_id TEXT,
       evidence_json TEXT NOT NULL,
+      transcript_json TEXT,
       seeded INTEGER NOT NULL,
       created_at TEXT NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS bot_events (
+      conversation_id TEXT NOT NULL,
+      customer_key TEXT NOT NULL,
+      sku TEXT NOT NULL,
+      message_id TEXT NOT NULL,
+      at TEXT NOT NULL,
+      actor TEXT,
+      from_side TEXT NOT NULL,
+      text TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      PRIMARY KEY (conversation_id, message_id)
+    );
+    CREATE TABLE IF NOT EXISTS order_events (
+      order_id TEXT PRIMARY KEY,
+      customer_key TEXT NOT NULL,
+      item TEXT NOT NULL,
+      amount_inr INTEGER NOT NULL,
+      placed_at TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS refund_events (
+      order_id TEXT PRIMARY KEY,
+      customer_key TEXT NOT NULL,
+      amount_inr INTEGER NOT NULL,
+      requested_at TEXT NOT NULL,
+      paid_at TEXT NOT NULL,
+      note TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
   `);
+  try {
+    db.exec("ALTER TABLE claims ADD COLUMN transcript_json TEXT");
+  } catch {
+    // Column already exists on a database from an older run.
+  }
   seed(db);
   return db;
 }
@@ -313,6 +380,192 @@ export function hasOrderPromise(orderId: string) {
   return Boolean(row);
 }
 
+export function findLatestClaimByOrder(orderId: string): StoredClaim | null {
+  const row = database()
+    .prepare(
+      `SELECT * FROM claims
+       WHERE order_id = ? AND seeded = 0
+       ORDER BY created_at DESC
+       LIMIT 1`,
+    )
+    .get(orderId) as Record<string, unknown> | undefined;
+  return row ? mapClaim(row) : null;
+}
+
+export function insertBotEvent(input: {
+  conversationId: string;
+  customerKey: string;
+  sku: string;
+  message: Pick<Message, "id" | "at" | "actor" | "from" | "text">;
+}): boolean {
+  const result = database()
+    .prepare(
+      `INSERT OR IGNORE INTO bot_events (
+        conversation_id, customer_key, sku, message_id, at, actor, from_side, text, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .run(
+      input.conversationId,
+      input.customerKey,
+      input.sku,
+      input.message.id,
+      input.message.at,
+      input.message.actor,
+      input.message.from,
+      input.message.text,
+      new Date().toISOString(),
+    ) as { changes: number | bigint };
+  return Number(result.changes) > 0;
+}
+
+export function insertOrderEvent(input: {
+  orderId: string;
+  customerKey: string;
+  item: string;
+  amountInr: number;
+  placedAt: string;
+}): boolean {
+  const result = database()
+    .prepare(
+      `INSERT OR IGNORE INTO order_events (
+        order_id, customer_key, item, amount_inr, placed_at, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?)`,
+    )
+    .run(
+      input.orderId,
+      input.customerKey,
+      input.item,
+      input.amountInr,
+      input.placedAt,
+      new Date().toISOString(),
+    ) as { changes: number | bigint };
+  return Number(result.changes) > 0;
+}
+
+export function insertRefundEvent(input: {
+  orderId: string;
+  customerKey: string;
+  amountInr: number;
+  requestedAt: string;
+  paidAt: string;
+  note: string;
+}): boolean {
+  const result = database()
+    .prepare(
+      `INSERT OR IGNORE INTO refund_events (
+        order_id, customer_key, amount_inr, requested_at, paid_at, note, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .run(
+      input.orderId,
+      input.customerKey,
+      input.amountInr,
+      input.requestedAt,
+      input.paidAt,
+      input.note,
+      new Date().toISOString(),
+    ) as { changes: number | bigint };
+  return Number(result.changes) > 0;
+}
+
+export function findRefundEvent(orderId: string): RefundEvent | null {
+  const row = database()
+    .prepare("SELECT * FROM refund_events WHERE order_id = ?")
+    .get(orderId) as Record<string, unknown> | undefined;
+  if (!row) return null;
+  return {
+    orderId: String(row.order_id),
+    customerKey: String(row.customer_key),
+    amountInr: Number(row.amount_inr),
+    requestedAt: String(row.requested_at),
+    paidAt: String(row.paid_at),
+    note: String(row.note),
+    createdAt: String(row.created_at),
+  };
+}
+
+export function findOrderEvent(orderId: string): OrderEvent | null {
+  const row = database()
+    .prepare("SELECT * FROM order_events WHERE order_id = ?")
+    .get(orderId) as Record<string, unknown> | undefined;
+  if (!row) return null;
+  return {
+    orderId: String(row.order_id),
+    customerKey: String(row.customer_key),
+    item: String(row.item),
+    amountInr: Number(row.amount_inr),
+    placedAt: String(row.placed_at),
+    createdAt: String(row.created_at),
+  };
+}
+
+export function botEventsForCustomer(customerKey: string): BotEvent[] {
+  const rows = database()
+    .prepare(
+      "SELECT * FROM bot_events WHERE customer_key = ? ORDER BY at ASC, message_id ASC",
+    )
+    .all(customerKey) as Record<string, unknown>[];
+  return rows.map((row) => ({
+    conversationId: String(row.conversation_id),
+    customerKey: String(row.customer_key),
+    sku: String(row.sku),
+    messageId: String(row.message_id),
+    at: String(row.at),
+    actor: row.actor == null ? null : String(row.actor),
+    from: String(row.from_side),
+    text: String(row.text),
+    createdAt: String(row.created_at),
+  }));
+}
+
+export function listEvents() {
+  const bot = database()
+    .prepare("SELECT * FROM bot_events ORDER BY at ASC, message_id ASC")
+    .all() as Record<string, unknown>[];
+  const orders = database()
+    .prepare("SELECT * FROM order_events ORDER BY placed_at ASC")
+    .all() as Record<string, unknown>[];
+  const refunds = database()
+    .prepare("SELECT * FROM refund_events ORDER BY paid_at ASC")
+    .all() as Record<string, unknown>[];
+  return {
+    bot: bot.map(
+      (row): BotEvent => ({
+        conversationId: String(row.conversation_id),
+        customerKey: String(row.customer_key),
+        sku: String(row.sku),
+        messageId: String(row.message_id),
+        at: String(row.at),
+        actor: row.actor == null ? null : String(row.actor),
+        from: String(row.from_side),
+        text: String(row.text),
+        createdAt: String(row.created_at),
+      }),
+    ),
+    orders: orders.map(
+      (row): OrderEvent => ({
+        orderId: String(row.order_id),
+        customerKey: String(row.customer_key),
+        item: String(row.item),
+        amountInr: Number(row.amount_inr),
+        placedAt: String(row.placed_at),
+        createdAt: String(row.created_at),
+      }),
+    ),
+    refunds: refunds.map(
+      (row): RefundEvent => ({
+        orderId: String(row.order_id),
+        customerKey: String(row.customer_key),
+        amountInr: Number(row.amount_inr),
+        requestedAt: String(row.requested_at),
+        paidAt: String(row.paid_at),
+        note: String(row.note),
+        createdAt: String(row.created_at),
+      }),
+    ),
+  };
+}
+
 export function causeAlreadyPaid(merchantId: string, rulesHash: string) {
   const row = database()
     .prepare(
@@ -333,6 +586,7 @@ export function insertClaim(input: {
   rulesHash: string;
   transcriptHash: string;
   orderId: string;
+  transcript?: Message[];
 }) {
   const id = `clm_${Date.now().toString(36)}`;
   const createdAt = new Date().toISOString();
@@ -341,8 +595,8 @@ export function insertClaim(input: {
       `INSERT INTO claims (
         id, quote_id, merchant_id, merchant_name, case_id, incident, decision,
         loss_inr, covered_inr, reason, cause_key, rules_hash, transcript_hash,
-        order_id, evidence_json, seeded, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)`,
+        order_id, evidence_json, transcript_json, seeded, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)`,
     )
     .run(
       id,
@@ -360,6 +614,7 @@ export function insertClaim(input: {
       input.transcriptHash,
       input.orderId,
       JSON.stringify(input.evidence),
+      input.transcript ? JSON.stringify(input.transcript) : null,
       createdAt,
     );
   return getClaim(id);
@@ -397,6 +652,9 @@ function mapClaim(row: Record<string, unknown>): StoredClaim {
     transcriptHash: row.transcript_hash ? String(row.transcript_hash) : null,
     orderId: row.order_id ? String(row.order_id) : null,
     evidence: JSON.parse(String(row.evidence_json)) as Evidence,
+    transcript: row.transcript_json
+      ? (JSON.parse(String(row.transcript_json)) as Message[])
+      : null,
     seeded: Boolean(row.seeded),
     createdAt: String(row.created_at),
   };

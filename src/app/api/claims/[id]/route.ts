@@ -15,7 +15,7 @@ export async function GET(
     id: claim.id,
     incident: claim.incident,
     merchantName: claim.merchantName,
-    transcript: file?.transcript ?? [],
+    transcript: claim.transcript ?? file?.transcript ?? [],
     evidence: claim.evidence.decision ? claim.evidence : {
       decision: claim.decision,
       lossInr: claim.lossInr,
