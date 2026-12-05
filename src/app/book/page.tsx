@@ -35,7 +35,26 @@ export default function BookPage() {
   return (
     <Shell>
       <p className="eyebrow">This week&apos;s book</p>
-      <h1 className="mt-4 text-5xl tracking-tight md:text-6xl">More than one company.</h1>
+      <h1 className="mt-4 max-w-[14ch] text-5xl tracking-tight md:text-6xl">
+        Puma is one name on the book.
+      </h1>
+      <div className="mt-8 flex flex-wrap gap-2">
+        {(book
+          ? [...new Set(book.rows.map((row) => row.merchantName))]
+          : ["Puma", "Kiln Home", "Paperboat Studio"]
+        ).map((name) => (
+          <span
+            key={name}
+            className="rounded-full border border-white/10 px-4 py-2 text-sm"
+          >
+            {name}
+          </span>
+        ))}
+      </div>
+      <p className="mt-4 max-w-2xl text-sm leading-6 text-[#9a98a8]">
+        Kiln Home and Paperboat Studio are seeded. Illustrative. Not a live count
+        of a hundred brands.
+      </p>
       <div className="mt-10 grid gap-4 md:grid-cols-3">
         {[
           ["Paid", book ? String(book.paidCount) : "—"],

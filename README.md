@@ -11,7 +11,7 @@ npm run dev
 
 Open http://localhost:3000.
 
-Demo path: Open Veld's shop → Ask if size 9 will pinch → Place order → Send this chat to ACKO. The promise line must stay `If the size is off, we'll refund you fully.`
+Demo path: `/pain` → arrow → `/bring` → See it → Send the lines already in the box → Place order → Send this chat to ACKO. The promise line must stay `If the size is off, we'll refund you fully.`
 
 Before the show, reset the book:
 
@@ -26,7 +26,7 @@ Then start the server again. `npm test` checks the eleven claim decisions. `npm 
 Development is frozen. Sunday is rehearsal only.
 
 1. `npm run show`. That kills port 3000, clears the book, and starts the server.
-2. Fullscreen the browser at http://localhost:3000/shop.
-3. Wifi off. Four clicks: ask, order, send. Script: `docs/SPEAKER.md`. Judge answers: `docs/JUDGE-QA.md`.
+2. Fullscreen the browser at http://localhost:3000/pain. Arrow to the shop. The corner card is the tour.
+3. Wifi off. Send the lines already in the box, then order, then send to ACKO. Script: `docs/SPEAKER.md`. Judge answers: `docs/JUDGE-QA.md`.
 4. If anything looks wrong: `npm run reset`, restart the server, run the opener once. A stale server is the usual cause, not a broken product.
 5. Backup video is on a phone. Play it if the live path stalls.

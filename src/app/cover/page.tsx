@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { HelpButton } from "@/components/Help";
+import { PolicySheet } from "@/components/PolicySheet";
 import { Shell } from "@/components/Shell";
 import { BOT_RULES } from "@/engine/cases";
 import { inr } from "@/lib/money";
@@ -21,13 +22,7 @@ type Quote = {
 };
 
 const coverCard = [
-  ["Who", "An Indian brand with a shop bot. The buyer is the brand, not the shopper. Demo brand is Veld."],
-  ["Start", "₹10,000 an incident. ₹5 lakh a year. From ₹40,000. The bot cannot discuss refunds."],
-  ["Standard", "₹25,000 an incident. ₹10 lakh a year. ₹1,00,000. Veld. The bot may discuss refunds."],
-  ["High", "₹50,000 an incident. ₹25 lakh a year. From ₹3,00,000. Higher orders. Still capped."],
-  ["Pays", "A bot refund promise that breaks the frozen rule, then a matching order within 24 hours. ACKO pays after the first ₹500."],
-  ["Does not pay", "A human promise. A delivery question. The same cause if the bot rules were not changed."],
-  ["One incident", "Five hundred shoppers, same wrong answer, same day. One cap. Not five hundred bills."],
+  ["Who", "An Indian brand with a shop bot. The buyer is the brand, not the shopper. The demo store uses the Puma name. Not affiliated."],
   ["No quote", "A bot that looks like 500 payable mistakes a year is refused. Not a discount."],
 ];
 
@@ -42,13 +37,21 @@ function quoteDate(iso: string) {
 
 const plans = [
   ["Start", "₹10,000", "₹5 lakh", "From ₹40,000", "Bot cannot discuss refunds"],
-  ["Standard", "₹25,000", "₹10 lakh", "₹1,00,000", "Veld. Bot may discuss refunds"],
+  ["Standard", "₹25,000", "₹10 lakh", "₹1,00,000", "Puma. Bot may discuss refunds"],
   ["High", "₹50,000", "₹25 lakh", "From ₹3,00,000", "Higher orders. Still capped"],
 ];
 
 export default function CoverPage() {
   const [quote, setQuote] = useState<Quote | null>(null);
   const [busy, setBusy] = useState(false);
+  const scored = useRef(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tour") !== "true" || params.get("step") !== "8" || scored.current) return;
+    scored.current = true;
+    score();
+  }, []);
 
   async function score() {
     setBusy(true);
@@ -60,7 +63,7 @@ export default function CoverPage() {
   return (
     <Shell>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="eyebrow">Veld · website bot · 4,000 orders / month</p>
+        <p className="eyebrow">Puma · website bot · 4,000 orders / month</p>
         <HelpButton />
       </div>
       <h1 className="mt-4 max-w-[16ch] text-5xl tracking-tight md:text-6xl">
@@ -111,10 +114,10 @@ export default function CoverPage() {
                 ))}
               </ul>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/shop" className="pill pill-light">
+                <Link href="/shop" className="show-exit pill pill-light">
                   See the bot promise it
                 </Link>
-                <Link href="/claims/new" className="pill pill-ghost">
+                <Link href="/claims/new" className="show-exit pill pill-ghost">
                   Check a claim
                 </Link>
               </div>
@@ -128,7 +131,7 @@ export default function CoverPage() {
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="eyebrow">Certificate · synthetic</p>
-              <h2 className="mt-3 text-3xl tracking-tight">Veld is on Standard.</h2>
+              <h2 className="mt-3 text-3xl tracking-tight">Puma is on Standard.</h2>
             </div>
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#9a98a8]">
               {quote.id}
@@ -138,7 +141,7 @@ export default function CoverPage() {
           </div>
           <dl className="mt-6 grid gap-3 text-sm md:grid-cols-2">
             {[
-              ["Holder", "Veld"],
+              ["Holder", "Puma"],
               ["Grade", quote.grade],
               ["Plan", quote.plan ?? "—"],
               ["Premium", `${inr(quote.premiumInr)} / year, before GST`],
@@ -155,9 +158,12 @@ export default function CoverPage() {
           </dl>
           <p className="mt-5 max-w-3xl text-sm leading-6 text-[#9a98a8]">
             Supporting material. The evidence sheet is the product. This is not an IRDAI-filed policy.
+            What pays, the fix, and the cap are below.
           </p>
         </section>
       ) : null}
+
+      <PolicySheet />
 
       <section className="mt-8 glass p-7">
         <p className="eyebrow">Cover card</p>

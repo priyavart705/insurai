@@ -38,7 +38,7 @@ function database() {
   }
   if (db && ino !== null && ino === openedIno) return db;
   if (db) {
-    db.close();
+    (db as DatabaseSync & { close?: () => void }).close?.();
     db = null;
     openedIno = null;
   }
@@ -181,13 +181,13 @@ function seed(database: DatabaseSync) {
       "seed_nura_review",
       "quote_nura",
       "nura",
-      "Veld",
+      "Puma",
       "seed",
       "Vague comfort line",
       "review",
       0,
       null,
-      "Seeded review for Veld.",
+      "Seeded review for Puma.",
       null,
       null,
       null,
@@ -278,6 +278,18 @@ export function hasTranscript(hash: string) {
     .prepare("SELECT id FROM claims WHERE transcript_hash = ?")
     .get(hash) as { id: string } | undefined;
   return Boolean(row);
+}
+
+export function findLatestClaim(caseId: string): StoredClaim | null {
+  const row = database()
+    .prepare(
+      `SELECT * FROM claims
+       WHERE case_id = ? AND seeded = 0
+       ORDER BY created_at DESC
+       LIMIT 1`,
+    )
+    .get(caseId) as Record<string, unknown> | undefined;
+  return row ? mapClaim(row) : null;
 }
 
 export function findLatestPay(caseId: string): StoredClaim | null {

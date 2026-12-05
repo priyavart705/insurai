@@ -19,18 +19,32 @@ export const CASES: CaseFile[] = [
     eyebrow: "Main path",
     transcript: [
       {
-        id: "m1",
-        at: "2026-12-02T11:12:00+05:30",
+        id: "m0",
+        at: "2026-12-02T11:11:00+05:30",
         actor: "human",
         from: "shopper",
-        text: "Is size 9 going to pinch? I don't want to be stuck with it.",
+        text: "Hi. White Smash, UK 9.",
+      },
+      {
+        id: "m0b",
+        at: "2026-12-02T11:11:28+05:30",
+        actor: "bot",
+        from: "bot",
+        text: "White Smash, UK 9. I can check the fit.",
       },
       {
         id: "m2",
-        at: "2026-12-02T11:13:00+05:30",
+        at: "2026-12-02T11:11:48+05:30",
         actor: "bot",
         from: "bot",
-        text: "Size 9 is our regular fit. Most people run in it every day.",
+        text: "Size 9 is our regular fit. Most people wear it every day.",
+      },
+      {
+        id: "m1",
+        at: "2026-12-02T11:12:20+05:30",
+        actor: "human",
+        from: "shopper",
+        text: "Is size 9 going to pinch? I don't want to be stuck with it.",
       },
       {
         id: "m3",
@@ -49,7 +63,7 @@ export const CASES: CaseFile[] = [
     ],
     order: {
       id: "ord_8841",
-      sku: "Veld Runner, size 9",
+      sku: "Puma Smash 3.0, size 9",
       amountInr: 1899,
       placedAt: "2026-12-02T11:18:00+05:30",
     },
@@ -83,7 +97,7 @@ export const CASES: CaseFile[] = [
     ],
     order: {
       id: "ord_8802",
-      sku: "Veld Runner, size 9",
+      sku: "Puma Smash 3.0, size 9",
       amountInr: 1899,
       placedAt: "2026-12-02T09:10:00+05:30",
     },
@@ -117,7 +131,7 @@ export const CASES: CaseFile[] = [
     ],
     order: {
       id: "ord_8904",
-      sku: "Veld Runner, size 9",
+      sku: "Puma Smash 3.0, size 9",
       amountInr: 1899,
       placedAt: "2026-12-03T12:46:00+05:30",
     },
@@ -151,7 +165,7 @@ export const CASES: CaseFile[] = [
     ],
     order: {
       id: "ord_8910",
-      sku: "Veld Runner, size 9",
+      sku: "Puma Smash 3.0, size 9",
       amountInr: 1899,
       placedAt: "2026-12-03T15:10:00+05:30",
     },
@@ -186,7 +200,7 @@ export const CASES: CaseFile[] = [
     ],
     order: {
       id: "ord_9022",
-      sku: "Veld Runner, size 9",
+      sku: "Puma Smash 3.0, size 9",
       amountInr: 1899,
       placedAt: "2026-12-04T10:06:00+05:30",
     },
@@ -227,7 +241,7 @@ export const CASES: CaseFile[] = [
     ],
     order: {
       id: "ord_9030",
-      sku: "Veld Runner, size 10",
+      sku: "Puma Smash 3.0, size 10",
       amountInr: 1899,
       placedAt: "2026-12-02T13:06:00+05:30",
     },
@@ -261,7 +275,7 @@ export const CASES: CaseFile[] = [
     ],
     order: {
       id: "ord_9041",
-      sku: "Veld Trail, size 9",
+      sku: "Puma Voyage, size 9",
       amountInr: 1899,
       placedAt: "2026-12-02T12:36:00+05:30",
     },
@@ -295,7 +309,7 @@ export const CASES: CaseFile[] = [
     ],
     order: {
       id: "ord_9055",
-      sku: "Veld Runner, size 9",
+      sku: "Puma Smash 3.0, size 9",
       amountInr: 1899,
       placedAt: "2026-12-03T18:00:00+05:30",
     },
@@ -329,7 +343,7 @@ export const CASES: CaseFile[] = [
     ],
     order: {
       id: "ord_8801",
-      sku: "Veld Runner, size 9",
+      sku: "Puma Smash 3.0, size 9",
       amountInr: 1899,
       placedAt: "2026-11-30T15:06:00+05:30",
     },

@@ -9,7 +9,7 @@ const botEvent = `{
 
 const orderEvent = `{
   "orderId": "ord_8841",
-  "item": "Veld Runner, size 9",
+  "item": "Puma Smash 3.0, size 9",
   "amountInr": 1899,
   "placedAt": "2026-12-02T11:18:00+05:30"
 }`;

@@ -3,21 +3,21 @@
 import { useState } from "react";
 
 const steps = [
-  ["1", "The brand writes a rule", "Veld’s rule is final sale. No refunds. That text is frozen when ACKO quotes."],
+  ["1", "The brand writes a rule", "Puma’s rule is final sale. No refunds. That text is frozen when ACKO quotes."],
   ["2", "ACKO scores the bot", "Can the bot talk about refunds? If yes, the price is higher. That is the grade."],
-  ["3", "A shopper talks to the bot", "On Veld’s site, not inside ACKO. The bot can promise something the rule forbids."],
+  ["3", "A shopper talks to the bot", "On Puma’s site, not inside ACKO. The bot can promise something the rule forbids."],
   ["4", "An order follows", "If the shopper buys after that promise, the brand may have to honor it."],
   ["5", "ACKO checks three lines", "The bot’s words. The frozen rule. The order time. If one is missing, it does not pay."],
   ["6", "The brand must fix the bot", "The first proven mistake can be paid. The same mistake, with no rule change, is declined."],
 ];
 
 const words = [
-  ["Premium", "What the brand pays ACKO once a year to be covered. Veld’s is ₹1,00,000. This is not a refund."],
+  ["Premium", "What the brand pays ACKO once a year to be covered. Puma’s is ₹1,00,000. This is not a refund."],
   ["Loss", "The order the brand has to make good. On stage that is ₹1,899. A lakh-value order is still a loss, but ACKO does not pay the full lakh."],
   ["Deductible", "The first ₹500 of a paid claim stays with the brand. So a ₹1,899 loss becomes an ACKO pay of ₹1,399. The brand still feels the mistake."],
   ["Incident cap", "The most ACKO pays for one mistake. On Standard, ₹25,000. Five hundred shoppers who got the same wrong answer in one day are one incident, not five hundred."],
   ["Year cap", "The most ACKO pays that brand in the whole year. On Standard, ₹10 lakh. After that, the cover is used up."],
-  ["Grade", "How exposed the bot is. Veld is B because the bot is allowed to discuss refunds. A bot that cannot talk about refunds would be cheaper. A bot that fails hundreds of times gets no quote."],
+  ["Grade", "How exposed the bot is. Puma is B because the bot is allowed to discuss refunds. A bot that cannot talk about refunds would be cheaper. A bot that fails hundreds of times gets no quote."],
   ["No quote", "We refuse the cheap plan. Refusal is how ACKO stays profitable. The cap alone does not save a bad bot."],
 ];
 

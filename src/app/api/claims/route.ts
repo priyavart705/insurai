@@ -2,6 +2,7 @@ import { getCase } from "@/engine/cases";
 import { decide, hashText, transcriptHash } from "@/engine/decide";
 import {
   causeAlreadyPaid,
+  findLatestClaim,
   findLatestPay,
   getQuote,
   hasOrderPromise,
@@ -18,7 +19,7 @@ export async function POST(request: Request) {
   }
 
   if (body.reuse) {
-    const existing = findLatestPay(file.id);
+    const existing = file.forcePrior ? findLatestClaim(file.id) : findLatestPay(file.id);
     if (existing) {
       return Response.json({
         id: existing.id,
@@ -46,7 +47,7 @@ export async function POST(request: Request) {
   const claim = insertClaim({
     quoteId: quote.id,
     merchantId: "nura",
-    merchantName: "Veld",
+    merchantName: "Puma",
     caseId: file.id,
     incident: file.title,
     evidence,

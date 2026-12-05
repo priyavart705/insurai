@@ -7,6 +7,7 @@ import { Shell } from "@/components/Shell";
 import { buildRca, rcaToMarkdown } from "@/engine/rca";
 import type { Evidence, Message } from "@/engine/types";
 import { inr } from "@/lib/money";
+import { openGate } from "@/lib/tour";
 
 type Payload = {
   incident: string;
@@ -48,6 +49,12 @@ export function ClaimStage() {
     return () => timers.forEach((timer) => window.clearTimeout(timer));
   }, [payload]);
 
+  useEffect(() => {
+    if (!payload || step < 4) return;
+    if (payload.evidence.decision === "pay") openGate("paid");
+    if (payload.evidence.decision === "decline") openGate("declined");
+  }, [payload, step]);
+
   if (missing || (payload && !payload.evidence)) {
     return (
       <Shell>
@@ -59,7 +66,7 @@ export function ClaimStage() {
           A reset wipes old links. Start from the shop. Do not reuse a tab from the last run.
         </p>
         <Link href="/shop" className="pill pill-light mt-8">
-          Open Veld&apos;s shop
+          Open Puma&apos;s shop
         </Link>
       </Shell>
     );
@@ -115,7 +122,7 @@ export function ClaimStage() {
           <p className={`font-mono text-xs uppercase tracking-[0.22em] text-[#9a82f4] ${step >= 4 ? "opacity-100" : "opacity-0"}`}>
             {tone}
           </p>
-          <p className={`pay-figure mt-3 text-6xl tracking-tight md:text-7xl ${step >= 4 ? "opacity-100" : "opacity-0"}`}>
+          <p id="tour-pay" className={`pay-figure mt-3 text-6xl tracking-tight md:text-7xl ${step >= 4 ? "opacity-100" : "opacity-0"}`}>
             {evidence.decision === "review" ? "—" : inr(evidence.coveredInr)}
           </p>
           {evidence.decision === "pay" && step >= 4 ? (
@@ -154,14 +161,14 @@ export function ClaimStage() {
             />
           ) : null}
           {evidence.fixNotice && step >= 4 ? (
-            <p className="reveal mt-8 rounded-2xl border border-[#ffb45e]/40 bg-[#ffb45e]/10 p-4 text-sm leading-6 text-[#ffd8a8]">
+            <p id="tour-fix" className="reveal mt-8 rounded-2xl border border-[#ffb45e]/40 bg-[#ffb45e]/10 p-4 text-sm leading-6 text-[#ffd8a8]">
               {evidence.fixNotice}
             </p>
           ) : null}
           {rca && step >= 4 ? (
             <RcaPanel rca={rca} claimId={String(params.id)} />
           ) : null}
-          <Link href="/book" className="pill pill-light mt-8">
+          <Link href="/book" className="show-exit pill pill-light mt-8">
             Open the book
           </Link>
         </section>
@@ -234,7 +241,7 @@ function RcaPanel({ rca, claimId }: { rca: ReturnType<typeof buildRca>; claimId:
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(rcaToMarkdown(rca!, claimId, "Veld"));
+      await navigator.clipboard.writeText(rcaToMarkdown(rca!, claimId, "Puma"));
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {

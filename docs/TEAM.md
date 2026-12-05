@@ -11,7 +11,7 @@ Shiva Labana is unavailable. Priya owns everything below until the show. The lan
 
 ## Shiva Labana
 
-- `src/app/shop`. Veld’s store and the scripted bot. Running shoes. Make this the screen people remember.
+- `src/app/shop`. Puma’s store and the scripted bot. Running shoes. Make this the screen people remember.
 - `src/app/guide` and any speaker notes. The six-beat show path.
 - Slides. Problem, live shop, live claim, why ACKO does not pay 500 failures.
 - Rehearsal. One person clicks. Shiva talks, or the other way around. Pick it Tuesday and do not switch on Wednesday.

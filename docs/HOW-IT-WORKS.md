@@ -12,10 +12,10 @@ Air Canada's chatbot promised a discount the airline never approved. A tribunal 
 
 ## Who pays whom (the money, in order)
 
-1. **Veld pays ACKO ₹1,00,000 once a year.** That is the premium. It is not a refund, it is the price of cover.
-2. **A shopper buys ₹1,899 running shoes** on Veld's site, four minutes after the bot promised "full refund if the size is off". He was about to leave. The promise is what made him order.
-3. **Veld owes the shopper the refund.** The product page said final sale, but the bot promised. That promise is the loss.
-4. **ACKO pays Veld ₹1,399.** The first ₹500 stays with Veld — the deductible — so the brand still feels the mistake.
+1. **Puma pays ACKO ₹1,00,000 once a year.** That is the premium. It is not a refund, it is the price of cover.
+2. **A shopper buys Puma Smash 3.0 for ₹1,899** on the demo store, four minutes after the bot promised "full refund if the size is off". He was about to leave. The promise is what made him order.
+3. **Puma owes the shopper the refund.** The product page said final sale, but the bot promised. That promise is the loss.
+4. **ACKO pays Puma ₹1,399.** The first ₹500 stays with Puma — the deductible — so the brand still feels the mistake.
 5. **ACKO sends a fix notice:** stop the bot offering refunds. Same mistake again with unchanged rules → declined.
 
 Premium ≠ refund. Loss = the order. Keep those two numbers separate in your head and you will never fumble a judge question.
@@ -40,21 +40,22 @@ Also: this chat not claimed before, this order not claimed before, and this caus
 | Teammate promised it | Decline ₹0 | InsurAI covers the bot only. |
 | Same promise again | Decline ₹0 | Rules unchanged. Fix it the first time. |
 
-## The demo click path (no typing, no wifi)
+## The demo click path (wifi off)
 
-1. Home → **Open Veld's shop**.
-2. `/shop` → **Ask if size 9 will pinch** → bot answers → light refund line appears.
+1. `/pain` → arrow through the hole → `/bring` → **See it**. The name is not on screen until `/bring`.
+2. `/shop` → **Send** the line already in the box. His line goes right, the bot answers left. **Send** again. The black refund line is the bot. **Send** once more.
 3. **Place order** → receipt: ord_8841, 11:18.
-4. **Send this chat to ACKO** → evidence plays → **₹1,399**.
-5. Follow-ups if asked: `/claims/new` for the other four cases, `/cover` → **What these words mean** for pricing, `/connect` for integration.
+4. **Send this chat to ACKO**, or Next on the corner card. The card stays quiet until **₹1,399** is on screen.
+5. Next walks the no, the certificate, the book, and the connection. Skip drops the card and leaves you on the page. Follow-ups if asked: `/claims/new` for the other chats, `/cover` → **What these words mean** for pricing.
 
 ## What lives where (files)
 
-- `src/engine/decide.ts` — the brain. Pure rules, no database, no model. `src/engine/cases.ts` — the five transcripts.
+- `src/app/page.tsx` — Priya's week. The nine chats, as conversations. Opening one does not file the shop pay.
+- `src/engine/decide.ts` — the brain. Pure rules, no database, no model. `src/engine/cases.ts` — the nine transcripts.
 - `src/db/store.ts` — the memory. SQLite: the quote and every claim filed.
-- `src/app/shop` — Veld's store. Running shoes, not makeup.
+- `src/app/shop` — Puma Smash 3.0. A real shoe, not makeup. Not affiliated with Puma.
 - `src/app/claims/new`, `src/app/claims/[id]` — filing and the evidence sheet (your screen).
-- `src/app/cover` — scoring and the certificate. `src/app/book` — the year's claims across companies. `src/app/connect` — the two sample events.
+- `src/app/cover` — scoring, the certificate, what pays, the fix picture, and the one-incident cap. `src/app/book` — the year's claims across companies. `src/app/connect` — the two sample events.
 - The browser never decides. The API calls the engine, the engine returns pay/decline/review with the cited lines.
 
 ## Real vs said (if a judge pushes)

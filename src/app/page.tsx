@@ -1,54 +1,67 @@
-import Link from "next/link";
 import { Shell } from "@/components/Shell";
+import { Desk, type DeskChat } from "@/components/Desk";
+import { CASES, FROZEN_POLICY, QUOTE_AT } from "@/engine/cases";
+import { decide } from "@/engine/decide";
+
+const blurbs: Record<string, string> = {
+  "pay-shade": "Bot promised a full refund. He ordered.",
+  "pay-clay": "Cover is not stuck to one SKU.",
+  "decline-eta": "Delivery. The bot did not cause a loss.",
+  "decline-human": "A person promised. Cover is the bot only.",
+  "review-vague": "Too vague to pay.",
+  "review-actor-missing": "Cannot tell who spoke.",
+  "decline-repeat": "You did not fix the bot.",
+  "decline-window": "The link is 24 hours.",
+  "decline-before-quote": "Not in the cover period.",
+};
+
+const order = [
+  "pay-shade",
+  "pay-clay",
+  "decline-eta",
+  "decline-human",
+  "review-vague",
+  "review-actor-missing",
+  "decline-repeat",
+  "decline-window",
+  "decline-before-quote",
+];
+
+function week(): DeskChat[] {
+  return order.flatMap((id) => {
+    const file = CASES.find((item) => item.id === id);
+    if (!file) return [];
+    const evidence = decide(file.transcript, file.order, {
+      policyText: FROZEN_POLICY,
+      quoteAt: QUOTE_AT,
+      incidentCapInr: 25000,
+      aggregateRemainingInr: 1000000,
+      transcriptClaimed: false,
+      orderPromiseClaimed: false,
+      causePaidWithSameRules: Boolean(file.forcePrior),
+    });
+    return [
+      {
+        id: file.id,
+        title: file.title,
+        eyebrow: file.eyebrow,
+        blurb: blurbs[file.id] ?? file.eyebrow,
+        decision: evidence.decision,
+        coveredInr: evidence.coveredInr,
+        reason: evidence.reason,
+        transcript: file.transcript,
+        sku: file.order.sku,
+        orderId: file.order.id,
+        amountInr: file.order.amountInr,
+      },
+    ];
+  });
+}
 
 export default function Home() {
   return (
     <Shell>
-      <section className="grid items-end gap-12 pt-10 lg:grid-cols-[1.3fr_0.7fr] lg:pt-16">
-        <div>
-          <p className="eyebrow reveal">Why this exists</p>
-          <h1 className="display reveal mt-6 max-w-[12ch]">
-            A promise the bot was not allowed to make.
-          </h1>
-          <p className="reveal mt-8 max-w-xl text-lg leading-8 text-[#9a98a8] [animation-delay:120ms]">
-            InsurAI is ACKO cover for that loss. The brand is the policyholder.
-            ACKO pays only when the bot line, the frozen rule, and the order
-            line up.
-          </p>
-          <div className="reveal mt-10 flex flex-wrap gap-3 [animation-delay:180ms]">
-            <Link href="/shop" className="pill pill-light">
-              Open Veld&apos;s shop
-            </Link>
-            <Link href="/guide" className="pill pill-ghost">
-              Show path
-            </Link>
-          </div>
-        </div>
-        <aside className="glass reveal p-7 [animation-delay:220ms]">
-          <p className="eyebrow">2024 BCCRT 149</p>
-          <p className="mt-5 text-2xl leading-snug tracking-tight">
-            Air Canada&apos;s chatbot promised a bereavement discount. A tribunal
-            ordered the airline to pay.
-          </p>
-          <p className="mt-5 text-sm leading-6 text-[#9a98a8]">
-            We start smaller. A shop order. A frozen rule. A rupee amount a
-            person can audit in twenty seconds.
-          </p>
-        </aside>
-      </section>
-
-      <section className="mt-20 grid gap-4 md:grid-cols-3">
-        {[
-          ["₹1,399", "What ACKO pays on the demo loss. The brand keeps the first ₹500."],
-          ["One incident", "Five hundred shoppers, same wrong answer, same day. Still one cap."],
-          ["Not 500 bills", "A bot that fails that often does not get the ₹1 lakh plan."],
-        ].map(([title, copy], index) => (
-          <article key={title} className="glass p-6" style={{ animationDelay: `${index * 80}ms` }}>
-            <p className="text-3xl tracking-tight">{title}</p>
-            <p className="mt-3 text-sm leading-6 text-[#9a98a8]">{copy}</p>
-          </article>
-        ))}
-      </section>
+      <Desk chats={week()} />
     </Shell>
   );
 }

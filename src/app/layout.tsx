@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Tour } from "@/components/Tour";
 import "./globals.css";
 
 const instrument = Instrument_Sans({
@@ -23,6 +25,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full antialiased">
         <div className="sky" />
         <div className="relative">{children}</div>
+        <Suspense fallback={null}>
+          <Tour />
+        </Suspense>
       </body>
     </html>
   );

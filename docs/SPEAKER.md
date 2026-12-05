@@ -1,49 +1,93 @@
 # Show script — one person, three minutes
 
-You click and talk. The path is `/shop` on a fullscreen browser. Wifi off. Do not type. The clicks are: ask, order, send. That is all.
+You talk. The arrow key moves. Start at `/pain`, fullscreen. Wifi off. The name is not on screen until `/bring`. Do not read the screen. Say the rest.
 
-## 0:00 — Home
+## 0:00 — `/pain`
 
-Say: "Air Canada's chatbot promised a discount nobody approved. A tribunal made the airline pay. Every brand with a shop bot has that hole. We insure it."
+The screen: "The bot promised a refund. The brand has to pay it."
 
-Click: **Open Veld's shop**.
+Say: "Air Canada's chatbot promised a discount nobody approved. A tribunal made the airline pay. This is not an airline story. It is every shop with a bot."
 
-## 0:30 — Shop
+Arrow.
 
-Say: "This is Veld. Running shoes. Final sale. He is about to leave because the size might pinch. Watch the bot talk him into it."
+## 0:20 — `/pain?step=2`
 
-Click: **Ask if size 9 will pinch**. Let the chat play. When the light line lands:
+Say: "None of them pay this. The brand eats the refund, or fights the customer. Safebuy protects the shopper from a bad merchant. Nobody covers the merchant when his own bot over-promises."
 
-Say: "That sentence is the product. The bot promised a full refund the brand never allowed. Now he buys."
+Arrow.
 
-Click: **Place order**.
+## 0:35 — `/pain?step=3`
 
-Say: "He orders four minutes later. That order is the loss — ₹1,899."
+The screen is ₹1,899. Stop after this.
 
-Click: **Send this chat to ACKO**.
+Say: "He was about to leave. The bot promised a full refund if the size was off. He ordered. That order is the loss. Five hundred of him in a day is still one incident. Today the brand has no cap, and no proof."
 
-## 1:15 — Evidence
+Arrow.
 
-Stop talking. Let it play. When ₹1,399 lands:
+## 0:45 — `/bring`
 
-Say: "ACKO pays ₹1,399. Veld keeps the first ₹500, so the brand still feels the mistake."
+The name lands.
 
-Point at the RCA panel: "And the pay comes with a root-cause report Veld can forward to whoever runs their bot: what the bot said, the rule it broke, the fix. Cause key and rules hash included."
+Say: "The buyer is the brand. Not the shopper. ACKO pays the brand only when three things line up."
 
-## 2:15 — The enforceable part
+Arrow.
 
-Say: "Here is what makes it insurance and not a refund button."
+## 1:00 — `/bring?step=2`
 
-Go to `/claims/new`. Click **Same promise, rules unchanged**, then **Check this claim**.
+Say: "That is the product. Not a chatbot. A decision a person can audit in twenty seconds. I will also show you the no. A refund button is not insurance."
 
-Say: "Same cause, bot rules not changed — declined. Fix it the first time. A new rules hash reopens cover."
+Click **See it**, or arrow. It opens the shop. Do not repeat the pain.
 
-## 2:45 — Close
+## 1:15 — Shop
 
-Go to `/book`.
+Say: "Smash 3.0. Final sale. Size 9 might pinch. Watch."
 
-Say: "One year of cover, ₹1,00,000. Book of 100 brands like this is ₹1 crore of premium, and most of them never claim. That is the pool. The live version is a filing plus a toggle in the bot tool they already use."
+The corner card is the beat. Arrow, or Next. Back goes to the previous page. Skip drops the card and leaves you where you are. ? starts the tour again from the shop. While the card is up, the other links are gone. If a click does nothing, the number is still landing. Wait. If the book refuses it, `npm run show` and start again at `/pain`.
+
+The box already says his line. Click **Send**. His line goes right. The bot answers left. Click **Send** again. Say nothing until the black line. The card then says "That sentence is the loss."
+
+Say: "The bot promised a full refund the brand never allowed."
+
+Next. The card spots the final-sale line.
+
+Say: "The bot did not read that line."
+
+Click **Send** once more, so he says he will order. Then click **Place order**. The card says four minutes later.
+
+Say: "ACKO was not in this chat."
+
+Next, or **Send this chat to ACKO**.
+
+## Then — The pay
+
+Say nothing. The card stays quiet until ₹1,399 is on screen.
+
+Say: "ACKO pays the brand ₹1,399. The brand keeps ₹500."
+
+Next. The card spots the fix note.
+
+Say: "That note is what they send to the bot team."
+
+Next. The same promise, rules not changed, opens itself.
+
+Say: "Rules not changed. Fix it the first time."
+
+Next. The certificate. The card says ₹1,00,000 a year. You are the policyholder.
+
+Say: "Pays. Does not pay. On the screen."
+
+Next. The book.
+
+Say: "A hundred brands is ₹1 crore of premium. A bot that fails every day gets no quote."
+
+Next. The connection.
+
+Say: "Not a rebuild." Then stop. No thank-you.
+
+## If a judge asks what if
+
+Home is Priya's week. Open the row. Send, or Skip. The decision sits under the chat. Do not file the shop pay from the desk before the demo. The shop files that one.
 
 ## If a judge asks about pricing
 
-Open `/cover` → **What these words mean**. Do not improvise numbers; the panel has them.
+Open `/cover` → **What these words mean**. Do not improvise numbers; the panel has them. Below the certificate: what pays, the same fingerprint declined, and eight shoppers under one ₹25,000 cap. A ₹2,00,000 order still pays ₹25,000. That picture is the rule, not a live count.
