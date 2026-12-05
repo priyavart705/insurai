@@ -2,7 +2,7 @@
 
 ACKO cover for a chatbot promise the brand did not make. Ackathon prototype.
 
-Closed spec: `docs/PRD.md`. Development is frozen: `docs/FREEZE.md`. New to the repo? Read `docs/HOW-IT-WORKS.md` first.
+The existing scripted demonstration is described in `docs/PRD.md`, `docs/FREEZE.md` and `docs/HOW-IT-WORKS.md`. Those documents describe the previous scope and remain historical for the new InsurAI extension. The current master brief is `AGENTS.md`; the joint foundation and outstanding decisions are in `docs/ARCHITECTURE.md` and `docs/DECISIONS.md`. The new API contracts are design contracts, not implemented endpoints yet.
 
 ```bash
 npm install
@@ -10,6 +10,8 @@ npm run dev
 ```
 
 Open http://localhost:3000.
+
+For the new foundation, see `docs/API_CONTRACTS.md`, `docs/DATABASE_SCHEMA.md`, and `docs/DEPLOYMENT.md`. The contracts and fixtures are examples only; the new APIs and provider/DB integration are not yet built. Checks: `npm test`, `npx tsx --test src/contracts/fixtures/contracts.test.ts`, `npx tsc --noEmit --incremental false`, `npm run lint`, and `npm run build`. After building, `node scripts/test-legacy-journey.mjs` runs an isolated API regression without deleting the local book. A full browser end-to-end test remains necessary. Baseline lint failures are recorded in `docs/ARCHITECTURE.md`.
 
 Demo path: `/pain` → arrow → `/bring` → See it → Send the lines already in the box → Place order → Send this chat to ACKO. The promise line must stay `If the size is off, we'll refund you fully.`
 
@@ -23,7 +25,7 @@ Then start the server again. `npm test` checks the eleven claim decisions. `npm 
 
 ## Show-day runbook
 
-Development is frozen. Sunday is rehearsal only.
+The instructions below describe the original scripted demonstration, not the new AI extension. **Both commands below delete the local SQLite book; `show` also kills the process listening on port 3000. Do not run them against data or processes you need to preserve.**
 
 1. `npm run show`. That kills port 3000, clears the book, and starts the server.
 2. Fullscreen the browser at http://localhost:3000/pain. Arrow to the shop. The corner card is the tour.

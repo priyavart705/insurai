@@ -14,6 +14,7 @@ export default function Home() {
         once, name the exact fault, and do not pay it again until they fix the
         robot.
       </p>
+      <Link href="/playground" className="pill pill-light mt-8">Launch InsurAI Lab →</Link>
       <ol className="mt-12 space-y-3">
         {rooms.map((room) => (
           <li key={room.href}>
