@@ -10,18 +10,23 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/engine/decide.test.ts",
+    "test": "tsx --test src/engine/decide.test.ts src/server/llm/provider.test.ts",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "db:seed": "tsx src/db/seed.ts",
+    "llm:smoke": "tsx src/server/llm/smoke.ts",
     "reset": "rm -f data/insurai.sqlite",
     "show": "lsof -ti :3000 | xargs kill 2>/dev/null || true; rm -f data/insurai.sqlite; next dev"
   },
   "dependencies": {
     "next": "16.5.0",
+    "pg": "8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/pg": "8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",

@@ -4,6 +4,12 @@ ACKO cover for a chatbot promise the brand did not make. Ackathon prototype.
 
 Closed spec: `docs/PRD.md`. Development is frozen: `docs/FREEZE.md`. New to the repo? Read `docs/HOW-IT-WORKS.md` first.
 
+## Foundation review in progress
+
+The new joint brief is `AGENTS.md`, with owner briefs `PRIYAVART.md` and `SHIVA.md`. The user confirmed joint approval of the new foundation and ownership; the older closed-spec/freeze documents above remain as historical context and conflict with the new scope. Review `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, `docs/API_CONTRACTS.md`, `docs/DATABASE_SCHEMA.md`, and `docs/DEPLOYMENT.md`. Most new endpoints and deployment are not yet implemented or verified.
+
+Quickstart for the existing app: use the Node version declared in `package.json`, run `npm ci`, then `npm run dev`. Existing verification commands and baseline caveats are in `docs/ARCHITECTURE.md`. Do not run the destructive reset/show commands below on shared or deployed data.
+
 ```bash
 npm install
 npm run dev
