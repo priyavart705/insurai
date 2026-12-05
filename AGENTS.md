@@ -18,7 +18,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 # InsurAI — Master project brief and engineering contract
 
-> Repository reconciliation: the endpoint paths and schema in this brief are proposals. The approved extension uses the namespaced paths and actual ownership boundaries in `docs/API_CONTRACTS.md` and `docs/DECISIONS.md`, preserving the legacy APIs. Existing `docs/PRD.md` and `docs/FREEZE.md` describe the previous demonstration and remain historical for the extension. Provider access, private-repository migration and deployment still require verification and any necessary explicit authorization.
+> Integration note: Priyavart's frontend and Shiva's foundation currently propose different extension API paths; the shared contract and ownership details need joint reconciliation. Preserve legacy APIs and historical `docs/PRD.md` and `docs/FREEZE.md`. Provider access, private-repository migration and deployment still require verification and any necessary explicit authorization.
 
 **Deadline:** Monday, 7 December 2026, 11 PM IST (internal release target; submission time to confirm). **Owners:** Priyavart (product/frontend), Shiva Laban (AI/backend). Both own release quality. This is the canonical project brief; read it before either owner file. Owner files: `PRIYAVART.md`, `SHIVA.md`.
 

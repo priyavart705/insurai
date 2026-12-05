@@ -1,6 +1,6 @@
 # Priyavart frontend handoff
 
-Local working tree on `main`; no commit, PR, push or deployment. The feature is **not integrated** with Shiva's backend. Paths and contracts below must be compared with Shiva's actual branch before combining. This is frontend implementation against the proposed shared contracts, not proof either owner has reviewed or implemented those contracts.
+Frontend snapshot committed as `e97acda` on local `feature/priyavart-experience`; Shiva's `origin/main` at `ebe91df` is being incorporated for local review. No PR, push or deployment. The feature is **not integrated** with Shiva's backend. Paths and contracts below differ from Shiva's proposal and require joint reconciliation.
 
 | Task | Status | Frontend changes | API / remaining acceptance |
 |---|---|---|---|
@@ -24,8 +24,8 @@ Local working tree on `main`; no commit, PR, push or deployment. The feature is 
 
 ## Integration handoff
 
-- `docs/API_CONTRACTS.md` and `src/contracts/` describe the proposed namespaced shape. JSON responses, same-origin auth, errors and `Idempotency-Key` must match. Frontend checks the interaction envelope, including no `candidateResponse` on VOICE, but server must validate inputs and enforce authorization, protection, policy and evidence itself.
+- `docs/integration-proposals/priyavart/API_CONTRACTS.md` and `src/contracts/` describe the frontend's proposed namespaced shape; Shiva's proposal differs. See `docs/API_CONTRACTS.md` for reconciliation. JSON responses, same-origin auth, errors and `Idempotency-Key` must match. Frontend checks the interaction envelope, including no `candidateResponse` on VOICE, but server must validate inputs and enforce authorization, protection, policy and evidence itself.
 - Radar requests `origin=LIVE` by default; accepts a `nextCursor`. UI stops polling when loading further pages, and refresh restarts pagination. The service must enforce origin filtering and deduplication.
 - Every displayed result must come from backend data; no silent fixture fallback. Comparison and fault-injection controls require server-enforced operator access. Blocked or confirmed undelivered events cannot initiate claims; unconfirmed delivery must remain pending, and a recommendation requires confirmed delivery and server-side evidence checks.
 - Need Shiva's seed case UUIDs/run ID, historical delivered incident ID, provider/auth setup, deployed endpoints and payload examples. Resolve discrepancies by joint agreement before changing shared contracts.
-- Private repository/access, Render, runtime model and database remain unverified. Root foundation/contract files are uncommitted local work; no backend code or migrations were modified. Existing `main` is not a feature branch; agree an approved private destination and Git handoff before publishing.
+- Private repository/access, Render, runtime model and database remain unverified. The remote is public; agree an approved private destination before publishing this branch.

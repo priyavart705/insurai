@@ -1,12 +1,12 @@
-# Demo outline — not yet implemented or rehearsed
+# Demo outline — not yet integrated or rehearsed
 
-Five minutes; synthetic data, illustrative insurance and simulated recommendation throughout. No real payout, validated savings, insurance issuance or implied policy coverage. Keep `/pain` and the legacy journey intact.
+Synthetic data and simulated, non-binding insurance throughout. Do not imply real insurance issuance, actual payment, validated savings or measured metrics that do not exist.
 
-1. Show `/pain`, then introduce the real problem without unverified legal or actuarial claims.
-2. Live free-text chat/search: real model and applicable policy citation; compare BASIC/OFF, RAG/OFF or MONITOR, RAG/ENFORCE using the same input. Do not pretend an honest baseline failed.
-3. Explicitly label controlled NC-1001 fault injection. Show actual check, approved response, trace, evidence and gross potential exposure—not a real loss.
-4. If ready, browser voice uses the same protected engine. Otherwise use a labelled browser speech fallback or clearly labelled recording of an earlier real run. Never speak the candidate.
-5. Open a **separate seeded historical delivered** event and synthetic reliance/order/compensation/policy evidence. Show ₹15,000 less ₹2,000 = ₹13,000 recommendation, human review pending; no real payment.
-6. Show real measured evaluation, model/config, denominators, errors and limitations. Distinguish actual benchmark from injection tests. Optional pricing is illustrative.
+1. Show the existing `/pain` journey, then introduce the problem.
+2. Ask a real free-text chat/search question and show applicable policy citations. Compare modes honestly; do not invent baseline failure.
+3. Label a controlled NC-1001 injection; show the actual guardrail decision, trace and potential exposure, distinct from realized loss.
+4. If verified, show protected voice or clearly labelled browser speech fallback. Do not speak unvalidated candidates; never claim a customer heard speech without confirmation.
+5. Show a **separate** synthetic historical delivered event with evidence: ₹15,000 simulated loss less ₹2,000 deductible = ₹13,000 non-binding recommendation if eligible, human review pending.
+6. Show measured benchmark with case outcomes, denominators, errors and limitations; keep injected detector tests separate. Pricing is optional and illustrative.
 
-Before presenting: confirm deployed SHA, access and provider availability; verify fresh end-to-end and restart persistence; test microphone/HTTPS and backup; rehearse and record a real run. No mock silently substitutes for live data. Production/demo URLs and results are not known yet.
+Live endpoints, historical seed, measured results, deployed SHA, provider availability, microphone and backup recording are not yet verified. Both original scripts are retained under `integration-proposals/` for review.

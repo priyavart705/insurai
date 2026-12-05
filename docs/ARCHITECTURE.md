@@ -1,31 +1,19 @@
-# Architecture and baseline audit
+# Architecture and integration status
 
-Audit of local `main` at `6869288d9d9f991698a7c86776ec119265d04f69` on 2026-12-05. The new extension is planned, not yet implemented. Recheck the actual deployed SHA before release.
+The original audited baseline was `6869288`; Shiva's backend foundation was committed at `ebe91df` and Priyavart's frontend at `e97acda`. Their original audit documents are preserved in `integration-proposals/priyavart/ARCHITECTURE.md` and `integration-proposals/shiva/ARCHITECTURE.md`. They describe historical observations, not a verified deployed commit.
 
-## Existing application
+## Current code
 
-One Next.js 16.5 App Router app, React 19.3, TypeScript, Tailwind 4 and npm. Node `>=22.16.0` is declared; local checks used Node 26.7. `next.config.ts` enables Cache Components and partial prefetching. `next/font/google` needs build-time font access. Read installed Next.js documentation before changing Next code.
+- Next.js 16.5 App Router monolith, React 19, TypeScript, Tailwind, npm; Node `>=22.16.0`. `next/font/google` requires build-time font access.
+- Legacy scripted Puma journey uses SQLite (`src/db/store.ts`), whole rupees, and the existing `/pain`, `/shop`, `/claims`, `/book` and other routes. It is preserved, not a general-purpose insured claims engine.
+- New frontend routes `/playground`, `/voice`, `/radar`, `/insurance`, `/evaluations`, shared components and typed client are present. The client uses proposed `/api/insurai/...` routes; no live mock fallback.
+- Shiva's server adds an OpenAI-compatible candidate adapter, PostgreSQL access, `insurai_demo` migration, synthetic policy/order seed and `/health`. It has no authenticated chat/search API, retrieval, shield, historical claims or evaluation endpoint yet. The model adapter produces **unvalidated candidates**, not customer answers.
+- PostgreSQL migrations/seeds were tested locally by Shiva, not against an approved hosted database. No real provider generation or deployed extension has been verified. Existing public Render `/pain` responded during the audit; service source, commit, persistence and deployment configuration remain unverified.
 
-Pages: `/`, `/pain`, `/bring`, `/why`, `/story`, `/install`, `/business`, `/guide`, `/shop`, `/cover`, `/book`, `/connect`, `/claims/new`, `/claims/[id]`. `Stage`, `ShopThread`, `ClaimStage`, `Shell`, `Tour`, `PolicySheet` and `Desk` implement the presentation, scripted shop and insurance evidence journey. The `/pain` public Render URL returned HTTP 200 and the expected opening screen, but its service source, SHA and configuration remain unverified.
+The independently written API paths differ; see `API_CONTRACTS.md`. Preserve legacy SQLite semantics while agreeing new contracts before backend integration. The remote was public at last check; private team repository, account access, production authorization, secrets, persistence and rollback remain unverified.
 
-Legacy API: `GET/POST /api/quotes`, `POST /api/claims`, `GET /api/claims/[id]`, `GET /api/book`, `GET /api/events`, and `POST /api/events/{bot,order,refund}`. `src/db/store.ts` uses `node:sqlite`, creates/updates tables on open and seeds `data/insurai.sqlite`. `src/engine/cases.ts` provides scripted Puma data; `decide.ts` uses regex/pure rules; `rca.ts` creates explanatory text. No real LLM is used. The order path requires a matching simulated refund; the case-ID path does not. The old engine uses whole rupees, hardcoded IDs and policy assumptions, and is not the new claims implementation.
+## Legacy risks and verification
 
-## Verified baseline
+Legacy APIs lack demonstrated authentication; the case-ID claim path lacks refund evidence, quote state is mutable, deduplication is non-atomic, and aggregate capacity isn't reduced. Shop event writes can fail silently. Legacy UI may imply real payment or coverage. Do not use legacy prototype rules as the new security or insurance engine. `/data` persistence on Render is not confirmed. `npm run reset` deletes the SQLite book; `npm run show` also kills port 3000. Never run these against shared or deployed state.
 
-- `npm test`: 11 legacy engine tests passed.
-- `npx tsc --noEmit --incremental false`: passed.
-- `npm run lint`: failed with three existing errors in `src/app/shop/page.tsx:64`, `src/components/ShopThread.tsx:83` and `src/components/Stage.tsx:28`; two warnings.
-- In an isolated source copy: `npm ci --ignore-scripts --no-audit --no-fund` completed with ESLint peer dependency warnings; `npm run build` passed.
-- Isolated production API replay: synthetic order/refund/claim produced INR 1,899 loss, INR 1,399 decision, promise `m3`; repeat returned existing claim. Browser navigation and claim screen were checked using that pre-existing replay; a fresh complete browser E2E is still required.
-
-## Limitations to preserve or isolate
-
-Legacy data uses an ephemeral local SQLite path unless deployment supplies persistence; `docs/JUDGE-QA.md` warns Render restart wipes it. The existing event writes can fail without visible feedback; the case-ID path lacks a compensation requirement; quote policy can be overwritten; legacy aggregate capacity is not decremented; checks/insertion do not establish concurrency-safe idempotency. Several UI claims use language stronger than a simulated non-binding recommendation. No production auth, rate limit, versioned migrations, real model, citations, guardrails, telemetry, benchmark, provider or voice integration is present. Preserve functionality while treating these as demo limitations, not building upon them as security or coverage guarantees.
-
-`npm run reset` deletes the local book; `npm run show` kills port 3000 and deletes the book. Never run either during auditing, against real data, or on a shared deployment. Existing `docs/PRD.md` and `docs/FREEZE.md` describe the earlier scope and remain historical for this extension.
-
-## Extension architecture
-
-One same-origin Next.js monolith: authenticated synthetic UI → validated namespaced route → retrieval and synthetic order authorization → real candidate → deterministic and grounding checks → transactional PostgreSQL trace/evidence → approved response. A failure in mandatory verification or persistence fails closed. Start with keyword retrieval; no vector service is required. Browser voice is conditional and must use the same pipeline. Details, ownership and exclusions: `DECISIONS.md`, `API_CONTRACTS.md`, `DATABASE_SCHEMA.md`.
-
-External dependencies to verify early: approved private GitHub repo and collaborator access; Render source/branch/runtime/deploy/rollback; persistent PostgreSQL and backup; authorized LLM endpoint, model, quotas, connectivity and data handling; Vapi account/auth/protocol or browser fallback. No secrets or real customer data in Git.
+An isolated combined source copy passed `npm test` (16 legacy/provider tests), frontend/fixture tests (5), production build, TypeScript after build, and API-level legacy regression. Lint still has the baseline three legacy errors and two warnings. Provider tests use a fake transport. This is not live end-to-end, database restart, microphone or deployed verification.
