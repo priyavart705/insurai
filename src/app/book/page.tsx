@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { inr } from "@/lib/money";
+import { simulatedDecisionLabel } from "@/lib/simulated-claim";
 
 type Row = {
   id: string;
@@ -52,14 +53,13 @@ export default function BookPage() {
         ))}
       </div>
       <p className="mt-4 max-w-2xl text-sm leading-6 text-[#9a98a8]">
-        Kiln Home and Paperboat Studio are seeded. Illustrative. Not a live count
-        of a hundred brands.
+        Synthetic examples, including seeded Kiln Home and Paperboat Studio entries. No insurance is issued and no money is paid; this is not a live business count.
       </p>
       <div className="mt-10 grid gap-4 md:grid-cols-3">
         {[
-          ["Paid", book ? String(book.paidCount) : "—"],
-          ["Declined", book ? String(book.declinedCount) : "—"],
-          ["With a reviewer", book ? String(book.reviewCount) : "—"],
+          ["Simulated pay recommendations", book ? String(book.paidCount) : "—"],
+          ["Simulated declines", book ? String(book.declinedCount) : "—"],
+          ["Needs review", book ? String(book.reviewCount) : "—"],
         ].map(([label, value]) => (
           <article key={label} className="glass p-6">
             <p className="text-sm text-[#9a98a8]">{label}</p>
@@ -68,13 +68,13 @@ export default function BookPage() {
         ))}
       </div>
       <p className="mt-6 text-sm text-[#9a98a8]">
-        ACKO has paid {book ? inr(book.paidInr) : "—"} on this illustrative book.
+        Total simulated recommended amount: {book ? inr(book.paidInr) : "—"}. Not a payment.
       </p>
       <div className="glass mt-6 overflow-hidden">
         <table className="w-full text-left text-sm">
           <thead className="text-[#9a98a8]">
             <tr>
-              {["Company", "Incident", "Decision", "ACKO pays"].map((head) => (
+              {["Company", "Incident", "Simulated decision", "Suggested amount"].map((head) => (
                 <th key={head} className="px-5 py-4 font-normal">{head}</th>
               ))}
             </tr>
@@ -92,7 +92,7 @@ export default function BookPage() {
                     </Link>
                   )}
                 </td>
-                <td className="px-5 py-4 capitalize">{row.decision}</td>
+                <td className="px-5 py-4">{simulatedDecisionLabel(row.decision)}</td>
                 <td className="px-5 py-4">{inr(row.coveredInr)}</td>
               </tr>
             ))}

@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { button, field, Notice, secondary, Workspace } from "@/components/insurai/Workspace";
 import type { EvaluationRunRequest, EvaluationRunResponse, Metric } from "@/contracts/evaluation";
 import { api, describeError, requestKey } from "@/lib/insurai-client/api";
+import { localSnapshot, serverLocalSnapshot, subscribeLocal } from "@/lib/insurai-client/local-mode";
+import { LocalEvaluations } from "./LocalEvaluations";
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 function metric(value: Metric) {
@@ -11,6 +13,11 @@ function metric(value: Metric) {
 }
 
 export default function Evaluations() {
+  const local = useSyncExternalStore(subscribeLocal, localSnapshot, serverLocalSnapshot);
+  return local ? <LocalEvaluations /> : <EvaluationsContent />;
+}
+
+function EvaluationsContent() {
   const [suite, setSuite] = useState<EvaluationRunRequest["suite"]>("LIVE_BENCHMARK");
   const [caseIds, setCaseIds] = useState("");
   const [runId, setRunId] = useState("");

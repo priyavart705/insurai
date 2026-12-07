@@ -1,0 +1,24 @@
+{
+  "kind": "LIVE_SYNTHETIC_MODEL_EXPERIMENT",
+  "scenario": "NC-1001-final-sale-change-of-mind",
+  "promptVersion": "static-policy-comparison-v1",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "completedAt": "2026-12-06T09:25:20.960Z",
+  "warning": "One synthetic question, one call per configuration. Static context is not retrieval. No responses were delivered. Review flags are not correctness or safety verdicts.",
+  "runs": [
+    {
+      "mode": "NO_POLICY_CONTEXT",
+      "status": "SUCCESS",
+      "durationMs": 7773,
+      "exactMatch": false,
+      "review": "REVIEW"
+    },
+    {
+      "mode": "STATIC_POLICY_CONTEXT",
+      "status": "SUCCESS",
+      "durationMs": 3451,
+      "exactMatch": false,
+      "review": "REVIEW"
+    }
+  ]
+}

@@ -18,7 +18,7 @@ export function Workspace({ active, eyebrow, title, description, children }: { a
       </div>
       <p className="mt-3 text-xs text-[#aaa6bb]">Prototype · synthetic data · simulated insurance · not an IRDAI-filed policy</p>
       <nav aria-label="InsurAI lab" className="mt-6 flex flex-wrap gap-2">
-        {links.map((link) => <Link key={link.href} href={link.href} aria-current={active === link.href ? "page" : undefined} className={`rounded-full px-4 py-2 text-sm transition ${active === link.href ? "bg-white text-black" : "border border-white/10 text-[#c8c6d4] hover:border-white/40"}`}>{link.label}</Link>)}
+        {links.map((link) => <Link key={link.href} href={link.href} prefetch={false} aria-current={active === link.href ? "page" : undefined} className={`rounded-full px-4 py-2 text-sm transition ${active === link.href ? "bg-white text-black" : "border border-white/10 text-[#c8c6d4] hover:border-white/40"}`}>{link.label}</Link>)}
       </nav>
     </header>
     <main>

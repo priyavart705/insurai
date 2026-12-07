@@ -12,7 +12,7 @@ const pays = [
   "The bot made a specific refund promise.",
   "The frozen rule says the opposite.",
   "He ordered that item within 24 hours.",
-  "ACKO pays the brand. The brand keeps the first ₹500.",
+  "The example recommends an amount after a ₹500 deductible; no payment is made.",
 ];
 
 const refuses = [
@@ -57,21 +57,20 @@ export function PolicySheet() {
   return (
     <div id="policy" className="mt-5 space-y-5">
       <section className="sheet-in glass p-7">
-        <p className="eyebrow">The policy</p>
+        <p className="eyebrow">Illustrative policy terms · no coverage issued</p>
         <h2 className="mt-3 max-w-[18ch] text-4xl tracking-tight">
-          What pays. What does not.
+          What the example would consider. What it would decline.
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-[#9a98a8]">
-          The buyer is the brand, not the shopper. Eight lines. A person can
-          read them without a speech.
+          The example buyer is the brand, not the shopper. These are hypothetical rules, not insurance terms in force.
         </p>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
-          <List title="Pays" items={pays} tone="pay" start={1} />
-          <List title="Does not pay" items={refuses} tone="no" start={5} />
+          <List title="Example eligibility" items={pays} tone="pay" start={1} />
+          <List title="Example declines" items={refuses} tone="no" start={5} />
         </div>
         <p className="mt-5 max-w-3xl text-sm leading-6 text-[#9a98a8]">
           A vague line, a missing name, or an order after 24 hours waits for a
-          person. Nothing is paid yet.
+          person in this example. No money is paid.
         </p>
       </section>
 
@@ -81,7 +80,7 @@ export function PolicySheet() {
           Same promise. Two fingerprints.
         </h2>
         <p className="mt-3 text-sm leading-6 text-[#9a98a8]">
-          A picture. Not a rules editor.
+            A hypothetical illustration, not a rules editor or proof that coverage has reopened.
         </p>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           <article className="rounded-3xl border border-white/10 p-6">
@@ -104,7 +103,7 @@ export function PolicySheet() {
             </p>
             <p className="mt-4 text-2xl tracking-tight">Fingerprint changed.</p>
             <p className="mt-4 font-mono text-sm text-[#c8b8ff]">{short(opened)}</p>
-            <p className="mt-6 text-3xl tracking-tight">Cover can reopen.</p>
+            <p className="mt-6 text-3xl tracking-tight">Example re-score.</p>
             <p className="mt-2 text-sm leading-6 text-[#d7d5e2]">{OPEN_RULES}</p>
           </article>
         </div>
@@ -117,7 +116,7 @@ export function PolicySheet() {
         <p className="eyebrow">One incident</p>
         <h2 className="mt-3 text-4xl tracking-tight">Eight shoppers. One cap.</h2>
         <p className="mt-3 text-sm leading-6 text-[#9a98a8]">
-          Sample. The rule, not a live count.
+          Hypothetical illustration, not a live count. This screen does not calculate grouped claims.
         </p>
         <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.05fr_0.95fr]">
           <ol>
@@ -150,7 +149,7 @@ export function PolicySheet() {
                 A larger order
               </p>
               <p className="mt-3 text-2xl tracking-tight">
-                Loss {inr(200000)}. ACKO still pays {inr(25000)}.
+                Example loss {inr(200000)}. Illustrative cap {inr(25000)}; no payment is made.
               </p>
             </div>
           </div>

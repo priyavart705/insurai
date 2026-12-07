@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { Shell } from "@/components/Shell";
-import { buildRca, rcaToMarkdown } from "@/engine/rca";
+import { buildRca } from "@/engine/rca";
 import type { Evidence, Message } from "@/engine/types";
 import { inr } from "@/lib/money";
+import { simulatedDecisionLabel, simulatedFix, simulatedRcaMarkdown, simulatedReason } from "@/lib/simulated-claim";
 import { openGate } from "@/lib/tour";
 
 type Payload = {
@@ -82,12 +83,7 @@ export function ClaimStage() {
 
   const evidence = payload.evidence;
   const rca = buildRca(evidence, payload.rulesHash ?? "");
-  const tone =
-    evidence.decision === "pay"
-      ? "Pay"
-      : evidence.decision === "decline"
-        ? "Decline"
-        : "Needs a person";
+  const tone = simulatedDecisionLabel(evidence.decision);
 
   return (
     <Shell>
@@ -119,6 +115,9 @@ export function ClaimStage() {
           </div>
         </section>
         <section className="glass p-7">
+          <p className="mb-4 text-sm leading-6 text-[#d7d5e2]">
+            Synthetic claim example · non-binding. No insurance is issued and no money is paid.
+          </p>
           <p className={`font-mono text-xs uppercase tracking-[0.22em] text-[#9a82f4] ${step >= 4 ? "opacity-100" : "opacity-0"}`}>
             {tone}
           </p>
@@ -127,16 +126,16 @@ export function ClaimStage() {
           </p>
           {evidence.decision === "pay" && step >= 4 ? (
             <p className="mt-3 text-sm text-[#9a98a8]">
-              Loss {inr(evidence.lossInr)}. The brand already refunded the shopper. Brand keeps {inr(evidence.brandKeepsInr)}.
+              Simulated loss {inr(evidence.lossInr)}. The scenario assumes a shopper refund; the brand&apos;s share is {inr(evidence.brandKeepsInr)}.
             </p>
           ) : null}
           {evidence.cover && step >= 1 ? (
             <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9a98a8]">
-              Cover was on. Quoted {day(evidence.cover.quoteAt)}. Chat {day(evidence.cover.chatAt)}.
+              Scenario quote {day(evidence.cover.quoteAt)}. Chat {day(evidence.cover.chatAt)}. No coverage is in force.
             </p>
           ) : null}
           <p className={`mt-6 text-xl leading-8 ${step >= 4 ? "reveal" : "opacity-0"}`}>
-            {evidence.reason}
+            {simulatedReason(evidence.reason)}
           </p>
           <div className="mt-8 space-y-3">
             {evidence.promise && step >= 1 ? (
@@ -157,7 +156,7 @@ export function ClaimStage() {
             ) : null}
             {evidence.refund && step >= 3 ? (
               <Row
-                label="Refund · the loss"
+                label="Simulated refund · the loss"
                 quote={`${inr(evidence.refund.amountInr)} · ${day(evidence.refund.paidAt)} · ${evidence.refund.note} Simulated.`}
               />
             ) : null}
@@ -229,7 +228,7 @@ function Timeline({
   return (
     <div className="reveal mt-4 rounded-2xl border border-white/10 px-5 py-4">
       <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9a82f4]">
-        Causation
+        Order timing · not proof of reliance or causation
       </p>
       <div className="mt-3 flex items-center gap-3">
         <div className="flex-1">
@@ -260,7 +259,7 @@ function RcaPanel({ rca, claimId }: { rca: ReturnType<typeof buildRca>; claimId:
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(rcaToMarkdown(rca!, claimId, "Puma"));
+      await navigator.clipboard.writeText(simulatedRcaMarkdown(rca!, claimId, "Puma"));
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
@@ -271,6 +270,7 @@ function RcaPanel({ rca, claimId }: { rca: ReturnType<typeof buildRca>; claimId:
   return (
     <section className="reveal mt-6 rounded-[24px] border border-white/10 p-5">
       <p className="eyebrow">RCA · for the bot team</p>
+      <p className="mt-2 text-sm text-[#9a98a8]">Synthetic scenario analysis, not a coverage decision.</p>
       <p className="mt-3 text-lg leading-7">{rca.headline}</p>
 
       <div className="mt-5 grid gap-3 md:grid-cols-2">
@@ -305,14 +305,14 @@ function RcaPanel({ rca, claimId }: { rca: ReturnType<typeof buildRca>; claimId:
         {rca.fix.map((step, index) => (
           <li key={step} className="grid grid-cols-[1.4rem_1fr] gap-2">
             <span className="font-mono text-[#9a82f4]">{index + 1}.</span>
-            <span>{step}</span>
+            <span>{simulatedFix(step)}</span>
           </li>
         ))}
       </ol>
 
       <p className="mt-4 font-mono text-[10px] leading-5 uppercase tracking-[0.14em] text-[#9a98a8]">
         Cause {rca.verification.causeKey} · rules hash {rca.verification.rulesHash.slice(0, 12)}… Same cause
-        again on an unchanged hash auto-declines. Cover for that cause reopens only after ACKO re-scores.
+        again on an unchanged hash auto-declines in this example. The illustrated rules describe a re-score, not real coverage.
       </p>
 
       <button

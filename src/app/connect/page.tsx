@@ -113,7 +113,7 @@ export default function ConnectPage() {
                   className="font-mono text-xs leading-5 text-[#d7d5e2]"
                 >
                   <span className="text-[#9a98a8]">{clock(event.paidAt)}</span>{" "}
-                  refund {event.orderId} · ₹{event.amountInr.toLocaleString("en-IN")} · {event.note}
+                  simulated refund {event.orderId} · ₹{event.amountInr.toLocaleString("en-IN")} · {event.note}
                 </p>
               ))}
             </div>

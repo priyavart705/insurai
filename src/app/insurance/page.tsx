@@ -1,15 +1,18 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { button, field, Notice, secondary, Workspace } from "@/components/insurai/Workspace";
 import type { ClaimResponse } from "@/contracts/insurance";
 import type { IncidentDetail } from "@/contracts/interaction";
 import { api, describeError, money, requestKey } from "@/lib/insurai-client/api";
+import { localSnapshot, serverLocalSnapshot, subscribeLocal } from "@/lib/insurai-client/local-mode";
+import { LocalInsurance } from "./LocalInsurance";
 
 export default function Insurance() {
-  return <Suspense fallback={<p className="p-8">Loading insurance…</p>}><InsuranceContent /></Suspense>;
+  const local = useSyncExternalStore(subscribeLocal, localSnapshot, serverLocalSnapshot);
+  return <Suspense fallback={<p className="p-8">Loading insurance…</p>}>{local ? <LocalInsurance /> : <InsuranceContent />}</Suspense>;
 }
 
 function InsuranceContent() {

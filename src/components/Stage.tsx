@@ -118,7 +118,7 @@ function Pain({ step }: { step: number }) {
         className="line-in mt-4 text-4xl tracking-tight md:mt-6 md:text-6xl"
         style={{ animationDelay: "160ms" }}
       >
-        The brand has to pay it.
+        In this example, the brand refunds the shopper.
       </p>
     </div>
   );
@@ -145,6 +145,7 @@ function Bring({ step }: { step: number }) {
         >
           {inr(1399)}
         </p>
+        <p className="mt-3 text-sm text-[#c8c6d4]">Simulated recommendation · no payment is made</p>
         <Link
           href="/shop?tour=true"
           className="pill pill-light line-in mt-10"
@@ -164,7 +165,7 @@ function Bring({ step }: { step: number }) {
         className="line-in mx-auto mt-6 max-w-xl text-2xl leading-snug tracking-tight text-[#c8c6d4] md:text-4xl"
         style={{ animationDelay: "220ms" }}
       >
-        Cover for a promise the bot was not allowed to make.
+        An illustrative insurance idea for a promise the bot was not allowed to make.
       </p>
     </div>
   );

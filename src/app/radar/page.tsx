@@ -1,17 +1,20 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Sources, Violations } from "@/components/insurai/Answer";
 import { button, Notice, secondary, Workspace } from "@/components/insurai/Workspace";
 import type { DashboardResponse, IncidentDetail, IncidentSummary, Origin } from "@/contracts/interaction";
 import { api, describeError, money } from "@/lib/insurai-client/api";
+import { localSnapshot, serverLocalSnapshot, subscribeLocal } from "@/lib/insurai-client/local-mode";
+import { LocalRadar } from "./LocalRadar";
 
 const origins: Origin[] = ["LIVE", "FAULT_INJECTION", "SEEDED_HISTORICAL", "BENCHMARK"];
 
 export default function Radar() {
-  return <Suspense fallback={<p className="p-8">Loading Radar…</p>}><RadarContent /></Suspense>;
+  const local = useSyncExternalStore(subscribeLocal, localSnapshot, serverLocalSnapshot);
+  return <Suspense fallback={<p className="p-8">Loading Radar…</p>}>{local ? <LocalRadar /> : <RadarContent />}</Suspense>;
 }
 
 function RadarContent() {

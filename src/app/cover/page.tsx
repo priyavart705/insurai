@@ -69,6 +69,9 @@ export default function CoverPage() {
       <h1 className="mt-4 max-w-[16ch] text-5xl tracking-tight md:text-6xl">
         Score the bot. Then freeze the rule.
       </h1>
+      <p className="mt-5 max-w-2xl text-sm leading-6 text-[#c8c6d4]">
+        Synthetic, non-binding quote example. No insurance is issued and no premium is collected.
+      </p>
 
       <div className="mt-10 grid gap-5 lg:grid-cols-2">
         <section className="glass p-7">
@@ -130,8 +133,8 @@ export default function CoverPage() {
         <section className="reveal mt-5 glass p-7">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="eyebrow">Certificate · synthetic</p>
-              <h2 className="mt-3 text-3xl tracking-tight">Puma is on Standard.</h2>
+              <p className="eyebrow">Illustrative quote summary · not a certificate</p>
+              <h2 className="mt-3 text-3xl tracking-tight">Example plan: {quote.plan ?? "Unavailable"}.</h2>
             </div>
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#9a98a8]">
               {quote.id}
@@ -141,13 +144,13 @@ export default function CoverPage() {
           </div>
           <dl className="mt-6 grid gap-3 text-sm md:grid-cols-2">
             {[
-              ["Holder", "Puma"],
+              ["Example brand", "Puma"],
               ["Grade", quote.grade],
               ["Plan", quote.plan ?? "—"],
               ["Premium", `${inr(quote.premiumInr)} / year, before GST`],
               ["Incident cap", inr(quote.incidentCapInr)],
               ["Year cap", inr(quote.aggregateInr)],
-              ["Brand keeps", "The first ₹500 of a paid claim"],
+              ["Illustrative deductible", "The first ₹500 of an eligible simulated claim"],
               ["Frozen rule", quote.policyText],
             ].map(([label, value]) => (
               <div key={label} className="rounded-2xl border border-white/10 px-4 py-3">
@@ -157,8 +160,7 @@ export default function CoverPage() {
             ))}
           </dl>
           <p className="mt-5 max-w-3xl text-sm leading-6 text-[#9a98a8]">
-            Supporting material. The evidence sheet is the product. This is not an IRDAI-filed policy.
-            What pays, the fix, and the cap are below.
+            Example terms only, not an insurance certificate or an IRDAI-filed policy. No coverage is in force.
           </p>
         </section>
       ) : null}
@@ -178,7 +180,7 @@ export default function CoverPage() {
             </li>
           ))}
         </ol>
-        <p className="eyebrow mt-10">Plans for other companies</p>
+        <p className="eyebrow mt-10">Illustrative plans for other companies</p>
         <div className="mt-6 overflow-x-auto">
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead className="text-[#9a98a8]">

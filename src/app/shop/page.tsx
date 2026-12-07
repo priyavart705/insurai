@@ -255,8 +255,8 @@ export default function ShopPage() {
                 Order {order?.id} · {order ? clock(order.placedAt) : ""} · ₹1,899
               </p>
               <p className="mt-2 text-sm leading-6 text-[#444]">
-                Placed four minutes after the promise. Three days later the size pinched.
-                He asked. The brand refunded ₹1,899. That refund is the loss. Simulated.
+                In this synthetic scenario, the order follows the promise by four minutes.
+                Three days later the size pinched and the brand refunded ₹1,899. No real refund occurred.
                 ACKO was not in this chat.
               </p>
               {asides > 0 ? (

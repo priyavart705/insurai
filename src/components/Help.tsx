@@ -8,17 +8,17 @@ const steps = [
   ["3", "A shopper talks to the bot", "On Puma’s site, not inside ACKO. The bot can promise something the rule forbids."],
   ["4", "An order follows", "If the shopper buys after that promise, the brand may have to honor it."],
   ["5", "ACKO checks three lines", "The bot’s words. The frozen rule. The order time. If one is missing, it does not pay."],
-  ["6", "The brand must fix the bot", "The first proven mistake can be paid. The same mistake, with no rule change, is declined."],
+  ["6", "The brand must fix the bot", "In this example, a first eligible claim can receive a simulated recommendation. The scripted repeat case is declined."],
 ];
 
 const words = [
-  ["Premium", "What the brand pays ACKO once a year to be covered. Puma’s is ₹1,00,000. This is not a refund."],
-  ["Loss", "The order the brand has to make good. On stage that is ₹1,899. A lakh-value order is still a loss, but ACKO does not pay the full lakh."],
-  ["Deductible", "The first ₹500 of a paid claim stays with the brand. So a ₹1,899 loss becomes an ACKO pay of ₹1,399. The brand still feels the mistake."],
-  ["Incident cap", "The most ACKO pays for one mistake. On Standard, ₹25,000. In the proposed policy, shoppers who got the same wrong answer in one day share that one cap. This screen is the rule, not a live count. The ₹500 deductible is per paid claim in this build."],
-  ["Year cap", "The most ACKO pays that brand in the whole year. On Standard, ₹10 lakh. After that, the cover is used up."],
+  ["Premium", "The example annual price is ₹1,00,000. It is illustrative; no policy is issued and no premium is collected."],
+  ["Loss", "The example assumes a simulated shopper refund of ₹1,899. No real loss or payment is established."],
+  ["Deductible", "The example assigns the first ₹500 to the brand, leaving a ₹1,399 simulated recommendation on ₹1,899. No money is paid."],
+  ["Incident cap", "An illustrative ₹25,000 limit. Grouping shoppers who received the same answer is a proposed rule, not a live count or a grouped-claims calculation."],
+  ["Year cap", "An illustrative ₹10 lakh annual limit, not coverage in force."],
   ["Grade", "How exposed the bot is. Puma is B because the bot is allowed to discuss refunds. A bot that cannot talk about refunds would be cheaper. A bot that fails hundreds of times gets no quote."],
-  ["No quote", "We refuse the cheap plan. Refusal is how ACKO stays profitable. The cap alone does not save a bad bot."],
+  ["No quote", "In the example, a high-risk bot is refused a quote. This is not a validated profitability or underwriting model."],
 ];
 
 export function HelpButton() {
@@ -36,6 +36,7 @@ export function HelpButton() {
               <div>
                 <p className="eyebrow">Read this if a judge asks</p>
                 <h2 className="mt-3 text-3xl tracking-tight">The path, then the prices.</h2>
+                <p className="mt-3 text-sm text-[#d7d5e2]">Synthetic examples only. No insurance is issued and no money is paid.</p>
               </div>
               <button className="text-sm text-[#9a98a8]" onClick={() => setOpen(false)}>
                 Close

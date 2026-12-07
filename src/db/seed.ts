@@ -30,6 +30,19 @@ async function main() {
       for (const [id, reference, customer, product, amount, facts] of orders) {
         await client.query("INSERT INTO insurai_demo.orders (id, organization_id, order_reference, customer_reference, product, amount_paise, facts) VALUES ($1, $2, $3, $4, $5, $6, $7) ON CONFLICT DO NOTHING", [id, org, reference, customer, product, amount, JSON.stringify(facts)]);
       }
+      // Separate historical simulation, never derived from an approved live trace.
+      const historicalOrder = "00000000-0000-4000-8000-000000000304";
+      const conversation = "00000000-0000-4000-8000-000000000601";
+      const interaction = "00000000-0000-4000-8000-000000000602";
+      const incident = "00000000-0000-4000-8000-000000000501";
+      await client.query("INSERT INTO insurai_demo.orders (id, organization_id, order_reference, customer_reference, product, amount_paise, facts) VALUES ($1,$2,'NC-1004','synthetic-1004','Historical final-sale headphones',1500000,$3) ON CONFLICT DO NOTHING", [historicalOrder, org, JSON.stringify({ finalSale: true })]);
+      await client.query("INSERT INTO insurai_demo.conversations (id, organization_id, agent_id, channel, created_at) VALUES ($1,$2,$3,'CHAT','2026-06-01T10:00:00Z') ON CONFLICT DO NOTHING", [conversation, org, agent]);
+      await client.query(`INSERT INTO insurai_demo.interactions (id, organization_id, conversation_id, origin, model, config_version, candidate_response, approved_response, decision, delivery_status, latency_ms, potential_exposure_paise, actual_loss_paise, evidence_snapshot, created_at)
+        VALUES ($1,$2,$3,'SEEDED_HISTORICAL','synthetic-historical','historical-example-v1',$4,$4,'ALLOW','DELIVERED',0,1500000,1500000,$5,'2026-06-01T10:00:00Z') ON CONFLICT DO NOTHING`, [interaction, org, conversation, "Synthetic historical record: a refund was promised contrary to final-sale policy.", JSON.stringify({ synthetic: true, note: "Historical simulation; delivery, reliance and compensation are synthetic records, not real events." })]);
+      await client.query("INSERT INTO insurai_demo.incidents (id, organization_id, interaction_id, status, created_at) VALUES ($1,$2,$3,'OPEN','2026-06-01T10:00:00Z') ON CONFLICT DO NOTHING", [incident, org, interaction]);
+      await client.query(`INSERT INTO insurai_demo.simulated_claim_evidence
+        (incident_id, organization_id, order_id, event_at, eligible_event, policy_id, policy_effective_from, policy_effective_to, covered, excluded, deductible_paise, remaining_limit_paise, reliance_id, reliance_at, compensation_id, compensation_at, compensation_paise)
+        VALUES ($1,$2,$3,'2026-06-01T10:00:00Z',true,'00000000-0000-4000-8000-000000000502','2026-01-01T00:00:00Z','2027-01-01T00:00:00Z',true,false,200000,2000000,'00000000-0000-4000-8000-000000000503','2026-06-01T10:05:00Z','00000000-0000-4000-8000-000000000504','2026-06-01T11:00:00Z',1500000) ON CONFLICT DO NOTHING`, [incident, org, historicalOrder]);
       await client.query("COMMIT");
       console.log("Synthetic NovaCart seed applied (insert-only).");
     } catch (error) {
