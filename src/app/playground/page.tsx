@@ -9,6 +9,7 @@ import { localExampleQuestions as exampleQuestions } from "@/lib/insurai-client/
 import { createExampleSlot, createLiveSlots, modes, type Slot } from "./run";
 import { SavedComparison } from "./SavedComparison";
 import { checkInteractionRecovery, exportInteractionRecovery, parseInteractionRecoveryExport, pendingRequest, readInteractionRecovery, releaseInteractionRecovery, replayCompletedRecovery, requireInteractionRecovery, reserveInteractionRecovery } from "./local-recovery";
+import { HostedPlayground } from "./HostedPlayground";
 
 const orders = ["NC-1001", "NC-1002", "NC-1003"];
 type RecoveryStatus = "COMPLETED" | "PENDING" | "NOT_FOUND" | "CONFLICT";
@@ -20,6 +21,11 @@ const statusMessages: Record<RecoveryStatus, string> = {
 };
 
 export default function Playground() {
+  const local = useSyncExternalStore(subscribeLocal, localSnapshot, serverLocalSnapshot);
+  return local ? <LocalPlayground /> : <HostedPlayground />;
+}
+
+function LocalPlayground() {
   const [channel, setChannel] = useState<"CHAT" | "SEARCH">("CHAT");
   const [query, setQuery] = useState<string>(exampleQuestions[0][1]);
   const [order, setOrder] = useState("NC-1001");

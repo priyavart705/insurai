@@ -9,6 +9,7 @@ export type ProviderConfig = {
   apiKey: string;
   model: string;
   timeoutMs?: number;
+  maxOutputTokens?: number;
 };
 
 export class ProviderError extends Error {
@@ -51,6 +52,7 @@ export async function generateCandidate(
   const checked = providerConfigFromEnv({ LLM_BASE_URL: config.baseUrl, LLM_API_KEY: config.apiKey, LLM_MODEL: config.model });
   const timeoutMs = config.timeoutMs ?? 20_000;
   if (!Number.isInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 60_000) throw new ProviderError("CONFIG", false);
+  if (config.maxOutputTokens !== undefined && (!Number.isInteger(config.maxOutputTokens) || config.maxOutputTokens < 1 || config.maxOutputTokens > 1024)) throw new ProviderError("CONFIG", false);
   const start = performance.now();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -58,7 +60,7 @@ export async function generateCandidate(
     const response = await fetcher(`${checked.baseUrl}/chat/completions`, {
       method: "POST",
       headers: { Authorization: `Bearer ${checked.apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: checked.model, messages, stream: false }),
+      body: JSON.stringify({ model: checked.model, messages, stream: false, ...(config.maxOutputTokens === undefined ? {} : { max_tokens: config.maxOutputTokens }) }),
       signal: controller.signal,
       redirect: "error",
       cache: "no-store",
