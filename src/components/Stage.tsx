@@ -22,6 +22,15 @@ export function Stage({ deck }: { deck: "pain" | "bring" }) {
   const index = deck === "pain" ? step - 1 : step + 2;
 
   useEffect(() => {
+    function go(next: number) {
+      if (next < 0) return;
+      if (next >= PATHS.length) {
+        router.push("/shop?tour=true");
+        return;
+      }
+      router.push(PATHS[next]);
+    }
+
     function onKey(event: KeyboardEvent) {
       if (event.key === "ArrowRight" || event.key === "ArrowDown") {
         event.preventDefault();
@@ -34,16 +43,7 @@ export function Stage({ deck }: { deck: "pain" | "bring" }) {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [index]);
-
-  function go(next: number) {
-    if (next < 0) return;
-    if (next >= PATHS.length) {
-      router.push("/shop?tour=true");
-      return;
-    }
-    router.push(PATHS[next]);
-  }
+  }, [index, router]);
 
   return (
     <div

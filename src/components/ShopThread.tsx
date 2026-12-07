@@ -64,10 +64,10 @@ export function ShopThread({
   onLine?: (message: Message) => void;
   resume?: boolean;
 }) {
-  const [shown, setShown] = useState(0);
+  const [shown, setShown] = useState(() => resume ? beats.length : 0);
   const [typing, setTyping] = useState(false);
   const [draft, setDraft] = useState(
-    beats.find((message) => message.from === "shopper")?.text ?? "",
+    resume ? "" : beats.find((message) => message.from === "shopper")?.text ?? "",
   );
   const [asides, setAsides] = useState<Aside[]>([]);
   const feedRef = useRef<HTMLDivElement>(null);
@@ -80,8 +80,6 @@ export function ShopThread({
 
   useEffect(() => {
     if (!resume) return;
-    setShown(beats.length);
-    setDraft("");
     if (beats.some((message) => message.text.includes("refund you fully"))) onPromise?.();
   }, [resume, beats, onPromise]);
 

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Banner } from "@/components/Banner";
 import { ShopThread } from "@/components/ShopThread";
 import { getCase } from "@/engine/cases";
@@ -33,15 +33,30 @@ function clock(iso: string) {
   }).format(new Date(iso));
 }
 
+// Read the initial browser URL after hydration, without reading window during SSR.
+const subscribeInitialUrl = () => () => {};
+const browserSearch = () => window.location.search;
+const serverSearch = () => null;
+
 export default function ShopPage() {
+  const search = useSyncExternalStore(subscribeInitialUrl, browserSearch, serverSearch);
+  if (search === null) return <p role="status">Loading shop…</p>;
+  return <ShopContent initialSearch={search} />;
+}
+
+function ShopContent({ initialSearch }: { initialSearch: string }) {
   const router = useRouter();
+  const [initialStep] = useState(() => {
+    const params = new URLSearchParams(initialSearch);
+    return params.get("tour") === "true" ? Number(params.get("step") ?? "1") : 0;
+  });
   const [chatDone, setChatDone] = useState(false);
   const [asides, setAsides] = useState(0);
-  const [ordered, setOrdered] = useState(false);
+  const [ordered, setOrdered] = useState(initialStep >= 4);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const [run, setRun] = useState(0);
-  const [opened, setOpened] = useState(false);
+  const [opened, setOpened] = useState(initialStep >= 2);
 
   useEffect(() => {
     const previous = document.title;
@@ -56,15 +71,8 @@ export default function ShopPage() {
   }, [ordered]);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("tour") !== "true") return;
-    const step = Number(params.get("step") ?? "1");
-    if (step >= 2) {
-      openGate("promise");
-      setOpened(true);
-    }
-    if (step >= 4) setOrdered(true);
-  }, []);
+    if (initialStep >= 2) openGate("promise");
+  }, [initialStep]);
 
   useEffect(() => {
     function replay() {
