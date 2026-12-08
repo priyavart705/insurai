@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { Banner } from "@/components/Banner";
 import { ShopThread } from "@/components/ShopThread";
 import { getCase } from "@/engine/cases";
 import type { Message } from "@/engine/types";
@@ -196,9 +195,6 @@ function ShopContent({ initialSearch }: { initialSearch: string }) {
               InsurAI
             </Link>
           </div>
-        </div>
-        <div className="mx-auto w-full max-w-[1180px] px-5 pb-3 md:px-8">
-          <Banner tone="paper" />
         </div>
       </header>
 

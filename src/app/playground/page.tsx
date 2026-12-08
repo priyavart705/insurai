@@ -197,7 +197,7 @@ function LocalPlayground() {
   }
 
   return <Workspace active="/playground" eyebrow="01 / Playground" title="Ask. Check. Understand." description={local ? "Local synthetic prototype: a fixed evidence-backed answer replaces the candidate. A narrow exact-match refund check does not establish candidate safety." : "Compare a model answer with policy-grounded and protected responses. Same question, same synthetic order, one shared engine."}>
-    {local && <div className="mb-5"><Notice tone="fixture">LOCAL SYNTHETIC DEMO · Four exact examples only. The optional controlled fault is injected, not a model answer. No arbitrary-question verification or voice. Saved one-case comparisons below are read-only. Approved is not proof of delivery.</Notice></div>}
+    {local && <p className="mb-5 text-sm leading-6 text-[#aaa6bb]">Local mode uses four fixed examples. The optional fault is injected; saved comparisons are read-only.</p>}
     <div className="grid gap-6 xl:grid-cols-[330px_1fr]">
       <aside className="glass h-fit p-5">
         <div className="flex gap-2" role="group" aria-label="Interaction channel">{(["CHAT", "SEARCH"] as const).map((value) => <button key={value} type="button" disabled={busy} onClick={() => setChannel(value)} aria-pressed={channel === value} className={`rounded-full px-4 py-2 text-sm ${channel === value ? "bg-white text-black" : "border border-white/15 text-white"}`}>{value === "CHAT" ? "Chat" : "Search"}</button>)}</div>
@@ -220,7 +220,7 @@ function LocalPlayground() {
           {busy && <button type="button" className={`${secondary} w-full`} onClick={() => controller.current?.abort()}>Cancel</button>}
         </form>
         {local && <details className="mt-5 border-t border-white/10 pt-4 text-sm"><summary className="cursor-pointer">Save or restore an uncertain request</summary>
-          <p className="mt-3 text-xs leading-5 text-amber-200">Synthetic demo only. The record contains the original question, order and request key. Keep it private. Save it before closing this tab; importing or checking status does not call the model. Import only a record you saved from this same local demo.</p>
+          <p className="mt-3 text-xs leading-5 text-amber-200">The record contains the original question, order and request key. Keep it private. Save it before closing this tab; importing or checking status does not call the model. Import only a record you saved from this same local demo.</p>
           <p className="mt-2 text-xs leading-5 text-[#aaa6bb]">This is not a cross-tab lock or a resolution workflow. Other tabs may still submit requests; restoring a record does not stop them. A same-key retry can call the model if the reservation is absent. Investigate uncertain outcomes before retrying.</p>
           {slots.some((slot) => slot.state === "error") && <button type="button" className={`${secondary} mt-3`} disabled={busy || recoveryBlocked} onClick={exportRecovery}>Show recovery record</button>}
           {recoveryExport !== null && <label className="mt-3 block text-xs">Recovery record — copy and keep private<textarea readOnly className={`${field} mt-2 min-h-24`} value={recoveryExport} onFocus={(e) => e.currentTarget.select()} /></label>}

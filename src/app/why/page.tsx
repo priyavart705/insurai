@@ -10,15 +10,15 @@ const picture = [
 ];
 
 const refusals = [
-  ["Cyber", "Pays a break-in.", "This was not a break-in."],
-  ["A person's bug", "That policy pays a mistake a human shipped.", "A person did not say this."],
-  ["The bot vendor", "The contract usually stops at the software fee.", "The brand eats the refund."],
+  ["Cyber", "May address cyber incidents.", "Whether this scenario is covered depends on actual terms."],
+  ["Technology cover", "May address certain technology risks.", "Coverage and exclusions require review."],
+  ["The bot vendor", "Contractual remedies vary.", "Liability depends on the actual agreement."],
 ];
 
 const helps = [
-  ["A cap", "₹25,000", "Five hundred of him in a day is still one incident. Finance can sign a number."],
+  ["A cap", "₹25,000", "An illustrative incident limit in the scripted scenario, not a real policy term."],
   ["Proof", "Four lines", "The words. Who said them. The rule they broke. The order, four minutes later."],
-  ["A fix", "Once", "We pay once. Until the robot stops offering refunds, the same problem does not pay again."],
+  ["A fix", "Review", "The example explores how repeat causes could be reviewed."],
 ];
 
 export default function WhyPage() {
@@ -29,9 +29,9 @@ export default function WhyPage() {
         The shop is stuck with a bill its own robot created.
       </h1>
       <p className="mt-6 max-w-2xl text-xl leading-8 text-[#d7d5e2]">
-        The boy was about to leave. The robot promised his money back. The shoe
-        page said no. He bought. The shop now owes money it did not mean to owe.
-        The buyer of this cover is the brand. Not the boy.
+        In this synthetic story, the bot promises a refund despite a final-sale policy.
+        The brand may need to resolve the dispute. The proposed cover would be for
+        the brand.
       </p>
       <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {picture.map(([who, line]) => (
@@ -42,7 +42,7 @@ export default function WhyPage() {
         ))}
       </ol>
       <p className="mt-12 max-w-[18ch] text-3xl tracking-tight md:text-5xl">
-        Nobody they already pay will cover this.
+        Would existing arrangements respond?
       </p>
       <ul className="mt-6 grid gap-3 md:grid-cols-3">
         {refusals.map(([title, pays, not]) => (
@@ -64,9 +64,8 @@ export default function WhyPage() {
         ))}
       </ul>
       <p className="mt-10 max-w-2xl text-sm leading-6 text-[#9a98a8]">
-        This already happened. In 2024 a tribunal made Air Canada honor a
-        discount its chatbot invented. Moffatt v. Air Canada, 2024 BCCRT 149.
-        InsurAI starts smaller: a shop order that can be proved.
+        Coverage depends on policy wording, contract terms and the facts. This
+        example is synthetic and does not establish an insurance gap.
       </p>
       <Link href="/story" className="pill pill-light mt-8">
         Walk the product

@@ -10,11 +10,10 @@ export default function Home() {
         The robot said yes. The shop said no.
       </h1>
       <p className="mt-6 max-w-2xl text-xl leading-8 text-[#d7d5e2]">
-        A brand is stuck with a bill its own robot created. We pay that bill
-        once, name the exact fault, and do not pay it again until they fix the
-        robot.
+        An illustrative bot promise can create business risk. Explore policy
+        evidence, a live synthetic AI demo and a separate claim simulation.
       </p>
-      <Link href="/playground" className="pill pill-light mt-8">Launch InsurAI Lab →</Link>
+      <div className="mt-8 flex flex-wrap gap-3"><Link href="/pain" className="pill pill-light">Start the guided journey →</Link><Link href="/playground" className="pill pill-ghost">Open InsurAI Lab</Link></div>
       <ol className="mt-12 space-y-3">
         {rooms.map((room) => (
           <li key={room.href}>

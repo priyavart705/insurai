@@ -70,7 +70,7 @@ export default function CoverPage() {
         Score the bot. Then freeze the rule.
       </h1>
       <p className="mt-5 max-w-2xl text-sm leading-6 text-[#c8c6d4]">
-        Synthetic, non-binding quote example. No insurance is issued and no premium is collected.
+        Illustrative, non-binding quote example.
       </p>
 
       <div className="mt-10 grid gap-5 lg:grid-cols-2">
@@ -160,7 +160,7 @@ export default function CoverPage() {
             ))}
           </dl>
           <p className="mt-5 max-w-3xl text-sm leading-6 text-[#9a98a8]">
-            Example terms only, not an insurance certificate or an IRDAI-filed policy. No coverage is in force.
+            Illustrative example terms.
           </p>
         </section>
       ) : null}

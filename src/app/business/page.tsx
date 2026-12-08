@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { RoomMark } from "@/components/Rooms";
 import { Shell } from "@/components/Shell";
+import { JourneyNav } from "@/components/JourneyNav";
 
 const ledger = [
   ["Premium, one year", "₹1,00,000"],
@@ -14,16 +14,21 @@ const ledger = [
 export default function BusinessPage() {
   return (
     <Shell>
-      <RoomMark href="/business" />
+      <JourneyNav active="value" />
+      <p className="eyebrow mt-12">06 / ACKO value</p>
       <h1 className="max-w-[14ch] text-5xl tracking-tight md:text-7xl">
         A possible business model, not a forecast.
       </h1>
       <p className="mt-6 max-w-2xl text-xl leading-8 text-[#d7d5e2]">
         A future offering could combine evidence collection, human review and
         insurance for eligible AI-related losses. The scenario below is
-        illustrative: no cover is issued, money paid or savings validated.
+        illustrative and savings have not been validated.
       </p>
-      <section className="glass mt-10 p-6 md:p-8">
+      <section className="mt-10 grid gap-3 md:grid-cols-2">
+        <article className="journey-card"><p className="journey-card-label">For businesses</p><h2 className="mt-3 text-2xl">Understand the risk</h2><p className="mt-3 text-sm leading-6 text-[#bdb9ca]">Bring relevant policy evidence into review and explore how an AI promise could become a loss.</p></article>
+        <article className="journey-card"><p className="journey-card-label">For ACKO · opportunity to explore</p><h2 className="mt-3 text-2xl">A potential new offering</h2><p className="mt-3 text-sm leading-6 text-[#bdb9ca]">Explore an evidence-informed product and pilot, subject to underwriting, regulatory and operational review.</p></article>
+      </section>
+      <section className="glass mt-6 p-6 md:p-8">
         <p className="eyebrow">Illustrative scenario · not a quote</p>
         <dl className="mt-2">
           {ledger.map(([label, value]) => (
@@ -36,7 +41,7 @@ export default function BusinessPage() {
         <p className="mt-5 text-sm leading-6 text-[#9a98a8]">
           The synthetic scenario assumes a ₹1,899 loss and a ₹500 deductible,
           yielding a ₹1,399 simulated recommendation. Prices are illustrative,
-          before GST; no actual payment or policy is implied.
+          before GST.
         </p>
       </section>
       <section className="mt-6 grid gap-3 md:grid-cols-2">
@@ -61,9 +66,10 @@ export default function BusinessPage() {
           </p>
         </article>
       </section>
-    <Link href="/claims/new" className="pill pill-light mt-8">
-        View separate claim examples
-      </Link>
+      <nav aria-label="End of guided demo" className="journey-next">
+        <Link href="/install" className="pill pill-ghost">← Integration</Link>
+        <Link href="/pain" className="pill pill-light">Replay the journey ↗</Link>
+      </nav>
     </Shell>
   );
 }

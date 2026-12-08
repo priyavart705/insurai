@@ -12,9 +12,9 @@ const steps = [
 ];
 
 const words = [
-  ["Premium", "The example annual price is ₹1,00,000. It is illustrative; no policy is issued and no premium is collected."],
-  ["Loss", "The example assumes a simulated shopper refund of ₹1,899. No real loss or payment is established."],
-  ["Deductible", "The example assigns the first ₹500 to the brand, leaving a ₹1,399 simulated recommendation on ₹1,899. No money is paid."],
+  ["Premium", "The illustrative annual price is ₹1,00,000."],
+  ["Loss", "The example assumes a simulated shopper refund of ₹1,899."],
+  ["Deductible", "The example assigns the first ₹500 to the brand, leaving a ₹1,399 simulated recommendation on ₹1,899."],
   ["Incident cap", "An illustrative ₹25,000 limit. Grouping shoppers who received the same answer is a proposed rule, not a live count or a grouped-claims calculation."],
   ["Year cap", "An illustrative ₹10 lakh annual limit, not coverage in force."],
   ["Grade", "How exposed the bot is. Puma is B because the bot is allowed to discuss refunds. A bot that cannot talk about refunds would be cheaper. A bot that fails hundreds of times gets no quote."],
@@ -36,7 +36,6 @@ export function HelpButton() {
               <div>
                 <p className="eyebrow">Read this if a judge asks</p>
                 <h2 className="mt-3 text-3xl tracking-tight">The path, then the prices.</h2>
-                <p className="mt-3 text-sm text-[#d7d5e2]">Synthetic examples only. No insurance is issued and no money is paid.</p>
               </div>
               <button className="text-sm text-[#9a98a8]" onClick={() => setOpen(false)}>
                 Close

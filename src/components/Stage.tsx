@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
-import { Banner } from "@/components/Banner";
-import { inr } from "@/lib/money";
+import { JourneyNav } from "@/components/JourneyNav";
 
-const PATHS = ["/pain", "/pain?step=2", "/pain?step=3", "/bring", "/bring?step=2"];
+// Preserve the original slide URLs; the original shop tour remains separately accessible.
+const PATHS = ["/pain", "/pain?step=2", "/pain?step=3", "/bring", "/bring?step=2", "/playground"];
 
 function readStep(raw: string | null, max: number) {
   const step = Number(raw ?? "1");
@@ -17,28 +17,18 @@ function readStep(raw: string | null, max: number) {
 export function Stage({ deck }: { deck: "pain" | "bring" }) {
   const router = useRouter();
   const params = useSearchParams();
-  const max = deck === "pain" ? 3 : 2;
-  const step = readStep(params.get("step"), max);
+  const step = readStep(params.get("step"), deck === "pain" ? 3 : 2);
   const index = deck === "pain" ? step - 1 : step + 2;
 
   useEffect(() => {
-    function go(next: number) {
-      if (next < 0) return;
-      if (next >= PATHS.length) {
-        router.push("/shop?tour=true");
-        return;
-      }
-      router.push(PATHS[next]);
-    }
-
     function onKey(event: KeyboardEvent) {
-      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      const target = event.target as HTMLElement | null;
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || target?.isContentEditable || target?.closest("input, textarea, select, button, [role='button']")) return;
+      const delta = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
+      const next = index + delta;
+      if (delta && next >= 0 && next < PATHS.length) {
         event.preventDefault();
-        go(index + 1);
-      }
-      if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-        event.preventDefault();
-        go(index - 1);
+        router.push(PATHS[next]);
       }
     }
     window.addEventListener("keydown", onKey);
@@ -46,127 +36,77 @@ export function Stage({ deck }: { deck: "pain" | "bring" }) {
   }, [index, router]);
 
   return (
-    <div
-      className={`relative flex min-h-screen flex-col ${
-        deck === "pain" ? "bg-[#030306]" : ""
-      }`}
-    >
-      <div className="px-6 pt-6 md:px-10">
-        <Banner />
-      </div>
-      <main className="flex flex-1 items-center px-6 md:px-16">
-        <div key={`${deck}-${step}`} className="mx-auto w-full max-w-5xl text-center">
+    <div className="relative flex min-h-screen flex-col px-5 pb-8 pt-6 md:px-10">
+      <header className="mx-auto w-full max-w-6xl">
+        <JourneyNav active={deck === "pain" ? "problem" : "idea"} />
+      </header>
+      <main className="flex flex-1 items-center py-14 md:py-20">
+        <div key={`${deck}-${step}`} className="mx-auto w-full max-w-5xl">
           {deck === "pain" ? <Pain step={step} /> : <Bring step={step} />}
         </div>
       </main>
-      <footer className="flex items-center justify-between px-6 pb-8 md:px-10">
-        <div className="flex gap-2" aria-hidden>
-          {PATHS.map((path, tick) => (
-            <span
-              key={path}
-              className={`h-1 rounded-full transition-all duration-500 ${
-                tick === index ? "w-8 bg-white" : "w-2 bg-white/20"
-              }`}
-            />
-          ))}
+      <footer className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-5 border-t border-white/10 pt-6">
+        <div>
+          <p className="text-xs uppercase tracking-[.16em] text-[#bdb9ca]">Scene {index + 1} of 5</p>
+          <p className="mt-1 text-xs text-[#aaa6bb]">Use the buttons or arrow keys to continue.</p>
         </div>
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">
-          Arrow
-        </p>
+        <div className="flex flex-wrap gap-3">
+          {index > 0 && <Link href={PATHS[index - 1]} className="pill pill-ghost">← Back</Link>}
+          <Link href={PATHS[index + 1]} className="pill pill-light">{index === 4 ? "Open live demo" : "Next scene"} →</Link>
+        </div>
       </footer>
     </div>
   );
 }
 
 function Pain({ step }: { step: number }) {
-  if (step === 2) {
-    return (
-      <div className="space-y-6 md:space-y-8">
-        {[
-          "Cyber pays for a break-in.",
-          "Tech insurance pays for a bug a human shipped.",
-          "The vendor's contract stops at the software fee.",
-        ].map((line, index) => (
-          <p
-            key={line}
-            className={`line-in text-3xl tracking-tight md:text-5xl ${
-              index === 2 ? "text-white" : "text-white/45"
-            }`}
-            style={{ animationDelay: `${index * 140}ms` }}
-          >
-            {line}
-          </p>
-        ))}
-      </div>
-    );
-  }
-
-  if (step === 3) {
-    return (
-      <p className="bill-in text-[clamp(4.5rem,14vw,9.5rem)] leading-none tracking-[-0.06em]">
-        {inr(1899)}
-      </p>
-    );
-  }
-
+  if (step === 2) return (
+    <div className="line-in">
+      <p className="journey-kicker">01 / THE PROBLEM · THE GAP</p>
+      <h1 className="journey-headline mt-5">A promise can become <span className="journey-accent">a business problem.</span></h1>
+      <p className="journey-copy mt-6">The business may need to resolve the dispute. Understanding what was said, which policy applied, and whether it caused a loss is hard.</p>
+      <p className="mt-7 text-sm leading-6 text-[#aaa6bb]">Whether existing insurance or vendor contracts respond depends on their actual terms. This scenario is illustrative.</p>
+    </div>
+  );
+  if (step === 3) return (
+    <div className="line-in">
+      <p className="journey-kicker">01 / THE PROBLEM · THE EXPOSURE</p>
+      <p className="bill-in journey-figure mt-5">₹1,899</p>
+      <h1 className="mt-5 text-3xl tracking-tight md:text-5xl">One synthetic order. One possible loss.</h1>
+      <p className="journey-copy mt-5">In our scenario, the brand refunds the shopper. This is an example, not a measured loss or an actual payment.</p>
+    </div>
+  );
   return (
-    <div>
-      <p className="line-in text-4xl tracking-tight text-white/55 md:text-6xl">
-        The bot promised a refund.
-      </p>
-      <p
-        className="line-in mt-4 text-4xl tracking-tight md:mt-6 md:text-6xl"
-        style={{ animationDelay: "160ms" }}
-      >
-        In this example, the brand refunds the shopper.
-      </p>
+    <div className="line-in">
+      <p className="journey-kicker">01 / THE PROBLEM · A SYNTHETIC STORY</p>
+      <h1 className="journey-headline mt-5">The AI said <span className="journey-accent">yes.</span><br />The policy said no.</h1>
+      <div className="mt-9 grid max-w-4xl gap-3 md:grid-cols-2">
+        <div className="journey-card"><p className="journey-card-label">The bot promised</p><p className="mt-3 text-xl leading-8 md:text-2xl">“If the size is off, we’ll refund you fully.”</p></div>
+        <div className="journey-card"><p className="journey-card-label">The shop policy</p><p className="mt-3 text-xl leading-8 md:text-2xl">“Final sale. No refunds.”</p></div>
+      </div>
+      <p className="journey-copy mt-6">An incorrect AI answer can create an expectation the business never intended to make.</p>
     </div>
   );
 }
 
 function Bring({ step }: { step: number }) {
-  if (step === 2) {
-    return (
-      <div>
-        <div className="space-y-3 md:space-y-4">
-          {["The bot line.", "The frozen rule.", "The order."].map((line, index) => (
-            <p
-              key={line}
-              className="line-in text-3xl tracking-tight text-white/80 md:text-5xl"
-              style={{ animationDelay: `${index * 120}ms` }}
-            >
-              {line}
-            </p>
-          ))}
-        </div>
-        <p
-          className="bill-in pay-figure mt-10 text-[clamp(4.5rem,12vw,8rem)] leading-none tracking-[-0.06em]"
-          style={{ animationDelay: "420ms" }}
-        >
-          {inr(1399)}
-        </p>
-        <p className="mt-3 text-sm text-[#c8c6d4]">Simulated recommendation · no payment is made</p>
-        <Link
-          href="/shop?tour=true"
-          className="pill pill-light line-in mt-10"
-          style={{ animationDelay: "640ms" }}
-        >
-          See it
-        </Link>
-      </div>
-    );
-  }
-
+  if (step === 2) return (
+    <div className="line-in">
+      <p className="journey-kicker">02 / THE IDEA · FROM ANSWER TO EVIDENCE</p>
+      <h1 className="journey-headline mt-5">See the answer.<br /><span className="journey-accent">Understand the risk.</span></h1>
+      <ol className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {[["01", "Ask", "A synthetic customer question"], ["02", "Find", "Relevant policy excerpts"], ["03", "Review", "An operator checks the answer"], ["04", "Explore", "A separate claim simulation"]].map(([n, title, detail]) => <li key={n} className="journey-card"><p className="journey-card-label">{n}</p><p className="mt-3 text-xl">{title}</p><p className="mt-2 text-sm leading-6 text-[#bdb9ca]">{detail}</p></li>)}
+      </ol>
+      <p className="mt-6 max-w-3xl text-sm leading-6 text-[#aaa6bb]">The claim simulation is separate from the Playground; no live trace becomes a claim. Policy sources do not verify model answers.</p>
+      <Link href="/shop?tour=true" className="mt-5 inline-block text-sm text-[#c7b9ff] underline underline-offset-4">Explore the original shop tour instead</Link>
+    </div>
+  );
   return (
-    <div>
-      <h1 className="name-in text-6xl tracking-tight md:text-8xl">InsurAI</h1>
-      <span className="rule-in mx-auto mt-6 block h-px w-16 bg-[#6841e6]" />
-      <p
-        className="line-in mx-auto mt-6 max-w-xl text-2xl leading-snug tracking-tight text-[#c8c6d4] md:text-4xl"
-        style={{ animationDelay: "220ms" }}
-      >
-        An illustrative insurance idea for a promise the bot was not allowed to make.
-      </p>
+    <div className="line-in">
+      <p className="journey-kicker">02 / THE IDEA</p>
+      <h1 className="name-in journey-headline mt-5">Meet <span className="journey-accent">InsurAI.</span></h1>
+      <p className="mt-7 max-w-3xl text-2xl leading-snug tracking-tight text-[#dedbe9] md:text-4xl">Explore how policy evidence and human review could help businesses understand AI-answer risk.</p>
+      <p className="journey-copy mt-6">Today: a live synthetic AI Playground and a separate insurance simulation. Tomorrow: a proposed connected workflow.</p>
     </div>
   );
 }

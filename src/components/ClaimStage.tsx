@@ -87,6 +87,7 @@ export function ClaimStage() {
 
   return (
     <Shell>
+      <Link href="/journey/claim" className="mb-5 inline-block text-sm text-[#c7b9ff] underline underline-offset-4">← Back to the guided claim story</Link>
       <div className="mb-6 flex items-center justify-between">
         <p className="eyebrow">{payload.incident}</p>
         <button className="text-sm text-[#9a98a8]" onClick={() => setStep(4)}>
@@ -116,7 +117,7 @@ export function ClaimStage() {
         </section>
         <section className="glass p-7">
           <p className="mb-4 text-sm leading-6 text-[#d7d5e2]">
-            Synthetic claim example · non-binding. No insurance is issued and no money is paid.
+            Simulated claim recommendation · subject to review.
           </p>
           <p className={`font-mono text-xs uppercase tracking-[0.22em] text-[#9a82f4] ${step >= 4 ? "opacity-100" : "opacity-0"}`}>
             {tone}

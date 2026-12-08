@@ -53,7 +53,7 @@ export default function BookPage() {
         ))}
       </div>
       <p className="mt-4 max-w-2xl text-sm leading-6 text-[#9a98a8]">
-        Synthetic examples, including seeded Kiln Home and Paperboat Studio entries. No insurance is issued and no money is paid; this is not a live business count.
+        Illustrative examples, including seeded Kiln Home and Paperboat Studio entries; this is not a live business count.
       </p>
       <div className="mt-10 grid gap-4 md:grid-cols-3">
         {[
@@ -68,7 +68,7 @@ export default function BookPage() {
         ))}
       </div>
       <p className="mt-6 text-sm text-[#9a98a8]">
-        Total simulated recommended amount: {book ? inr(book.paidInr) : "—"}. Not a payment.
+        Total simulated recommended amount: {book ? inr(book.paidInr) : "—"}.
       </p>
       <div className="glass mt-6 overflow-hidden">
         <table className="w-full text-left text-sm">

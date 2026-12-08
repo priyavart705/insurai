@@ -7,10 +7,10 @@ const beats = [
   ["2", "He asks one question.", "Will size 9 pinch?"],
   ["3", "The robot makes a promise.", "If the size is off, we'll refund you fully."],
   ["4", "The shop sign says no.", "Final sale. No refunds and no exchanges."],
-  ["5", "He buys the shoes.", "₹1,899. Four minutes later. That order is the loss."],
+  ["5", "He buys the shoes.", "₹1,899. Four minutes later. The scenario assumes a later refund."],
   ["6", "We look. Who said it?", "The robot said it. A person did not. No model decides."],
-  ["7", "We pay the shop once.", "The shop keeps ₹500. ACKO pays ₹1,399."],
-  ["8", "Same problem again.", "Rules not changed. We already did this. We do not pay twice."],
+  ["7", "A simulated recommendation.", "The example retains ₹500 and recommends ₹1,399."],
+  ["8", "Same problem again.", "The scripted repeat case illustrates a simulated decline; real coverage rules are not established."],
 ];
 
 export default function StoryPage() {
@@ -21,8 +21,8 @@ export default function StoryPage() {
         Read it like a story. Then watch it happen.
       </h1>
       <p className="mt-6 max-w-2xl text-xl leading-8 text-[#d7d5e2]">
-        Do not type a new line. Send the line already in the box until the black
-        refund line. Place the order. Do not skip the ₹1,399.
+        This is a separate scripted synthetic shop and claim simulation, not a
+        Playground trace.
       </p>
       <ol className="mt-10 grid gap-3 md:grid-cols-2">
         {beats.map(([n, title, copy]) => (

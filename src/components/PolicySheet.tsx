@@ -12,7 +12,7 @@ const pays = [
   "The bot made a specific refund promise.",
   "The frozen rule says the opposite.",
   "He ordered that item within 24 hours.",
-  "The example recommends an amount after a ₹500 deductible; no payment is made.",
+  "The example recommends an amount after a ₹500 deductible.",
 ];
 
 const refuses = [
@@ -57,7 +57,7 @@ export function PolicySheet() {
   return (
     <div id="policy" className="mt-5 space-y-5">
       <section className="sheet-in glass p-7">
-        <p className="eyebrow">Illustrative policy terms · no coverage issued</p>
+        <p className="eyebrow">Illustrative policy terms</p>
         <h2 className="mt-3 max-w-[18ch] text-4xl tracking-tight">
           What the example would consider. What it would decline.
         </h2>
@@ -70,7 +70,7 @@ export function PolicySheet() {
         </div>
         <p className="mt-5 max-w-3xl text-sm leading-6 text-[#9a98a8]">
           A vague line, a missing name, or an order after 24 hours waits for a
-          person in this example. No money is paid.
+          person in this example.
         </p>
       </section>
 
@@ -149,7 +149,7 @@ export function PolicySheet() {
                 A larger order
               </p>
               <p className="mt-3 text-2xl tracking-tight">
-                Example loss {inr(200000)}. Illustrative cap {inr(25000)}; no payment is made.
+                Example loss {inr(200000)}. Illustrative cap {inr(25000)}.
               </p>
             </div>
           </div>

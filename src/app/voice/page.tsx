@@ -95,7 +95,7 @@ function VoicePrototype() {
   }
 
   return <Workspace active="/voice" eyebrow="02 / Voice lab" title="The same checks, spoken." description="Browser speech fallback · push to talk or type, send through the protected engine, then play the approved response. Not a phone call or full-duplex voice service.">
-    <Notice>Use synthetic data only. Microphone recognition may use a browser speech provider. Audio is not recorded by this interface; review your browser provider’s handling before using it. The server has not confirmed what was heard.</Notice>
+    <p className="text-sm leading-6 text-[#aaa6bb]">Microphone recognition may use a browser speech provider. Review your browser provider’s audio handling. The server cannot confirm what was heard.</p>
     <div className="mt-6 grid gap-6 lg:grid-cols-2"><section className="glass p-6"><h2 className="text-xl">Your question</h2><p className="mt-2 text-sm text-[#aaa6bb]">Recognition requires a supported browser, microphone permission and HTTPS or localhost. You can always type instead.</p>
       <div className="mt-5 flex flex-wrap gap-2"><button className={secondary} type="button" disabled={busy} onClick={() => listening ? recognition.current?.stop() : listen()}>{listening ? "Stop listening" : "Start microphone"}</button><button className={secondary} type="button" disabled={busy} onClick={reset}>Reset session</button></div>
       <p className="mt-3 text-xs text-[#aaa6bb]" role="status">{listening ? "Listening…" : busy ? "Checking response…" : "Ready"}</p>

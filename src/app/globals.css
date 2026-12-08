@@ -406,3 +406,52 @@ html[data-tour="on"] .show-stay {
     animation: none;
   }
 }
+
+/* The guided demo keeps the cinematic slides readable and presenter controlled. */
+.journey-nav {
+  margin-top: 1.5rem;
+  padding: 1.1rem 0 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.journey-kicker, .journey-card-label {
+  color: #c5b5ff;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.journey-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.journey-step {
+  display: inline-flex;
+  gap: 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.5rem 0.7rem;
+  color: #bdb9ca;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+.journey-step:hover { color: white; border-color: rgba(255, 255, 255, 0.2); }
+.journey-step-active { color: white; border-color: rgba(197, 181, 255, 0.5); background: rgba(104, 65, 230, 0.2); }
+.journey-step-number { color: #b5a3f7; font-family: var(--font-jetbrains), monospace; }
+.journey-headline { font-size: clamp(2.9rem, 7.5vw, 6.5rem); line-height: 1.02; letter-spacing: -0.055em; }
+.journey-accent { color: #c1afff; }
+.journey-figure { color: #c1afff; font-size: clamp(5rem, 15vw, 10rem); line-height: 1; letter-spacing: -0.07em; }
+.journey-copy { max-width: 46rem; color: #c8c6d4; font-size: clamp(1.05rem, 2vw, 1.35rem); line-height: 1.65; }
+.journey-card { border: 1px solid rgba(213, 204, 255, 0.15); border-radius: 1.25rem; padding: 1.4rem; background: linear-gradient(145deg, rgba(71, 56, 126, 0.23), rgba(17, 16, 27, 0.75)); }
+.journey-demo-guide { border: 1px solid rgba(197, 181, 255, 0.25); border-radius: 1.25rem; background: rgba(83, 60, 161, 0.13); padding: 1.4rem; }
+.journey-next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.journey-nav a:focus-visible, .journey-next a:focus-visible { outline: 2px solid #c5b5ff; outline-offset: 3px; }
+html[data-reduced-motion="on"] *, html[data-reduced-motion="on"] *::before, html[data-reduced-motion="on"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

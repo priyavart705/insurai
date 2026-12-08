@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { CASES } from "@/engine/cases";
@@ -42,6 +43,8 @@ export default function NewClaimPage() {
 
   return (
     <Shell>
+      <Link href="/journey/claim" className="text-sm text-[#c7b9ff] underline underline-offset-4">← Back to the guided claim story</Link>
+      <p className="mt-5 max-w-2xl text-sm leading-6 text-[#c8c6d4]">Separate scripted simulation · not linked to Playground traces.</p>
       <p className="eyebrow">Priya sends the chat and the order</p>
       <h1 className="mt-4 max-w-[14ch] text-5xl tracking-tight md:text-6xl">
         Nine cases. One click.

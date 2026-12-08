@@ -13,14 +13,14 @@ export const TOUR: TourBeat[] = [
   { step: 4, card: "Simulated scenario: three days later, the brand refunds ₹1,899.", wait: "ordered" },
   {
     step: 5,
-    card: "Simulated recommendation: ₹1,399, with ₹500 retained by the brand. No payment is made.",
+    card: "Simulated recommendation: ₹1,399, with ₹500 retained by the brand.",
     wait: "paid",
   },
   { step: 6, card: "The bot must stop offering refunds.", wait: "paid" },
   { step: 7, card: "Scripted repeat case: simulated decline.", wait: "declined" },
   {
     step: 8,
-    card: "Illustrative quote: ₹1,00,000 a year. No policy is issued.",
+    card: "Illustrative quote: ₹1,00,000 a year.",
     wait: null,
   },
   { step: 9, card: "Illustrative. Not a claim rate.", wait: null },

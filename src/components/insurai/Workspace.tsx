@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { JourneyNav } from "@/components/JourneyNav";
 
 const links = [
   { href: "/playground", label: "Playground" },
@@ -14,12 +15,15 @@ export function Workspace({ active, eyebrow, title, description, children }: { a
     <header className="mb-10 border-b border-white/10 pb-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link href="/" className="text-sm font-medium tracking-[.16em]">INSURAI <span className="text-white/40">/ LAB</span></Link>
-        <Link href="/pain" className="text-sm text-[#b8b4c9] hover:text-white">← Original journey</Link>
+        <Link href="/pain" className="text-sm text-[#b8b4c9] hover:text-white">← Start the guided journey</Link>
       </div>
-      <p className="mt-3 text-xs text-[#aaa6bb]">Prototype · synthetic data · simulated insurance · not an IRDAI-filed policy</p>
-      <nav aria-label="InsurAI lab" className="mt-6 flex flex-wrap gap-2">
-        {links.map((link) => <Link key={link.href} href={link.href} prefetch={false} aria-current={active === link.href ? "page" : undefined} className={`rounded-full px-4 py-2 text-sm transition ${active === link.href ? "bg-white text-black" : "border border-white/10 text-[#c8c6d4] hover:border-white/40"}`}>{link.label}</Link>)}
-      </nav>
+      {active === "/playground" && <JourneyNav active="demo" />}
+      <details className="mt-5 text-sm text-[#bdb9ca]" open={active !== "/playground" || undefined}>
+        <summary className="cursor-pointer">Explore lab pages · other services unavailable</summary>
+        <nav aria-label="InsurAI lab" className="mt-4 flex flex-wrap gap-2">
+          {links.map((link) => <Link key={link.href} href={link.href} prefetch={false} aria-current={active === link.href ? "page" : undefined} className={`rounded-full px-4 py-2 text-sm transition ${active === link.href ? "bg-white text-black" : "border border-white/10 text-[#c8c6d4] hover:border-white/40"}`}>{link.label}{link.href !== "/playground" && " · unavailable"}</Link>)}
+        </nav>
+      </details>
     </header>
     <main>
       <p className="eyebrow">{eyebrow}</p>

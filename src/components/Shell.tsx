@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { Banner } from "@/components/Banner";
 
 const links = [
-  { href: "/why", label: "Pain" },
+  { href: "/pain", label: "Pain" },
   { href: "/story", label: "Product" },
   { href: "/install", label: "Install" },
   { href: "/business", label: "Business" },
@@ -29,9 +28,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
               </Link>
             ))}
           </nav>
-        </div>
-        <div className="mt-4">
-          <Banner />
         </div>
       </header>
       {children}

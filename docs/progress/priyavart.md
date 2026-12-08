@@ -1,5 +1,25 @@
 # Priyavart frontend handoff
 
+## FE guided journey release authorization
+
+User authorized push to `main` and deployment of the guided journey and notice changes. The following local-only entries document the status at the time they were written; hosted verification must be recorded after Render reports the new commit live. No API or database changes are included.
+
+## FE Playground notice cleanup — local only
+
+At the user's request, removed the large synthetic-demo warning from the hosted Playground and replaced the local Playground and voice warning-style copy with shorter neutral descriptions. The model-output label, fixed-example limitation, browser audio handling, and unresolved-request recovery warnings remain. `npm run build` passed, targeted journey and speech tests passed 6/6, and lint passed with five existing warnings. No backend changes or deployment. Synthetic data remains required for the demo.
+
+## FE disclaimer copy cleanup — local only
+
+At the user's request, removed the repeated prototype/synthetic-data/no-payment/IRDAI header from the shared shell, cinematic slides, shop and lab workspace. Shortened redundant no-payment and no-issuance copy across the claim, quote and legacy views; kept concise simulated, fixed, unverified, illustrative and proposed labels and synthetic-data entry guidance. No APIs or business rules changed. Local `npm run build`, `npx tsc --noEmit`, `npm test` (17), targeted journey/speech/simulated-claim tests (10), and `git diff --check` passed; lint passed with five pre-existing warnings. HTTP smoke of 11 local routes found no repeated banner or IRDAI text. Not pushed or deployed; live Playground and presentation-device speech need retesting after deployment.
+
+## FE guided cinematic journey — local review, not deployed
+
+User requested a combined guided and cinematic judge journey. On `main`, locally reworked the `/pain` and `/bring` slide sequence with clickable controls, preserved slide URLs and arrow navigation, and added a six-chapter navigation with a reduced-motion toggle. The guided path is `/pain` → `/bring` → `/playground` → `/journey/claim` → `/install` → `/business`; the original shop tour remains linked. Added a separate claim bridge, explicit live/fixed/simulated/concept labels, simplified access to unavailable labs, safer legacy story copy, and an updated draft `docs/JUDGE_SCRIPT.md`. No server, API, contract or migration changes. No push or deploy authorized for this redesign yet.
+
+Checks: `npm test` 17/17; `npx tsx --test src/app/playground/speech-safety.test.ts` 3/3; `npx tsx --test src/lib/simulated-claim.test.ts` 4/4; `npx tsx --test src/components/JourneyNav.test.tsx` 3/3; `npx tsc --noEmit` passed after the build finished; `npm run build` passed; `npm run lint` passed with five pre-existing warnings; `git diff --check` passed before this entry. Browser smoke locally: chapter navigation and arrow navigation, reduced-motion persistence, Playground sign-in screen, claim bridge, install and business labels, and route responses passed; no console errors in checked pages. At 390px iframe width the six main pages showed no horizontal overflow; this is not a full mobile-device test. Lighthouse on clean `/pain` reported accessibility 100 with no failures. A local wrong-size case returned a simulated repeat decline because a prior claim existed; the script now warns the result can differ. Local data was not reset or deleted.
+
+User earlier reported voice works on their device before this redesign; no post-redesign signed-in live AI, speech/audio, hosted smoke, full mobile interaction, independent review or rehearsal was performed. Review the local journey with the user and obtain approval before pushing/deploying. After deployment, retest the signed-in Playground and browser speech on the presentation device; keep the prior uncertain request untouched.
+
 ## FE hosted deployment verification — 8 December 2026
 
 User authorized push/deployment. Render deployment `dep-dcbpmq4ipgvc73fsbarg` reported **Deploy succeeded / Live**, source commit `781eb2531d446ddb5a1cb4145013d2a22f94c347`. `/pain`, `/playground`, `/voice`, `/radar`, `/insurance`, `/evaluations`, `/install`, `/business` and `/health` returned 200; `/health` reported database reachable and provider configured but unverified. The four disconnected lab pages displayed unavailable notices, and the integration diagram and illustrative business copy appeared. The previously run local checks are recorded below.

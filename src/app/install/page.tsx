@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { RoomMark } from "@/components/Rooms";
 import { Shell } from "@/components/Shell";
+import { JourneyNav, JourneyNext } from "@/components/JourneyNav";
 
 const doors = [
   {
@@ -34,7 +34,8 @@ await insurai.captureSyntheticEvent({
 export default function InstallPage() {
   return (
     <Shell>
-      <RoomMark href="/install" />
+      <JourneyNav active="integration" />
+      <p className="eyebrow mt-12">05 / Integration concept</p>
       <h1 className="max-w-[14ch] text-5xl tracking-tight md:text-7xl">
         Integrate without replacing the bot.
       </h1>
@@ -54,7 +55,8 @@ export default function InstallPage() {
         <p className="mt-5 text-sm text-[#aaa6bb]">Illustrative pseudocode only — not executable, no endpoint or credentials included.</p>
         <pre className="mt-3 overflow-x-auto rounded-xl bg-black/30 p-4 text-xs leading-6 text-[#d7d5e2]"><code>{example}</code></pre>
       </section>
-      <h2 className="mt-10 text-2xl">What the separate scripted shop demo sends</h2>
+      <details className="mt-10">
+      <summary className="cursor-pointer text-lg text-[#d7d5e2]">Optional: see the legacy shop demo’s synthetic endpoints</summary>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-[#aaa6bb]">These legacy demo endpoints handle synthetic notes in temporary SQLite storage. They are not an authenticated partner API and must not receive real customer data. They are separate from Playground traces.</p>
       <ol className="mt-10 space-y-3">
         {doors.map((door) => (
@@ -80,6 +82,8 @@ export default function InstallPage() {
           Make them arrive
         </Link>
       </div>
+      </details>
+      <JourneyNext back="/journey/claim" next="/business" nextLabel="See the ACKO opportunity" />
     </Shell>
   );
 }
