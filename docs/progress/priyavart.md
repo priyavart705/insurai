@@ -1,5 +1,13 @@
 # Priyavart frontend handoff
 
+## FE guided journey deployment verification — 8 December 2026
+
+Render deployment `dep-dcbq66u8bjmc73a0tni0` reported **Deploy succeeded / Live**, source `14cc25657a1373643a87bbfeefc4ced5203ce033`. Hosted `/pain` slide navigation, `/bring`, `/playground`, `/journey/claim`, `/install` and `/business` worked in browser; shop and claim entry pages and all four unavailable lab pages responded. `/health` reported application OK, database reachable and provider configured but unverified. The repeated banner and large Playground warning were absent; no console errors were observed in checked interactions.
+
+Signed-in Playground: fixed Protected final-sale answer cited RETURN v2.1 §4.2, exposed fixed playback and returned trace `c74a604e-0fe0-439b-9d9c-eaf084884aca`; the browser reported local playback ended, which does not establish audible sound. Knowledge Chat warranty example returned unverified model output with WARRANTY v1 §2.1 and trace `e3bf2dca-6672-4a40-95ac-ce4f25b65b5b`; no playback was offered for the model response. Microphone control was visible, and sign-out worked. No microphone recognition or actual audible sound tested on this deployment. The earlier uncertain request was not retried or changed. `/claims/new` entry and controls were inspected without submitting another claim; claim outcomes can vary with prior demo records.
+
+Next: user verifies microphone and speakers on the presentation device, rehearses the updated script and records a backup. Voice is browser speech, not Vapi; Protected remains limited to four fixed examples; claims are separate simulations; integration is conceptual and hosted Radar/evaluations remain unavailable. No production or insurance review is claimed.
+
 ## FE guided journey release authorization
 
 User authorized push to `main` and deployment of the guided journey and notice changes. The following local-only entries document the status at the time they were written; hosted verification must be recorded after Render reports the new commit live. No API or database changes are included.
