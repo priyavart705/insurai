@@ -1,5 +1,9 @@
 # Priyavart frontend handoff
 
+## FE journey reliability deployment smoke — 8 December 2026
+
+Render deployment `dep-dcbqn5etlv9c738beptg` reported Deploy succeeded from `main` commit `afedd58b1dd6a80189e3d1cee44584e564db142c`. Health: application OK, database reachable, provider configured but unverified. Twenty guided/legacy routes including health returned HTTP 200; this is reachability, not exhaustive interaction verification. Hosted browser walked the main path and replay; an attempted pointer click on replay failed at the browser tool level and keyboard activation then succeeded. Claim smoke submitted a case, used browser back, selected Delivery question, submitted it and returned with the button ready; browser forward showed the matching synthetic delivery decline. Missing claim shows the new recovery links. Optional shop tour proceeded through all ten steps and replayed with the order button disabled at the fresh start. No browser console errors in the completed flows. The smoke created additional hosted synthetic claim/event records; none were reset. The earlier uncertain Playground request was not touched. No new signed-in live-model, microphone or audible-playback test was performed for this release; previously recorded smoke was against `14cc256`.
+
 ## FE journey reliability and recovery — 8 December 2026
 
 User authorized the implementation, push to `main` and deployment. Fixed preserved busy state in claim selection and shop submission, added duplicate guards, and made the original tour advance for the actual review decision and restart its preserved shop state. Added claim, quote, book, feed and shop failure/recovery paths; corrected legacy guide and header navigation; explained repeat-case variability; cleaned up browser recognition on navigation. No API contract, schema, dependency or decision-engine changes. Existing synthetic data was not reset; the earlier uncertain Playground request was not touched.
