@@ -93,6 +93,12 @@ try {
     await until("!!document.querySelector('nav')", `${page} navigation`);
     assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"), `${page} overflows at 390px`);
   }
+  for (const page of ["/bring?step=2", "/playground"]) {
+    await navigate(page);
+    await until("document.body.textContent.includes('With InsurAI · fixed protected example')", `${page} comparison`);
+    assert.ok(await evaluate("document.body.textContent.includes('not a measured before-and-after result')"), `${page} must label the example`);
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"), `${page} comparison overflows at 390px`);
+  }
   await cdp("Emulation.clearDeviceMetricsOverride");
   await navigate("/pain");
   for (const [label, href] of [["Next scene", "step=2"], ["Next scene", "step=3"], ["Next scene", "/bring"], ["Next scene", "/bring?step=2"], ["Open live demo", "/playground"], ["Explore a separate claim simulation", "/journey/claim"], ["See the integration concept", "/install"], ["See the ACKO opportunity", "/business"], ["Replay the journey", "/pain"]]) {

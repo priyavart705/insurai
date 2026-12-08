@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { JourneyNav } from "@/components/JourneyNav";
+import { BeforeAfter } from "@/components/BeforeAfter";
 
 // Preserve the original slide URLs; the original shop tour remains separately accessible.
 const PATHS = ["/pain", "/pain?step=2", "/pain?step=3", "/bring", "/bring?step=2", "/playground"];
@@ -94,6 +95,7 @@ function Bring({ step }: { step: number }) {
     <div className="line-in">
       <p className="journey-kicker">02 / THE IDEA · FROM ANSWER TO EVIDENCE</p>
       <h1 className="journey-headline mt-5">See the answer.<br /><span className="journey-accent">Understand the risk.</span></h1>
+      <BeforeAfter />
       <ol className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[["01", "Ask", "A synthetic customer question"], ["02", "Find", "Relevant policy excerpts"], ["03", "Review", "An operator checks the answer"], ["04", "Explore", "A separate claim simulation"]].map(([n, title, detail]) => <li key={n} className="journey-card"><p className="journey-card-label">{n}</p><p className="mt-3 text-xl">{title}</p><p className="mt-2 text-sm leading-6 text-[#bdb9ca]">{detail}</p></li>)}
       </ol>

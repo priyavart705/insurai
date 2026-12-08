@@ -8,6 +8,7 @@ import { localExampleQuestions } from "@/lib/insurai-client/local-interaction";
 import { BrowserSpeech } from "./BrowserSpeech";
 import { fixedSpeechText } from "./speech-safety";
 import { JourneyNext } from "@/components/JourneyNav";
+import { BeforeAfter } from "@/components/BeforeAfter";
 
 type Pending = { key: string; input: HostedRequest };
 const storageKey = "insurai-hosted-pending-v1";
@@ -128,11 +129,14 @@ export function HostedPlayground() {
   return <Workspace active="/playground" eyebrow="03 / Live demo · Playground" title="Ask. Check. Understand." description="A restricted synthetic demo for free-text questions, policy search and evidence-backed examples.">
     <div className="journey-demo-guide mb-6">
       <p className="journey-kicker">03 / SEE IT WORK · PRESENTER GUIDED</p>
-      <h2 className="mt-3 text-2xl tracking-tight">Two examples. Two different behaviours.</h2>
+      <BeforeAfter />
+      <h2 className="mt-8 text-2xl tracking-tight">Try the difference</h2>
+      <p className="mt-3 text-sm leading-6 text-[#d7d5e2]">After signing in, choose Chat, select <strong>Final-sale</strong> and run <strong>Basic</strong>. Then, without changing the question or order, select <strong>Protected</strong> and ask again. Results appear one at a time; compare what each actually says. Basic may answer correctly too.</p>
       <ol className="mt-4 grid gap-3 text-sm leading-6 text-[#d7d5e2] md:grid-cols-2">
-        <li><strong className="text-white">1. Knowledge + Warranty.</strong> Ask for a live model answer and inspect the sources. The answer is unverified.</li>
-        <li><strong className="text-white">2. Protected + Final-sale.</strong> Ask for a fixed example. There is no model call; other questions escalate.</li>
+        <li><strong className="text-white">Basic.</strong> A live model answer without policy retrieval; output is unverified and may vary.</li>
+        <li><strong className="text-white">Protected.</strong> A fixed answer with a policy source for this exact example; no model call.</li>
       </ol>
+      <p className="mt-3 text-sm leading-6 text-[#d7d5e2]">Also try <strong>Knowledge + Warranty</strong> for a live model answer with sources. Citations do not verify the answer.</p>
       <p className="mt-3 text-xs leading-5 text-[#aaa6bb]">Optional browser speech uses chat, not Vapi. Only exact fixed responses can be played. Requests run only when you press Ask.</p>
     </div>
     {!signedIn ? <form className="glass max-w-md space-y-4 p-6" onSubmit={login}><h2 className="text-lg font-medium">Demo operator sign-in</h2><label className="block text-sm">Demo password<input className={`${field} mt-2`} type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required maxLength={1024} /></label><button className={button} disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>{error && <Notice tone="error">{error}</Notice>}</form> : <div className="grid gap-6 xl:grid-cols-[330px_1fr]">
