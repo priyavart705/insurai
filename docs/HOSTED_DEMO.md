@@ -17,6 +17,7 @@ Before setup: confirm the exact database target is the dedicated synthetic datab
 Set these server-only Render environment variables, without sharing values in chat or committing them:
 
 - `DATABASE_URL`, `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`: existing database and OpenAI-compatible provider settings.
+- `LLM_NVIDIA_DISABLE_THINKING=1`: optional NVIDIA-specific compatibility setting, accepted only for `https://integrate.api.nvidia.com`. It sends `chat_template_kwargs.enable_thinking=false` so reasoning tokens do not consume the entire 400-token response budget. Leave unset or `0` for other providers; other values or hosts fail configuration. This does not verify or protect model output.
 - `INSURAI_DEMO_ORIGIN`: exact HTTPS origin, e.g. `https://insurai-os7n.onrender.com` (no trailing slash).
 - `INSURAI_DEMO_PASSWORD`: a unique high-entropy password of at least 24 bytes, delivered privately to the demo operator.
 - `INSURAI_DEMO_SESSION_KEY`: a separate random secret of at least 32 bytes. Rotating it invalidates sessions.

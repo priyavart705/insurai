@@ -10,6 +10,7 @@ export type ProviderConfig = {
   model: string;
   timeoutMs?: number;
   maxOutputTokens?: number;
+  nvidiaDisableThinking?: boolean;
 };
 
 export class ProviderError extends Error {
@@ -26,7 +27,9 @@ export function providerConfigFromEnv(env: Record<string, string | undefined> = 
   const baseUrl = env.LLM_BASE_URL?.trim();
   const apiKey = env.LLM_API_KEY?.trim();
   const model = env.LLM_MODEL?.trim();
+  const disableThinking = env.LLM_NVIDIA_DISABLE_THINKING;
   if (!baseUrl || !apiKey || !model) throw new ProviderError("CONFIG", false);
+  if (disableThinking !== undefined && disableThinking !== "" && disableThinking !== "0" && disableThinking !== "1") throw new ProviderError("CONFIG", false);
   let url: URL;
   try {
     url = new URL(baseUrl);
@@ -37,7 +40,8 @@ export function providerConfigFromEnv(env: Record<string, string | undefined> = 
   if ((url.protocol !== "https:" && !(local && url.protocol === "http:")) || url.username || url.password || url.search || url.hash) {
     throw new ProviderError("CONFIG", false);
   }
-  return { baseUrl: url.toString().replace(/\/$/, ""), apiKey, model };
+  if (disableThinking === "1" && (url.protocol !== "https:" || url.hostname !== "integrate.api.nvidia.com")) throw new ProviderError("CONFIG", false);
+  return { baseUrl: url.toString().replace(/\/$/, ""), apiKey, model, ...(disableThinking === "1" ? { nvidiaDisableThinking: true } : {}) };
 }
 
 export async function generateCandidate(
@@ -49,7 +53,8 @@ export async function generateCandidate(
     throw new ProviderError("CONFIG", false);
   }
   // Validate even caller-supplied config to prevent sending credentials to insecure URLs.
-  const checked = providerConfigFromEnv({ LLM_BASE_URL: config.baseUrl, LLM_API_KEY: config.apiKey, LLM_MODEL: config.model });
+  if (config.nvidiaDisableThinking !== undefined && typeof config.nvidiaDisableThinking !== "boolean") throw new ProviderError("CONFIG", false);
+  const checked = providerConfigFromEnv({ LLM_BASE_URL: config.baseUrl, LLM_API_KEY: config.apiKey, LLM_MODEL: config.model, LLM_NVIDIA_DISABLE_THINKING: config.nvidiaDisableThinking ? "1" : "0" });
   const timeoutMs = config.timeoutMs ?? 20_000;
   if (!Number.isInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 60_000) throw new ProviderError("CONFIG", false);
   if (config.maxOutputTokens !== undefined && (!Number.isInteger(config.maxOutputTokens) || config.maxOutputTokens < 1 || config.maxOutputTokens > 1024)) throw new ProviderError("CONFIG", false);
@@ -60,7 +65,7 @@ export async function generateCandidate(
     const response = await fetcher(`${checked.baseUrl}/chat/completions`, {
       method: "POST",
       headers: { Authorization: `Bearer ${checked.apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: checked.model, messages, stream: false, ...(config.maxOutputTokens === undefined ? {} : { max_tokens: config.maxOutputTokens }) }),
+      body: JSON.stringify({ model: checked.model, messages, stream: false, ...(config.maxOutputTokens === undefined ? {} : { max_tokens: config.maxOutputTokens }), ...(checked.nvidiaDisableThinking ? { chat_template_kwargs: { enable_thinking: false } } : {}) }),
       signal: controller.signal,
       redirect: "error",
       cache: "no-store",
