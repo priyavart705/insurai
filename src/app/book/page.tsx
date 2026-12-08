@@ -26,12 +26,23 @@ type Book = {
 
 export default function BookPage() {
   const [book, setBook] = useState<Book | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    let ignore = false;
     fetch("/api/book")
-      .then((response) => response.json())
-      .then(setBook);
-  }, []);
+      .then((response) => {
+        if (!response.ok) throw new Error("Book unavailable");
+        return response.json();
+      })
+      .then((data: Book) => {
+        if (!Array.isArray(data?.rows)) throw new Error("Invalid book");
+        if (!ignore) setBook(data);
+      })
+      .catch(() => { if (!ignore) setFailed(true); });
+    return () => { ignore = true; };
+  }, [attempt]);
 
   return (
     <Shell>
@@ -40,10 +51,7 @@ export default function BookPage() {
         Puma is one name on the book.
       </h1>
       <div className="mt-8 flex flex-wrap gap-2">
-        {(book
-          ? [...new Set(book.rows.map((row) => row.merchantName))]
-          : ["Puma", "Kiln Home", "Paperboat Studio"]
-        ).map((name) => (
+        {(book ? [...new Set(book.rows.map((row) => row.merchantName))] : []).map((name) => (
           <span
             key={name}
             className="rounded-full border border-white/10 px-4 py-2 text-sm"
@@ -70,8 +78,10 @@ export default function BookPage() {
       <p className="mt-6 text-sm text-[#9a98a8]">
         Total simulated recommended amount: {book ? inr(book.paidInr) : "—"}.
       </p>
-      <div className="glass mt-6 overflow-hidden">
-        <table className="w-full text-left text-sm">
+      {!book && (failed ? <p role="alert" className="mt-6 text-sm text-[#ffb45e]">The book could not be loaded. <button className="underline" onClick={() => { setFailed(false); setAttempt((value) => value + 1); }}>Try again</button></p> : <p role="status" className="mt-6 text-sm text-[#9a98a8]">Loading the book…</p>)}
+      {book && book.rows.length === 0 && <p className="mt-6 text-sm text-[#9a98a8]">No claim examples are in the book yet.</p>}
+      {book && book.rows.length > 0 && <div className="glass mt-6 overflow-x-auto">
+        <table className="w-full min-w-[600px] text-left text-sm">
           <thead className="text-[#9a98a8]">
             <tr>
               {["Company", "Incident", "Simulated decision", "Suggested amount"].map((head) => (
@@ -98,7 +108,8 @@ export default function BookPage() {
             ))}
           </tbody>
         </table>
-      </div>
+      </div>}
+      <div className="mt-8 flex flex-wrap gap-3"><Link href="/claims/new" className="pill pill-ghost">Choose a claim case</Link><Link href="/journey/claim" className="pill pill-ghost">Return to the guided story</Link></div>
     </Shell>
   );
 }

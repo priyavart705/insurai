@@ -2,17 +2,20 @@
 
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { Shell } from "@/components/Shell";
 import { CASES } from "@/engine/cases";
 
 export default function NewClaimPage() {
   const router = useRouter();
   const [caseId, setCaseId] = useState(CASES[0].id);
-  const [busy, setBusy] = useState(false);
+  const [checking, setChecking] = useState(false);
+  const [navigating, startTransition] = useTransition();
   const [failed, setFailed] = useState(false);
+  const checkingRef = useRef(false);
   const previewRef = useRef<HTMLDivElement>(null);
   const selected = CASES.find((item) => item.id === caseId) ?? CASES[0];
+  const busy = checking || navigating;
 
   useEffect(() => {
     if (caseId === CASES[0].id) return;
@@ -20,7 +23,9 @@ export default function NewClaimPage() {
   }, [caseId]);
 
   async function check() {
-    setBusy(true);
+    if (checkingRef.current || navigating) return;
+    checkingRef.current = true;
+    setChecking(true);
     setFailed(false);
     try {
       const response = await fetch("/api/claims", {
@@ -30,21 +35,24 @@ export default function NewClaimPage() {
       });
       const claim = await response.json();
       if (!response.ok || !claim.id) {
-        setBusy(false);
         setFailed(true);
         return;
       }
-      router.push(`/claims/${claim.id}`);
+      // Clear the request state before leaving: Next.js preserves this page on back navigation.
+      setChecking(false);
+      startTransition(() => router.push(`/claims/${claim.id}`));
     } catch {
-      setBusy(false);
       setFailed(true);
+    } finally {
+      checkingRef.current = false;
+      setChecking(false);
     }
   }
 
   return (
     <Shell>
       <Link href="/journey/claim" className="text-sm text-[#c7b9ff] underline underline-offset-4">← Back to the guided claim story</Link>
-      <p className="mt-5 max-w-2xl text-sm leading-6 text-[#c8c6d4]">Separate scripted simulation · not linked to Playground traces.</p>
+      <p className="mt-5 max-w-2xl text-sm leading-6 text-[#c8c6d4]">Separate scripted simulation · not linked to Playground traces. Prior claims can change the outcome.</p>
       <p className="eyebrow">Priya sends the chat and the order</p>
       <h1 className="mt-4 max-w-[14ch] text-5xl tracking-tight md:text-6xl">
         Nine cases. One click.
@@ -58,7 +66,11 @@ export default function NewClaimPage() {
                 key={item.id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setCaseId(item.id)}
+                disabled={busy}
+                onClick={() => {
+                  setCaseId(item.id);
+                  setFailed(false);
+                }}
                 className={`flex w-full items-center justify-between gap-3 rounded-[24px] border px-5 py-4 text-left transition ${
                   active
                     ? "border-white bg-white text-black"
@@ -101,8 +113,8 @@ export default function NewClaimPage() {
             {busy ? "Checking" : "Check this claim"}
           </button>
           {failed ? (
-            <p className="mt-4 text-sm text-[#9a98a8]">
-              The check did not land. Reset, restart the server, and try once.
+            <p role="alert" className="mt-4 text-sm text-[#9a98a8]">
+              The check could not be completed. A claim may have been created; <Link href="/book" className="underline">check the book</Link> before trying again.
             </p>
           ) : null}
           </section>

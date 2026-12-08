@@ -17,9 +17,9 @@ export default function ClaimJourneyPage() {
         <div className="mt-8 grid gap-3 md:grid-cols-3">
           <div className="journey-card"><p className="journey-card-label">Assumed loss</p><p className="mt-3 text-3xl">₹1,899</p><p className="mt-2 text-sm text-[#bdb9ca]">A synthetic refund in the scenario.</p></div>
           <div className="journey-card"><p className="journey-card-label">Illustrative deductible</p><p className="mt-3 text-3xl">₹500</p><p className="mt-2 text-sm text-[#bdb9ca]">Retained by the simulated shop.</p></div>
-          <div className="journey-card"><p className="journey-card-label">Simulated recommendation</p><p className="mt-3 text-3xl text-[#d3c5ff]">₹1,399</p><p className="mt-2 text-sm text-[#bdb9ca]">Illustrative, subject to review.</p></div>
+          <div className="journey-card"><p className="journey-card-label">Illustrative recommendation</p><p className="mt-3 text-3xl text-[#d3c5ff]">₹1,399</p><p className="mt-2 text-sm text-[#bdb9ca]">For an eligible first case, subject to review.</p></div>
         </div>
-        <p className="mt-7 text-sm leading-6 text-[#aaa6bb]">Optional: open the separate scripted cases to inspect the evidence. The result can differ if a prior claim already exists; demo records use temporary storage.</p>
+        <p className="mt-7 text-sm leading-6 text-[#aaa6bb]">Explore the cases to inspect their actual result. An earlier claim can produce a repeat decline instead; demo records use temporary storage.</p>
         <Link href="/claims/new" className="pill pill-ghost mt-4">Open simulated claim cases ↗</Link>
       </main>
       <JourneyNext back="/playground" next="/install" nextLabel="See the integration concept" />

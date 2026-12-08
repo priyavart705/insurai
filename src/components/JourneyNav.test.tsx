@@ -18,7 +18,8 @@ test("journey navigation preserves chapter order and identifies the current step
 test("claim chapter explicitly separates its illustrative amounts from the Playground", () => {
   const html = renderToStaticMarkup(createElement(ClaimJourneyPage));
   assert.match(html, /separate from Playground traces/);
-  assert.match(html, /Simulated recommendation/);
+  assert.match(html, /Illustrative recommendation/);
+  assert.match(html, /repeat decline/);
   assert.match(html, /₹1,899/);
   assert.match(html, /₹500/);
   assert.match(html, /₹1,399/);

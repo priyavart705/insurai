@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { ShopThread } from "@/components/ShopThread";
 import { getCase } from "@/engine/cases";
 import type { Message } from "@/engine/types";
-import { openGate, rememberPay } from "@/lib/tour";
+import { consumeTourReplay, openGate, rememberPay } from "@/lib/tour";
 
 const file = getCase("pay-shade");
 const beats = file?.transcript ?? [];
@@ -52,10 +52,16 @@ function ShopContent({ initialSearch }: { initialSearch: string }) {
   const [chatDone, setChatDone] = useState(false);
   const [asides, setAsides] = useState(0);
   const [ordered, setOrdered] = useState(initialStep >= 4);
-  const [busy, setBusy] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [navigating, startTransition] = useTransition();
+  const [placing, setPlacing] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [orderFailed, setOrderFailed] = useState(false);
+  const sendingRef = useRef(false);
+  const placingRef = useRef(false);
   const [run, setRun] = useState(0);
   const [opened, setOpened] = useState(initialStep >= 2);
+  const busy = sending || navigating;
 
   useEffect(() => {
     const previous = document.title;
@@ -75,9 +81,11 @@ function ShopContent({ initialSearch }: { initialSearch: string }) {
 
   useEffect(() => {
     function replay() {
+      consumeTourReplay();
       setChatDone(false);
       setOrdered(false);
       setFailed(false);
+      setOrderFailed(false);
       setOpened(false);
       setRun((value) => value + 1);
     }
@@ -87,6 +95,7 @@ function ShopContent({ initialSearch }: { initialSearch: string }) {
     }
     window.addEventListener("tour-replay", replay);
     window.addEventListener("tour-send-claim", sendFromTour);
+    if (consumeTourReplay()) replay();
     return () => {
       window.removeEventListener("tour-replay", replay);
       window.removeEventListener("tour-send-claim", sendFromTour);
@@ -94,8 +103,9 @@ function ShopContent({ initialSearch }: { initialSearch: string }) {
   });
 
   async function send() {
-    if (busy || !order) return;
-    setBusy(true);
+    if (sendingRef.current || navigating || !order) return;
+    sendingRef.current = true;
+    setSending(true);
     setFailed(false);
     try {
       const response = await fetch("/api/claims", {
@@ -108,16 +118,18 @@ function ShopContent({ initialSearch }: { initialSearch: string }) {
       });
       const claim = await response.json();
       if (!response.ok || !claim.id) {
-        setBusy(false);
         setFailed(true);
         return;
       }
       const touring = new URLSearchParams(window.location.search).get("tour") === "true";
       if (touring) rememberPay(claim.id);
-      router.push(touring ? `/claims/${claim.id}?tour=true&step=5` : `/claims/${claim.id}`);
+      setSending(false);
+      startTransition(() => router.push(touring ? `/claims/${claim.id}?tour=true&step=5` : `/claims/${claim.id}`));
     } catch {
-      setBusy(false);
       setFailed(true);
+    } finally {
+      sendingRef.current = false;
+      setSending(false);
     }
   }
 
@@ -145,9 +157,12 @@ function ShopContent({ initialSearch }: { initialSearch: string }) {
 
   // Door two. The order is posted the moment it is placed.
   async function place() {
-    if (!order) return;
+    if (!order || placingRef.current) return;
+    placingRef.current = true;
+    setPlacing(true);
+    setOrderFailed(false);
     try {
-      await fetch("/api/events/order", {
+      const orderResponse = await fetch("/api/events/order", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
@@ -158,7 +173,8 @@ function ShopContent({ initialSearch }: { initialSearch: string }) {
           placedAt: order.placedAt,
         }),
       });
-      await fetch("/api/events/refund", {
+      if (!orderResponse.ok) throw new Error("Order not saved");
+      const refundResponse = await fetch("/api/events/refund", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
@@ -170,14 +186,18 @@ function ShopContent({ initialSearch }: { initialSearch: string }) {
           note: REFUND.note,
         }),
       });
+      if (!refundResponse.ok) throw new Error("Refund not saved");
+      setOrdered(true);
     } catch {
-      // The claim filing will say what is missing on ACKO's side.
+      setOrderFailed(true);
+    } finally {
+      placingRef.current = false;
+      setPlacing(false);
     }
-    setOrdered(true);
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#111]">
+    <div className="min-h-screen bg-white text-[#111]" data-tour-busy={busy || placing ? "true" : undefined}>
       <header className="border-b border-black/10">
         <div className="mx-auto flex w-full max-w-[1180px] items-center justify-between gap-4 px-5 py-4 md:px-8">
           <div className="flex items-center gap-8">
@@ -243,16 +263,18 @@ function ShopContent({ initialSearch }: { initialSearch: string }) {
             Final sale. No refunds and no exchanges. Delivery estimates are not guaranteed.
           </p>
 
-          {!ordered ? (
+          {!ordered ? (<>
             <button
               className={`mt-5 inline-flex rounded-full bg-black px-6 py-3 text-sm font-medium text-white transition hover:-translate-y-px disabled:opacity-30 ${
                 chatDone ? "order-ready" : ""
               }`}
-              disabled={!chatDone}
+              disabled={!chatDone || placing}
               onClick={place}
             >
-              Place order
+              {placing ? "Placing order…" : "Place order"}
             </button>
+            {orderFailed && <p role="alert" className="mt-3 text-sm text-[#c8102e]">The order or refund note could not be confirmed. Try placing the order again.</p>}
+            </>
           ) : (
             <div className="mt-5 border border-black/10 p-4">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#666]">
@@ -276,8 +298,8 @@ function ShopContent({ initialSearch }: { initialSearch: string }) {
                 {busy ? "Sending" : "Send this chat to ACKO"}
               </button>
               {failed ? (
-                <p className="mt-3 text-sm text-[#c8102e]">
-                  The book did not take it. Reset, restart the server, and run this once.
+                <p role="alert" className="mt-3 text-sm text-[#c8102e]">
+                  The claim could not be confirmed. It may already be in the <Link href="/book" className="underline">book</Link>; check before trying again.
                 </p>
               ) : null}
             </div>

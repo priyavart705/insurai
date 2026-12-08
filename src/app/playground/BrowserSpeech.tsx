@@ -14,10 +14,20 @@ type SpeechWindow = Window & { SpeechRecognition?: new () => Recognition; webkit
 
 export function BrowserSpeech({ disabled, onTranscript, onListeningChange }: { disabled: boolean; onTranscript: (text: string) => void; onListeningChange: (listening: boolean) => void }) {
   const recognition = useRef<Recognition | null>(null);
+  const listeningChange = useRef(onListeningChange);
   const [listening, setListening] = useState(false);
   const [status, setStatus] = useState("Ready. You can type instead.");
+  useEffect(() => { listeningChange.current = onListeningChange; }, [onListeningChange]);
   useEffect(() => () => {
-    if (recognition.current) { recognition.current.onend = null; recognition.current.onresult = null; recognition.current.onerror = null; recognition.current.abort(); }
+    const instance = recognition.current;
+    recognition.current = null;
+    if (instance) {
+      instance.onend = null; instance.onresult = null; instance.onerror = null;
+      try { instance.abort(); } catch { /* Recognition may already have ended. */ }
+      setListening(false);
+      setStatus("Microphone stopped. You can type instead.");
+      listeningChange.current(false);
+    }
   }, []);
 
   function toggle() {

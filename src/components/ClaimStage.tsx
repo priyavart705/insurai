@@ -19,56 +19,62 @@ type Payload = {
 
 export function ClaimStage() {
   const params = useParams<{ id: string }>();
+  return <ClaimContent key={params.id} id={params.id} />;
+}
+
+function ClaimContent({ id }: { id: string }) {
   const [payload, setPayload] = useState<Payload | null>(null);
-  const [missing, setMissing] = useState(false);
+  const [problem, setProblem] = useState<"missing" | "error" | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [step, setStep] = useState(0);
 
   useEffect(() => {
     let ignore = false;
-    fetch(`/api/claims/${params.id}`)
+    fetch(`/api/claims/${encodeURIComponent(id)}`)
       .then(async (response) => {
         if (!response.ok) {
-          if (!ignore) setMissing(true);
+          if (!ignore) setProblem(response.status === 404 ? "missing" : "error");
           return;
         }
         const data = (await response.json()) as Payload;
-        if (!ignore) setPayload(data);
+        if (!ignore) {
+          if (!data?.evidence || !Array.isArray(data.transcript)) setProblem("error");
+          else { setProblem(null); setPayload(data); }
+        }
       })
       .catch(() => {
-        if (!ignore) setMissing(true);
+        if (!ignore) setProblem("error");
       });
     return () => {
       ignore = true;
     };
-  }, [params.id]);
+  }, [id, attempt]);
 
   useEffect(() => {
     if (!payload) return;
     const timers = [1, 2, 3, 4].map((next, index) =>
-      window.setTimeout(() => setStep(next), 650 * (index + 1)),
+      window.setTimeout(() => setStep((current) => Math.max(current, next)), 650 * (index + 1)),
     );
     return () => timers.forEach((timer) => window.clearTimeout(timer));
   }, [payload]);
 
   useEffect(() => {
     if (!payload || step < 4) return;
-    if (payload.evidence.decision === "pay") openGate("paid");
+    openGate("reviewed");
     if (payload.evidence.decision === "decline") openGate("declined");
   }, [payload, step]);
 
-  if (missing || (payload && !payload.evidence)) {
+  if (problem) {
     return (
       <Shell>
         <p className="eyebrow">Not in this book</p>
         <h1 className="mt-4 max-w-[16ch] text-5xl tracking-tight">
-          That claim was cleared.
+          {problem === "missing" ? "This claim is unavailable." : "Could not load this claim."}
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-8 text-[#9a98a8]">
-          A reset wipes old links. Start from the shop. Do not reuse a tab from the last run.
+          {problem === "missing" ? "The link may have expired; demo records use temporary storage." : "Check your connection and try opening it again."}
         </p>
-        <Link href="/shop" className="pill pill-light mt-8">
-          Open Puma&apos;s shop
-        </Link>
+        <div className="mt-8 flex flex-wrap gap-3">{problem === "error" && <button className="pill pill-light" onClick={() => { setProblem(null); setAttempt((value) => value + 1); }}>Try loading again</button>}<Link href="/claims/new" className="pill pill-ghost">Choose a claim case</Link><Link href="/journey/claim" className="pill pill-ghost">Return to the guided story</Link><Link href="/shop" className="pill pill-ghost">Open the shop</Link></div>
       </Shell>
     );
   }
@@ -87,7 +93,7 @@ export function ClaimStage() {
 
   return (
     <Shell>
-      <Link href="/journey/claim" className="mb-5 inline-block text-sm text-[#c7b9ff] underline underline-offset-4">← Back to the guided claim story</Link>
+      <div className="show-exit mb-5 flex flex-wrap gap-4 text-sm text-[#c7b9ff]"><Link href="/claims/new" className="underline underline-offset-4">← Choose another case</Link><Link href="/journey/claim" className="underline underline-offset-4">Return to the guided claim story</Link></div>
       <div className="mb-6 flex items-center justify-between">
         <p className="eyebrow">{payload.incident}</p>
         <button className="text-sm text-[#9a98a8]" onClick={() => setStep(4)}>
@@ -177,7 +183,7 @@ export function ClaimStage() {
             </p>
           ) : null}
           {rca && step >= 4 ? (
-            <RcaPanel rca={rca} claimId={String(params.id)} />
+            <RcaPanel rca={rca} claimId={id} />
           ) : null}
           <Link href="/book" className="show-exit pill pill-light mt-8">
             Open the book

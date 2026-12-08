@@ -10,6 +10,7 @@ import {
   payClaimId,
   readTourStep,
   rememberDecline,
+  requestTourReplay,
   resetGates,
   subscribeGates,
 } from "@/lib/tour";
@@ -49,7 +50,7 @@ export function Tour() {
   useEffect(() => {
     if (!on || pathname !== "/") return;
     resetGates();
-    window.dispatchEvent(new Event("tour-replay"));
+    requestTourReplay();
     router.replace("/shop?tour=true");
   }, [on, pathname, router]);
 
@@ -85,7 +86,8 @@ export function Tour() {
   useEffect(() => {
     if (!on || !ready) return;
     function onKey(event: KeyboardEvent) {
-      if (event.repeat) return;
+      const target = event.target as HTMLElement | null;
+      if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || target?.isContentEditable || target?.closest("input, textarea, select, button, [role='button']")) return;
       if (event.key === "ArrowRight") {
         event.preventDefault();
         forward();
@@ -102,16 +104,21 @@ export function Tour() {
   if (!on || pathname === "/") return null;
 
   function skip() {
+    if (filing.current || document.querySelector('[data-tour-busy="true"]')) return;
     router.replace(pathname);
   }
 
   function replay() {
+    if (filing.current || document.querySelector('[data-tour-busy="true"]')) return;
+    held.current = false;
+    setFailed(false);
     resetGates();
-    window.dispatchEvent(new Event("tour-replay"));
+    requestTourReplay();
     router.push("/shop?tour=true");
   }
 
   function back() {
+    if (filing.current || document.querySelector('[data-tour-busy="true"]')) return;
     held.current = true;
     if (step <= 1) {
       router.push("/bring?step=2");
@@ -140,7 +147,7 @@ export function Tour() {
   }
 
   async function forward() {
-    if (!ready || step >= TOUR.length || filing.current) return;
+    if (!ready || step >= TOUR.length || filing.current || document.querySelector('[data-tour-busy="true"]')) return;
     held.current = false;
     setFailed(false);
     filing.current = true;
@@ -229,7 +236,7 @@ export function Tour() {
       <p className="pr-6 text-lg leading-snug tracking-tight">{beat.card}</p>
       {failed ? (
         <p className="mt-2 text-sm text-[#ffb45e]">
-          The book did not take it. Reset, and run the shop once.
+          The claim could not be confirmed. Check the book before trying again.
         </p>
       ) : null}
       <div className="mt-4 flex items-center gap-2">

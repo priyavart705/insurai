@@ -44,6 +44,8 @@ const plans = [
 export default function CoverPage() {
   const [quote, setQuote] = useState<Quote | null>(null);
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const scoring = useRef(false);
   const scored = useRef(false);
 
   useEffect(() => {
@@ -54,10 +56,21 @@ export default function CoverPage() {
   }, []);
 
   async function score() {
+    if (scoring.current) return;
+    scoring.current = true;
     setBusy(true);
-    const response = await fetch("/api/quotes", { method: "POST" });
-    setQuote(await response.json());
-    setBusy(false);
+    setFailed(false);
+    try {
+      const response = await fetch("/api/quotes", { method: "POST" });
+      const data = await response.json();
+      if (!response.ok || !data?.id || !Array.isArray(data.findings) || !data.quoteAt) throw new Error("Quote unavailable");
+      setQuote(data);
+    } catch {
+      setFailed(true);
+    } finally {
+      scoring.current = false;
+      setBusy(false);
+    }
   }
 
   return (
@@ -88,6 +101,7 @@ export default function CoverPage() {
           <button className="pill pill-light mt-8" onClick={score} disabled={busy}>
             {busy ? "Scoring" : "Score this bot"}
           </button>
+          {failed && <p role="alert" className="mt-4 text-sm text-[#ffb45e]">The score could not be loaded. Please try again.</p>}
         </section>
 
         <section className="glass min-h-[360px] p-7">

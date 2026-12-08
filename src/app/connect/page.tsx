@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import type { BotEvent, OrderEvent, RefundEvent } from "@/db/store";
 
@@ -19,19 +20,22 @@ export default function ConnectPage() {
     orders: OrderEvent[];
     refunds: RefundEvent[];
   } | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let ignore = false;
     fetch("/api/events")
-      .then((response) => response.json())
+      .then((response) => { if (!response.ok) throw new Error("Feed unavailable"); return response.json(); })
       .then((data: { bot: BotEvent[]; orders: OrderEvent[]; refunds: RefundEvent[] }) => {
+        if (!Array.isArray(data?.bot) || !Array.isArray(data?.orders) || !Array.isArray(data?.refunds)) throw new Error("Invalid feed");
         if (!ignore) setFeed(data);
       })
-      .catch(() => {});
+      .catch(() => { if (!ignore) setFailed(true); });
     return () => {
       ignore = true;
     };
-  }, []);
+  }, [attempt]);
 
   const bot = feed?.bot ?? [];
   const orders = feed?.orders ?? [];
@@ -65,7 +69,7 @@ export default function ConnectPage() {
         </p>
       ) : null}
 
-      {feed && bot.length === 0 && orders.length === 0 && refunds.length === 0 ? (
+      {!feed ? (failed ? <p role="alert" className="mt-6 text-sm text-[#ffb45e]">The notes could not be loaded. <button className="underline" onClick={() => { setFailed(false); setAttempt((value) => value + 1); }}>Try again</button></p> : <p role="status" className="mt-6 text-sm text-[#9a98a8]">Loading notes…</p>) : bot.length === 0 && orders.length === 0 && refunds.length === 0 ? (
         <p className="glass mt-5 p-6 text-sm leading-6 text-[#c8c6d4]">
           Nothing has arrived yet. Open the shop, talk to the bot, and place the
           order. The chat lands as it is shown. The order and the refund land
@@ -126,6 +130,7 @@ export default function ConnectPage() {
         no pay. A live product still needs a bot-platform partnership, underwriting,
         and a regulatory filing. That is not built here.
       </p>
+      <div className="show-exit mt-8 flex flex-wrap gap-3"><Link href="/install" className="pill pill-ghost">← Integration concept</Link><Link href="/business" className="pill pill-light">Continue to ACKO value →</Link></div>
     </Shell>
   );
 }

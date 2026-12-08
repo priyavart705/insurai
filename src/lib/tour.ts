@@ -1,4 +1,4 @@
-export type TourGate = "promise" | "ordered" | "paid" | "declined";
+export type TourGate = "promise" | "ordered" | "reviewed" | "declined";
 
 export type TourBeat = {
   step: number;
@@ -13,10 +13,10 @@ export const TOUR: TourBeat[] = [
   { step: 4, card: "Simulated scenario: three days later, the brand refunds ₹1,899.", wait: "ordered" },
   {
     step: 5,
-    card: "Simulated recommendation: ₹1,399, with ₹500 retained by the brand.",
-    wait: "paid",
+    card: "Review the simulated decision and its evidence. Previous claims can affect the result.",
+    wait: "reviewed",
   },
-  { step: 6, card: "The bot must stop offering refunds.", wait: "paid" },
+  { step: 6, card: "Consider how the bot's refund promise could be corrected.", wait: "reviewed" },
   { step: 7, card: "Scripted repeat case: simulated decline.", wait: "declined" },
   {
     step: 8,
@@ -35,6 +35,24 @@ export function readTourStep(raw: string | null) {
 
 const gates = new Set<TourGate>();
 const listeners = new Set<() => void>();
+const replayKey = "insurai-tour-replay-pending";
+let replayPending = false;
+
+export function requestTourReplay() {
+  replayPending = true;
+  try { sessionStorage.setItem(replayKey, "1"); } catch { /* The active shop can still receive the event. */ }
+  window.dispatchEvent(new Event("tour-replay"));
+}
+
+export function consumeTourReplay() {
+  let pending = replayPending;
+  replayPending = false;
+  try {
+    pending ||= sessionStorage.getItem(replayKey) === "1";
+    sessionStorage.removeItem(replayKey);
+  } catch { /* The in-memory flag covers client-side navigation. */ }
+  return pending;
+}
 
 export function openGate(gate: TourGate) {
   gates.add(gate);
