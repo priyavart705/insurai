@@ -1,5 +1,11 @@
 # Priyavart frontend handoff
 
+## Phase 2 — Hosted verification after NVIDIA fix, 8 December 2026
+
+Render deployment `dep-dcbpdkbrjlhs73c9bmtg` succeeded from `main` commit `642a2ee`, with `LLM_NVIDIA_DISABLE_THINKING=1` configured server-side. Hosted sign-in and logout returned 200. A new synthetic SEARCH/RAG laptop warranty question returned HTTP 200 with `UNVERIFIED_CANDIDATE`, retrieval `MATCHED`, WARRANTY v1 §2.1, and a real requested NVIDIA model identifier; response latency 1,495 ms. Read-only database inspection verified trace `7f880fdd-713a-4942-84b4-7649e0a45619` was `COMPLETED` with `provider_call=true` and two sources. The old uncertain request remains `PENDING`; it was neither retried nor erased.
+
+Browser smoke on `/playground`: sign-in succeeded, Knowledge-mode Chat warranty example returned a visible **UNVERIFIED MODEL OUTPUT · OPERATOR ONLY** label, policy excerpt, requested model and trace `8c7711e5-a013-4df7-8f4a-39b3262d2321`; sign-out succeeded and browser console showed no errors. The answers were observed only for synthetic examples, not verified or guaranteed for arbitrary inputs. Keyword retrieval also returned unrelated policy excerpts in these tests; sources are best effort and do not validate generated answers. Protected mode remains only four fixed examples, not a general guardrail. No claim, evaluation or voice integration was established by this smoke test.
+
 ## Phase 2 — NVIDIA compatibility fix, 8 December 2026
 
 The owner authorized inspection of their NVIDIA account and changes needed for the demo. NVIDIA Build showed keys and rate-limit settings but no request-level history was found. A separate local synthetic diagnostic using the deployed model and 400-token cap returned HTTP 200 with no answer content and all 400 completion tokens spent on reasoning (`finish_reason=length`). This is a demonstrated failure mode, not proof of what happened to the earlier pending Render request. A separate bounded diagnostic with NVIDIA's documented `chat_template_kwargs.enable_thinking=false` returned HTTP 200 with a nonempty answer, 120 completion tokens and zero reasoning tokens. These were additional provider calls, not retries of the unresolved request.
