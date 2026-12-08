@@ -9,12 +9,15 @@ import type { IncidentDetail } from "@/contracts/interaction";
 import { api, describeError, money, requestKey } from "@/lib/insurai-client/api";
 import { localSnapshot, serverLocalSnapshot, subscribeLocal } from "@/lib/insurai-client/local-mode";
 import { LocalInsurance } from "./LocalInsurance";
+import { UnavailableLab } from "@/components/insurai/UnavailableLab";
 
 export default function Insurance() {
   const local = useSyncExternalStore(subscribeLocal, localSnapshot, serverLocalSnapshot);
-  return <Suspense fallback={<p className="p-8">Loading insurance…</p>}>{local ? <LocalInsurance /> : <InsuranceContent />}</Suspense>;
+  return <Suspense fallback={<p className="p-8">Loading insurance…</p>}>{local ? <LocalInsurance /> : <UnavailableLab active="/insurance" eyebrow="04 / Insurance" title="Evidence before a number." description="Simulated claim assessment and evidence review." detail="Hosted Playground traces cannot currently be turned into claims here. This assessment service is not connected on Render." showClaims />}</Suspense>;
 }
 
+// Retained until a hosted claim API is available.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function InsuranceContent() {
   const params = useSearchParams();
   const [incidentId, setIncidentId] = useState(() => params.get("incident") ?? "");

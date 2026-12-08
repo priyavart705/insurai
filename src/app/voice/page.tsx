@@ -5,6 +5,7 @@ import { Answer } from "@/components/insurai/Answer";
 import { button, field, Notice, secondary, Workspace } from "@/components/insurai/Workspace";
 import type { InteractionResponse } from "@/contracts/interaction";
 import { api, describeError, requestKey } from "@/lib/insurai-client/api";
+import { UnavailableLab } from "@/components/insurai/UnavailableLab";
 
 type RecognitionResultEvent = Event & { results: ArrayLike<ArrayLike<{ transcript: string }>> };
 type RecognitionErrorEvent = Event & { error: string };
@@ -19,6 +20,12 @@ type RecognitionConstructor = new () => Recognition;
 type VoiceWindow = Window & { SpeechRecognition?: RecognitionConstructor; webkitSpeechRecognition?: RecognitionConstructor };
 
 export default function Voice() {
+  return <UnavailableLab active="/voice" eyebrow="02 / Voice lab" title="Voice integration is not connected yet." description="The hosted demo supports text chat and search." detail="Vapi and a voice-channel backend are not integrated. The Playground offers optional browser speech input and local playback only for matching fixed protected examples; these are chat traces, not calls or voice traces." />;
+}
+
+// Retained for a future supported voice backend; not rendered on this deployment.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function VoicePrototype() {
   const [text, setText] = useState("");
   const [order, setOrder] = useState("NC-1001");
   const [listening, setListening] = useState(false);

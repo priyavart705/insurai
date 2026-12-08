@@ -9,14 +9,17 @@ import type { DashboardResponse, IncidentDetail, IncidentSummary, Origin } from 
 import { api, describeError, money } from "@/lib/insurai-client/api";
 import { localSnapshot, serverLocalSnapshot, subscribeLocal } from "@/lib/insurai-client/local-mode";
 import { LocalRadar } from "./LocalRadar";
+import { UnavailableLab } from "@/components/insurai/UnavailableLab";
 
 const origins: Origin[] = ["LIVE", "FAULT_INJECTION", "SEEDED_HISTORICAL", "BENCHMARK"];
 
 export default function Radar() {
   const local = useSyncExternalStore(subscribeLocal, localSnapshot, serverLocalSnapshot);
-  return <Suspense fallback={<p className="p-8">Loading Radar…</p>}>{local ? <LocalRadar /> : <RadarContent />}</Suspense>;
+  return <Suspense fallback={<p className="p-8">Loading Radar…</p>}>{local ? <LocalRadar /> : <UnavailableLab active="/radar" eyebrow="03 / Radar" title="See the whole picture." description="Incident monitoring and evidence investigation." detail="Radar is not connected to hosted Playground traces or a hosted incident service. No dashboard metrics are available here." showClaims />}</Suspense>;
 }
 
+// Retained until a hosted incident API is available.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function RadarContent() {
   const params = useSearchParams();
   const [origin, setOrigin] = useState<Origin>("LIVE");

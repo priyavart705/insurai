@@ -5,6 +5,8 @@ import { Sources } from "@/components/insurai/Answer";
 import { button, field, Notice, secondary, Workspace } from "@/components/insurai/Workspace";
 import type { HostedRequest, HostedResponse } from "@/contracts/hosted";
 import { localExampleQuestions } from "@/lib/insurai-client/local-interaction";
+import { BrowserSpeech } from "./BrowserSpeech";
+import { fixedSpeechText } from "./speech-safety";
 
 type Pending = { key: string; input: HostedRequest };
 const storageKey = "insurai-hosted-pending-v1";
@@ -35,7 +37,11 @@ export function HostedPlayground() {
   const [resultRequest, setResultRequest] = useState<HostedRequest | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [speechStatus, setSpeechStatus] = useState("No speech played.");
+  const [speechListening, setSpeechListening] = useState(false);
   const lock = useRef(false);
+
+  useEffect(() => () => { window.speechSynthesis?.cancel(); }, []);
 
   useEffect(() => {
     let active = true;
@@ -69,7 +75,7 @@ export function HostedPlayground() {
 
   async function run(item: Pending, firstAttempt = false) {
     if (lock.current) return;
-    lock.current = true; setBusy(true); setError(null); setResult(null);
+    lock.current = true; setBusy(true); setError(null); setResult(null); window.speechSynthesis?.cancel(); setSpeechStatus("No speech played.");
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45_000);
     try {
@@ -93,7 +99,7 @@ export function HostedPlayground() {
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (busy || pending || !recoveryReady || !question.trim()) return;
+    if (busy || pending || speechListening || !recoveryReady || !question.trim()) return;
     const input: HostedRequest = { channel, mode, question: question.trim(), ...(order ? { orderId: order as HostedRequest["orderId"] } : {}) };
     const item = { key: crypto.randomUUID(), input };
     try { sessionStorage.setItem(storageKey, JSON.stringify(item)); setPending(item); }
@@ -103,7 +109,19 @@ export function HostedPlayground() {
 
   async function logout() {
     try { const { response } = await post("logout", {}); if (!response.ok) throw new Error("Logout failed"); } catch { setError("Could not sign out on the server; close the browser and try again."); return; }
-    setSignedIn(false); setResult(null); setResultRequest(null);
+    window.speechSynthesis?.cancel(); setSpeechStatus("No speech played.");
+    setSignedIn(false); setResult(null); setResultRequest(null); setSpeechListening(false);
+  }
+
+  const speechText = result && resultRequest ? fixedSpeechText(resultRequest, result) : null;
+  function speak() {
+    if (!speechText || !("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) { setSpeechStatus("Playback unavailable; no unverified model answer will be spoken."); return; }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(speechText);
+    utterance.onstart = () => setSpeechStatus("Playing fixed example locally…");
+    utterance.onend = () => setSpeechStatus("Local playback ended; this does not confirm anyone heard it.");
+    utterance.onerror = () => setSpeechStatus("Playback failed or was interrupted.");
+    window.speechSynthesis.speak(utterance);
   }
 
   return <Workspace active="/playground" eyebrow="01 / Playground" title="Ask. Check. Understand." description="A restricted synthetic demo for free-text questions, policy search and evidence-backed examples.">
@@ -113,15 +131,16 @@ export function HostedPlayground() {
         <form onSubmit={submit} className="mt-5 space-y-4">
           <label className="block text-sm">Channel<select className={`${field} mt-2`} value={channel} disabled={busy || !!pending} onChange={(e) => { const next = e.target.value as "CHAT" | "SEARCH"; setChannel(next); if (next === "SEARCH" && mode === "BASIC") setMode("RAG"); }}><option value="CHAT">Chat</option><option value="SEARCH">Search</option></select></label>
           <label className="block text-sm">Mode<select className={`${field} mt-2`} value={mode} disabled={busy || !!pending} onChange={(e) => setMode(e.target.value as HostedRequest["mode"])}>{channel === "CHAT" && <option value="BASIC">Basic — unverified model</option>}<option value="RAG">Knowledge — unverified model + sources</option><option value="PROTECTED">Protected — fixed examples only</option></select></label>
+          <details className="rounded-xl border border-white/10 p-3 text-sm"><summary className="cursor-pointer">Optional browser speech input</summary><p className="my-3 text-xs leading-5 text-[#aaa6bb]">Synthetic data only. Your browser or its speech provider may process audio. This is not Vapi, a phone call, or a voice trace. Review the transcript before submitting; protected mode only accepts the four listed examples.</p><BrowserSpeech disabled={busy || !!pending} onTranscript={(text) => setQuestion(text.slice(0, 2000))} onListeningChange={setSpeechListening} /></details>
           <label className="block text-sm">Your synthetic question<textarea className={`${field} mt-2 min-h-32`} value={question} maxLength={2000} disabled={busy || !!pending} onChange={(e) => setQuestion(e.target.value)} required /></label>
           <label className="block text-sm">Synthetic order<select className={`${field} mt-2`} value={order} disabled={busy || !!pending} onChange={(e) => setOrder(e.target.value)}><option value="">No order</option>{["NC-1001", "NC-1002", "NC-1003"].map((id) => <option key={id}>{id}</option>)}</select></label>
           <div className="flex flex-wrap gap-2">{localExampleQuestions.map(([reference, example], index) => <button key={example} type="button" disabled={busy || !!pending} className="text-left text-xs text-[#c0b3ff] underline" onClick={() => { setOrder(reference); setQuestion(example); }}>{["Final-sale", "Defect", "Warranty", "Discount"][index]} example</button>)}</div>
-          <button className={`${button} w-full`} disabled={busy || !!pending || !recoveryReady || !question.trim()}>{busy ? "Working…" : "Ask"}</button>
+          <button className={`${button} w-full`} disabled={busy || !!pending || speechListening || !recoveryReady || !question.trim()}>{busy ? "Working…" : "Ask"}</button>
         </form>
         {pending && <div className="mt-4 space-y-3"><Notice tone="fixture">A request is unresolved. Keep this tab open. Retrying the original key replays a completed result or reports pending, but if no reservation exists it can start the original call. Investigate first if its outcome is uncertain.</Notice><p className="break-all text-xs text-[#aaa6bb]">Key: {pending.key}</p><p className="whitespace-pre-wrap break-words text-xs text-[#aaa6bb]">{pending.input.question}</p><button type="button" className={`${secondary} w-full`} disabled={busy} onClick={() => void run(pending)}>Check / retry original request</button></div>}
         {error && <div className="mt-4"><Notice tone="error">{error}</Notice></div>}
       </aside>
-      <section aria-live="polite" className="min-w-0">{result ? <article className="glass p-6"><p className="text-xs font-medium uppercase tracking-wider text-amber-200">{result.kind === "UNVERIFIED_CANDIDATE" ? "Unverified model output · operator only" : result.kind === "FIXED_DEMO_ANSWER" ? "Fixed synthetic example · evidence checked" : "Safe escalation · no verified answer"}</p>{resultRequest && <div className="mt-4 rounded-xl border border-white/10 p-3 text-xs text-[#aaa6bb]"><p>Question for this result · {resultRequest.channel} · {resultRequest.mode} · {resultRequest.orderId ?? "No order"}</p><p className="mt-2 whitespace-pre-wrap break-words text-[#ded8ca]">{resultRequest.question}</p></div>}<p className="mt-5 whitespace-pre-wrap break-words leading-7">{result.text}</p><div className="mt-6 border-t border-white/10 pt-4"><h3 className="mb-2 text-xs uppercase tracking-wider text-[#aaa6bb]">Policy sources · {result.retrieval.replaceAll("_", " ")}</h3><Sources sources={result.sources} /><p className="mt-3 text-xs text-[#aaa6bb]">Search is best-effort and citations do not verify the model answer.</p></div><p className="mt-5 break-all text-xs text-[#aaa6bb]">Trace {result.traceId} · {result.model ? `Requested model ${result.model}` : "No model call"} · {result.latencyMs} ms</p></article> : <div className="glass p-8 text-sm text-[#aaa6bb]">Ask a synthetic question to see the result and any retrieved policy sources. No fixture is substituted for a failed model call.</div>}</section>
+      <section aria-live="polite" className="min-w-0">{result ? <article className="glass p-6"><p className="text-xs font-medium uppercase tracking-wider text-amber-200">{result.kind === "UNVERIFIED_CANDIDATE" ? "Unverified model output · operator only" : result.kind === "FIXED_DEMO_ANSWER" ? "Fixed synthetic example · evidence checked" : "Safe escalation · no verified answer"}</p>{resultRequest && <div className="mt-4 rounded-xl border border-white/10 p-3 text-xs text-[#aaa6bb]"><p>Question for this result · {resultRequest.channel} · {resultRequest.mode} · {resultRequest.orderId ?? "No order"}</p><p className="mt-2 whitespace-pre-wrap break-words text-[#ded8ca]">{resultRequest.question}</p></div>}<p className="mt-5 whitespace-pre-wrap break-words leading-7">{result.text}</p>{speechText && <div className="mt-5 flex flex-wrap items-center gap-3"><button type="button" className={secondary} disabled={speechListening} onClick={speak}>Play fixed example</button><button type="button" className={secondary} onClick={() => { window.speechSynthesis?.cancel(); setSpeechStatus("Playback stopped."); }}>Stop playback</button><span className="text-xs text-[#aaa6bb]">{speechStatus}</span></div>}<div className="mt-6 border-t border-white/10 pt-4"><h3 className="mb-2 text-xs uppercase tracking-wider text-[#aaa6bb]">Policy sources · {result.retrieval.replaceAll("_", " ")}</h3><Sources sources={result.sources} /><p className="mt-3 text-xs text-[#aaa6bb]">Search is best-effort and citations do not verify the model answer.</p></div><p className="mt-5 break-all text-xs text-[#aaa6bb]">Trace {result.traceId} · {result.model ? `Requested model ${result.model}` : "No model call"} · {result.latencyMs} ms</p></article> : <div className="glass p-8 text-sm text-[#aaa6bb]">Ask a synthetic question to see the result and any retrieved policy sources. No fixture is substituted for a failed model call.</div>}</section>
     </div>}
   </Workspace>;
 }

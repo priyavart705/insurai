@@ -6,6 +6,7 @@ import type { EvaluationRunRequest, EvaluationRunResponse, Metric } from "@/cont
 import { api, describeError, requestKey } from "@/lib/insurai-client/api";
 import { localSnapshot, serverLocalSnapshot, subscribeLocal } from "@/lib/insurai-client/local-mode";
 import { LocalEvaluations } from "./LocalEvaluations";
+import { UnavailableLab } from "@/components/insurai/UnavailableLab";
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 function metric(value: Metric) {
@@ -14,9 +15,11 @@ function metric(value: Metric) {
 
 export default function Evaluations() {
   const local = useSyncExternalStore(subscribeLocal, localSnapshot, serverLocalSnapshot);
-  return local ? <LocalEvaluations /> : <EvaluationsContent />;
+  return local ? <LocalEvaluations /> : <UnavailableLab active="/evaluations" eyebrow="05 / Evaluation lab" title="Measure, don’t assume." description="Labelled evaluation results and raw cases." detail="There is no hosted evaluation service or measured benchmark result available in this demo. No accuracy or performance figures are implied." />;
 }
 
+// Retained until a hosted evaluation API is available.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function EvaluationsContent() {
   const [suite, setSuite] = useState<EvaluationRunRequest["suite"]>("LIVE_BENCHMARK");
   const [caseIds, setCaseIds] = useState("");
