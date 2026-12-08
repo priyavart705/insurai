@@ -1,5 +1,9 @@
 # Priyavart frontend handoff
 
+## FE before-and-after deployment — 8 December 2026
+
+User authorized push and deploy. Render deployment `dep-dcbqvc6tlv9c738c8cpg` reported Deploy succeeded for `070e69d` from `main`. Browser smoke confirmed the illustrative comparison on `/bring?step=2` and `/playground`, the explicit limitations, and sequential Basic/Protected instructions on the Playground. No browser console errors on those pages. Did not sign in or issue provider requests; the prior uncertain request was untouched. Mobile layout and functionality were tested locally as recorded below; actual presentation-device audio remains unverified.
+
 ## FE before-and-after story — local, 8 December 2026
 
 Added a shared side-by-side final-sale comparison to the second `/bring` scene and hosted `/playground`. The wrong refund promise is explicitly illustrative, and the response on the other side matches the exact fixed Protected example; neither is presented as a measured result. Playground directions compare Basic and Protected sequentially for the same question and acknowledge that Basic may answer correctly; Knowledge remains a separate unverified live answer. Updated `docs/JUDGE_SCRIPT.md`. No backend, contract, provider, claim, database or migration changes. The earlier uncertain Playground request was not touched.
