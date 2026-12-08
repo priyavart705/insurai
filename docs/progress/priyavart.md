@@ -1,5 +1,13 @@
 # Priyavart frontend handoff
 
+## FE hosted deployment verification — 8 December 2026
+
+User authorized push/deployment. Render deployment `dep-dcbpmq4ipgvc73fsbarg` reported **Deploy succeeded / Live**, source commit `781eb2531d446ddb5a1cb4145013d2a22f94c347`. `/pain`, `/playground`, `/voice`, `/radar`, `/insurance`, `/evaluations`, `/install`, `/business` and `/health` returned 200; `/health` reported database reachable and provider configured but unverified. The four disconnected lab pages displayed unavailable notices, and the integration diagram and illustrative business copy appeared. The previously run local checks are recorded below.
+
+Hosted sign-in/logout succeeded. A protected final-sale question returned the fixed answer citing RETURN v2.1 §4.2 and no model call; an unsupported question returned safe escalation and no model call. Search/RAG returned `UNVERIFIED_CANDIDATE`, WARRANTY v1 §2.1 and an unrelated RETURN citation, with requested NVIDIA model. Browser Knowledge Chat showed the unverified label and warranty citation and no speech-play button. Browser protected mode showed the fixed-example playback control; after activation the browser reported local playback ended, but audible sound and microphone recognition were **not** verified. Browser console had no errors in this Playground smoke. Read-only Postgres inspection confirmed all five newly checked traces completed with the expected provider-call flag; the earlier uncertain request `ec57e958-7e33-4c92-80e1-4dfadfa9a295` remains `PENDING` and untouched. `/claims/new` displayed the separate synthetic ₹1,399 pay recommendation; it is not a claim from a Playground trace.
+
+Outstanding: test microphone and audio on the presentation laptop, rehearse and record the draft `docs/JUDGE_SCRIPT.md`, verify provider cap independently if required, and conduct partner/security review. Vapi, hosted Radar/benchmark and Playground-to-claim integration remain unavailable. Legacy SQLite is ephemeral and synthetic-only; secure or dispose of the database and revoke temporary access after the demo.
+
 ## FE hosted page audit and demo preparation — 8 December 2026 (local changes; not deployed)
 
 Task: FE-03 through FE-07 hosted audit and candid demo UX. Starting point `main` at `b8ae3e3`; this entry records local work, not a release or partner review. No shared contracts, backend routes, database schema, dependencies, `/pain`, or legacy APIs were changed.
